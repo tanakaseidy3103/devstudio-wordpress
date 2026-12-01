@@ -1,0 +1,65 @@
+# =====================================================================
+# DevStudio — .gitignore
+# Whitelist strategy: ignore the whole WordPress install, then
+# re-include only the files that belong to this project.
+# WordPress core, wp-config.php, uploads and third-party plugins
+# are never committed.
+# =====================================================================
+
+# 1. Ignore everything at the root
+/*
+
+# 2. Re-include project files
+!/.gitignore
+!/.gitattributes
+!/.editorconfig
+!/README.md
+!/LICENSE
+!/docs/
+!/screenshots/
+
+# 3. Re-include only our custom theme inside wp-content
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/devstudio/
+
+# ---------------------------------------------------------------------
+# Never commit (applies everywhere, even inside whitelisted folders)
+# ---------------------------------------------------------------------
+
+# Credentials and environment files
+wp-config.php
+.env
+.env.*
+*.pem
+*.key
+auth.json
+
+# Database dumps
+*.sql
+*.sql.gz
+*.sqlite
+
+# Dependencies
+node_modules/
+vendor/
+
+# Build artifacts
+*.map
+*.log
+npm-debug.log*
+
+# Archives
+*.zip
+*.tar.gz
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.tmp
