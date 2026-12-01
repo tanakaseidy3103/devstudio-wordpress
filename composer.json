@@ -1,0 +1,21 @@
+{
+    "name": "tanakaseidy3103/devstudio-wordpress",
+    "description": "DevStudio — custom WordPress agency theme. Composer is used only for development tooling (OpenAPI documentation with swagger-php).",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "zircote/swagger-php": "^7.11"
+    },
+    "scripts": {
+        "docs:api": "openapi docs/api/src --bootstrap docs/api/bootstrap.php --output docs/api/openapi.yaml --format yaml"
+    },
+    "scripts-descriptions": {
+        "docs:api": "Generate docs/api/openapi.yaml from the OpenAPI attributes in docs/api/src."
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
