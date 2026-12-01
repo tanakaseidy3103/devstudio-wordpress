@@ -42,11 +42,23 @@ while ( have_posts() ) :
 			</div>
 
 			<div class="contact__form">
-				<?php if ( trim( get_the_content() ) ) : ?>
-					<div class="entry-content"><?php the_content(); ?></div>
-				<?php else : ?>
-					<p class="empty-state"><?php esc_html_e( 'The contact form will be available soon.', 'devstudio' ); ?></p>
-				<?php endif; ?>
+				<?php
+				// Optional intro text written in the page editor.
+				if ( trim( get_the_content() ) ) {
+					echo '<div class="entry-content">';
+					the_content();
+					echo '</div>';
+				}
+
+				$devstudio_form = devstudio_get_contact_form_shortcode();
+
+				if ( $devstudio_form ) {
+					// CF7 output is generated and escaped by the plugin itself.
+					echo do_shortcode( $devstudio_form ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+				} else {
+					echo '<p class="empty-state">' . esc_html__( 'The contact form will be available soon.', 'devstudio' ) . '</p>';
+				}
+				?>
 			</div>
 
 		</div>

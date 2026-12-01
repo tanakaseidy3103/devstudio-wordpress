@@ -19,6 +19,7 @@ $devstudio_includes = array(
 	'inc/enqueue.php',           // Styles and scripts.
 	'inc/helpers.php',           // Template helpers and static content.
 	'inc/custom-post-types.php', // Loads inc/post-types/*.
+	'inc/contact-form.php',      // Contact Form 7 integration.
 );
 
 foreach ( $devstudio_includes as $devstudio_file ) {
