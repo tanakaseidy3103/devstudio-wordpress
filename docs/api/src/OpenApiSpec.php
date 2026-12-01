@@ -39,12 +39,31 @@ Contact Form 7 admin routes (`/contact-forms`, `/contact-forms/{id}`, `/refill`,
 **Custom fields** (`_ds_client`, `_ds_year`, `_ds_project_url`, `_ds_role`, `_ds_is_demo`) are registered with
 `show_in_rest: false`, so they are **not** part of these responses.
 
-**Authentication** (needed for create, update and delete, and for `context=edit`)
-- **Cookie + nonce** (`cookieNonce`) — works in the local environment: log in to WordPress, then send the
-  `wp_rest` nonce in the `X-WP-Nonce` header together with the login cookies.
+**Authentication**
+
+| Operation | Authentication |
+|---|---|
+| `GET` (published content) | Not required |
+| `GET` with `context=edit` or a non-public `status` | Required |
+| `POST`, `PUT`, `PATCH`, `DELETE` on Projects, Project Categories and Testimonials | **Required** |
+| `POST` contact form feedback | Not required (public form) |
+
+- **Cookie + `X-WP-Nonce`** (`cookieNonce`) — the method that works on the local site:
+  1. Log in at `http://localhost/devstudio/wp-login.php` with a user that has the needed capability
+     (e.g. `edit_posts` for projects and testimonials, `manage_categories` for categories).
+  2. From the same browser session, get a REST nonce: `GET /devstudio/wp-admin/admin-ajax.php?action=rest-nonce`
+     returns `wp_create_nonce( 'wp_rest' )` as plain text (inside wp-admin it is also available as `wpApiSettings.nonce`).
+  3. Send the request with the WordPress login cookies **and** the header `X-WP-Nonce: <nonce>`
+     (or the `_wpnonce` query parameter). Without a nonce WordPress ignores the cookies and treats the request
+     as unauthenticated (401 on protected operations); an invalid or expired nonce returns
+     **403 `rest_cookie_invalid_nonce`**. Successful responses include a refreshed nonce in the `X-WP-Nonce` header.
+  4. Cookies are only sent by the browser to the same origin, so run these requests from a page on
+     `http://localhost` (e.g. the browser console while logged in) or from an HTTP client that keeps the cookies.
+     The hosted Swagger Editor cannot authenticate against `localhost`.
 - **Application Passwords** (`applicationPassword`) — WordPress only enables them when the site is served over
-  **HTTPS** or when `WP_ENVIRONMENT_TYPE` is `local`. The local XAMPP site currently runs over HTTP with the
-  environment type `production`, so Application Passwords are **not available** there (`wp_is_application_passwords_available()` returns false).
+  **HTTPS** or when `WP_ENVIRONMENT_TYPE` is `local`. The local XAMPP site currently runs over **HTTP** with the
+  environment type `production`, so Application Passwords are **unavailable** under its current configuration
+  (`wp_is_application_passwords_available()` returns false). This documentation does not change that configuration.
 - Without authentication protected operations return **401**; authenticated users without the required
   capability get **403**.
 
@@ -73,7 +92,7 @@ MD
             type: 'apiKey',
             in: 'header',
             name: 'X-WP-Nonce',
-            description: 'Recommended for the local environment. Logged-in WordPress cookie session plus a `wp_rest` nonce (created with `wp_create_nonce( \'wp_rest\' )`, e.g. available to the block editor as `wpApiSettings.nonce`) sent in the `X-WP-Nonce` header. Without a valid nonce the request is treated as unauthenticated.'
+            description: 'Works on the local site. Log in to WordPress, get a nonce from `GET /wp-admin/admin-ajax.php?action=rest-nonce` (or `wpApiSettings.nonce` inside wp-admin), then send the login cookies plus the `X-WP-Nonce` header. No nonce → treated as unauthenticated (401); invalid/expired nonce → 403 `rest_cookie_invalid_nonce`. Cookies are same-origin only: send requests from `http://localhost` or a client that keeps the session cookies.'
         ),
         new OA\SecurityScheme(
             securityScheme: 'applicationPassword',

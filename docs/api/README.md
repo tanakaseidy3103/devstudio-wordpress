@@ -28,7 +28,33 @@ Not documented on purpose: revisions/autosaves routes, Contact Form 7 admin rout
 | Cookie + nonce (`X-WP-Nonce`) | ✅ works | Log in, then send the `wp_rest` nonce in the `X-WP-Nonce` header with the login cookies. |
 | Application Passwords (HTTP Basic) | ❌ not available | WordPress enables them only over **HTTPS** or when `WP_ENVIRONMENT_TYPE` is `local`. The local site runs over HTTP with environment type `production`. |
 
-Without authentication, protected operations return **401**; logged-in users without the required capability get **403**.
+**`POST`, `PUT`, `PATCH` and `DELETE` on Projects, Project Categories and Testimonials require authentication.** Reading published content (`GET`) and submitting the contact form do not. Without authentication, protected operations return **401**; logged-in users without the required capability get **403**.
+
+### Cookie + `X-WP-Nonce` workflow (local site)
+
+1. Log in at `http://localhost/devstudio/wp-login.php` with a user that has the needed capability (`edit_posts` for projects/testimonials, `manage_categories` for categories).
+2. In the same browser session, get a REST nonce:
+   `GET http://localhost/devstudio/wp-admin/admin-ajax.php?action=rest-nonce` → returns the nonce as plain text.
+3. Send the API request with the login cookies **and** the header `X-WP-Nonce: <nonce>`. Example from the browser console on a `http://localhost/devstudio` page:
+   ```js
+   const nonce = await (await fetch('/devstudio/wp-admin/admin-ajax.php?action=rest-nonce')).text();
+   const res = await fetch('/devstudio/wp-json/wp/v2/ds_project?context=edit', { headers: { 'X-WP-Nonce': nonce } });
+   console.log(res.status, await res.json());
+   ```
+4. Without a nonce, WordPress ignores the cookies and treats the request as unauthenticated (401 on protected operations). An invalid or expired nonce returns **403 `rest_cookie_invalid_nonce`**. The nonce can also be sent as the `_wpnonce` query parameter.
+
+The hosted Swagger Editor cannot send your `localhost` cookies, so authenticated requests must be made from the browser on `http://localhost` or from an HTTP client that keeps the session cookies (Postman, Insomnia).
+
+Application Passwords stay unavailable until the site is served over HTTPS or `WP_ENVIRONMENT_TYPE` is set to `local` — a configuration change that is intentionally not part of this documentation work.
+
+## Notes on request bodies
+
+- `template` is **not** part of `ProjectInput` / `TestimonialInput`: no page templates are registered for `ds_project` or `ds_testimonial`, so WordPress rejects any non-empty value with `400 rest_invalid_param` (verified). Responses still contain `template: ""`.
+- Input schemas carry minimal examples (title, content, status `draft`, …) so Swagger Editor does not suggest placeholder values such as `"string"` for optional fields like `password`, `slug` or `date`.
+
+## Contact form status vs. HTTP code
+
+The Contact Form 7 endpoint returns **HTTP 200 for every processed submission**, including failures. Read the `status` field: `mail_sent` means `wp_mail()` accepted the message (not that it reached the inbox); `mail_failed` is the current local result because XAMPP has no SMTP configured (messages are still stored by Flamingo). Other statuses: `validation_failed`, `acceptance_missing`, `spam`, `aborted`.
 
 ## Prerequisites
 
@@ -88,7 +114,7 @@ Two rules learned while building it:
 2. **File → Import file** and select `docs/api/openapi.yaml` (or paste its content in the left panel).
 3. The editor validates the document and renders the operations on the right.
 
-"Try it out" will not reach `http://localhost` from the hosted editor (browser CORS / mixed-content restrictions). To send real requests, use a local Swagger UI or a client such as Postman or Insomnia.
+**Careful with "Try it out".** Browsers treat `http://localhost` as a trusted origin, so requests sent from the hosted editor **can reach the local site and are executed**, even when the browser then blocks reading the response (CORS). In particular, the contact form endpoint creates a **real submission** stored by Flamingo (this happened during testing: an entry with Swagger's default values `"string"` / `user@example.com`). Authenticated operations will not work from the hosted editor, because it cannot send your `localhost` login cookies. For deliberate tests, use the browser console on `http://localhost` or a client such as Postman or Insomnia.
 
 ## Environment-specific values
 

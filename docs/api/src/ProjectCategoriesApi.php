@@ -29,12 +29,17 @@ use OpenApi\Attributes as OA;
 )]
 #[OA\Schema(
     schema: 'ProjectCategoryInput',
+    description: 'Writable fields. Send only what you want to set; `name` is required when creating.',
     properties: [
-        new OA\Property(property: 'name', type: 'string', description: 'Required when creating.'),
-        new OA\Property(property: 'description', type: 'string'),
-        new OA\Property(property: 'slug', type: 'string'),
-        new OA\Property(property: 'parent', type: 'integer'),
-        new OA\Property(property: 'meta', type: 'object'),
+        new OA\Property(property: 'name', type: 'string', description: 'Required when creating.', example: 'Web Development'),
+        new OA\Property(property: 'description', type: 'string', example: 'Websites and web applications.'),
+        new OA\Property(property: 'slug', type: 'string', description: 'Generated from the name when omitted.'),
+        new OA\Property(property: 'parent', type: 'integer', description: 'ID of an existing parent category (0 = top level).'),
+        new OA\Property(property: 'meta', type: 'object', description: 'Registered term meta. The theme registers none, so omit it.'),
+    ],
+    example: [
+        'name'        => 'Web Development',
+        'description' => 'Websites and web applications.',
     ]
 )]
 #[OA\Schema(

@@ -30,7 +30,7 @@ use OpenApi\Attributes as OA;
         new OA\Property(property: 'content', ref: '#/components/schemas/RenderedContent'),
         new OA\Property(property: 'excerpt', ref: '#/components/schemas/RenderedExcerpt'),
         new OA\Property(property: 'featured_media', type: 'integer', description: 'Attachment ID of the featured image (0 = none).'),
-        new OA\Property(property: 'template', type: 'string'),
+        new OA\Property(property: 'template', type: 'string', readOnly: true, description: 'Always an empty string: no page templates are registered for this post type.', example: ''),
         new OA\Property(property: 'class_list', type: 'array', readOnly: true, items: new OA\Items(type: 'string')),
         new OA\Property(property: 'ds_project_category', type: 'array', description: 'Assigned project category term IDs.', items: new OA\Items(type: 'integer')),
         new OA\Property(property: 'password', type: 'string', description: '`context=edit` only.'),
@@ -41,19 +41,30 @@ use OpenApi\Attributes as OA;
 )]
 #[OA\Schema(
     schema: 'ProjectInput',
-    description: 'Writable fields for creating/updating a project. `title`, `content` and `excerpt` accept a plain string or `{ "raw": "..." }`.',
+    description: <<<'MD'
+Writable fields for creating/updating a project. All fields are optional; send only what you want to set.
+`title`, `content` and `excerpt` accept a plain string or `{ "raw": "..." }`.
+
+`template` is intentionally **not** listed: no page templates are registered for `ds_project`, so WordPress
+only accepts an empty value and rejects anything else with **400 `rest_invalid_param`** ("template is not one of .").
+MD,
     properties: [
         new OA\Property(property: 'title', type: 'string', example: 'Nimbus — SaaS Analytics Platform (demo)'),
-        new OA\Property(property: 'content', type: 'string'),
-        new OA\Property(property: 'excerpt', type: 'string'),
-        new OA\Property(property: 'status', type: 'string', enum: ['publish', 'future', 'draft', 'pending', 'private'], default: 'draft'),
-        new OA\Property(property: 'slug', type: 'string'),
-        new OA\Property(property: 'date', type: 'string', format: 'date-time', nullable: true),
-        new OA\Property(property: 'date_gmt', type: 'string', format: 'date-time', nullable: true),
-        new OA\Property(property: 'password', type: 'string'),
-        new OA\Property(property: 'featured_media', type: 'integer'),
-        new OA\Property(property: 'template', type: 'string'),
-        new OA\Property(property: 'ds_project_category', type: 'array', items: new OA\Items(type: 'integer')),
+        new OA\Property(property: 'content', type: 'string', example: 'Fictional case study used as demonstration content.'),
+        new OA\Property(property: 'excerpt', type: 'string', example: 'Product website and dashboard UI for a fictional analytics startup.'),
+        new OA\Property(property: 'status', type: 'string', enum: ['publish', 'future', 'draft', 'pending', 'private'], description: 'Defaults to `draft` when creating.', example: 'draft'),
+        new OA\Property(property: 'slug', type: 'string', description: 'Generated from the title when omitted.'),
+        new OA\Property(property: 'date', type: 'string', format: 'date-time', nullable: true, description: 'Publish date (site timezone). Omit to use the current date.'),
+        new OA\Property(property: 'date_gmt', type: 'string', format: 'date-time', nullable: true, description: 'Publish date (GMT). Omit to use the current date.'),
+        new OA\Property(property: 'password', type: 'string', description: 'Only to password-protect the project. Omit otherwise.'),
+        new OA\Property(property: 'featured_media', type: 'integer', description: 'ID of an existing media attachment (0 = none).'),
+        new OA\Property(property: 'ds_project_category', type: 'array', description: 'IDs of existing project categories.', items: new OA\Items(type: 'integer')),
+    ],
+    example: [
+        'title'   => 'Nimbus — SaaS Analytics Platform (demo)',
+        'content' => 'Fictional case study used as demonstration content.',
+        'excerpt' => 'Product website and dashboard UI for a fictional analytics startup.',
+        'status'  => 'draft',
     ]
 )]
 #[OA\Schema(

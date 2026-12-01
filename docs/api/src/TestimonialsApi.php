@@ -30,24 +30,34 @@ use OpenApi\Attributes as OA;
         new OA\Property(property: 'title', ref: '#/components/schemas/RenderedTitle'),
         new OA\Property(property: 'content', ref: '#/components/schemas/RenderedContent'),
         new OA\Property(property: 'featured_media', type: 'integer', description: 'Avatar attachment ID (0 = none).'),
-        new OA\Property(property: 'template', type: 'string'),
+        new OA\Property(property: 'template', type: 'string', readOnly: true, description: 'Always an empty string: no page templates are registered for this post type.', example: ''),
         new OA\Property(property: 'password', type: 'string', description: '`context=edit` only.'),
         new OA\Property(property: '_links', ref: '#/components/schemas/Links'),
     ]
 )]
 #[OA\Schema(
     schema: 'TestimonialInput',
-    description: 'Writable fields. `title` (author name) and `content` (quote) accept a plain string or `{ "raw": "..." }`.',
+    description: <<<'MD'
+Writable fields. All fields are optional; send only what you want to set.
+`title` (author name) and `content` (quote) accept a plain string or `{ "raw": "..." }`.
+
+`template` is intentionally **not** listed: no page templates are registered for `ds_testimonial`, so WordPress
+only accepts an empty value and rejects anything else with **400 `rest_invalid_param`**.
+MD,
     properties: [
-        new OA\Property(property: 'title', type: 'string', example: 'Alex Morgan'),
-        new OA\Property(property: 'content', type: 'string'),
-        new OA\Property(property: 'status', type: 'string', enum: ['publish', 'future', 'draft', 'pending', 'private'], default: 'draft'),
-        new OA\Property(property: 'slug', type: 'string'),
-        new OA\Property(property: 'date', type: 'string', format: 'date-time', nullable: true),
-        new OA\Property(property: 'date_gmt', type: 'string', format: 'date-time', nullable: true),
-        new OA\Property(property: 'password', type: 'string'),
-        new OA\Property(property: 'featured_media', type: 'integer'),
-        new OA\Property(property: 'template', type: 'string'),
+        new OA\Property(property: 'title', type: 'string', description: 'Author name.', example: 'Alex Morgan (fictional)'),
+        new OA\Property(property: 'content', type: 'string', description: 'Quote.', example: 'Demo testimonial used as placeholder content.'),
+        new OA\Property(property: 'status', type: 'string', enum: ['publish', 'future', 'draft', 'pending', 'private'], description: 'Defaults to `draft` when creating.', example: 'draft'),
+        new OA\Property(property: 'slug', type: 'string', description: 'Generated from the title when omitted.'),
+        new OA\Property(property: 'date', type: 'string', format: 'date-time', nullable: true, description: 'Omit to use the current date.'),
+        new OA\Property(property: 'date_gmt', type: 'string', format: 'date-time', nullable: true, description: 'Omit to use the current date.'),
+        new OA\Property(property: 'password', type: 'string', description: 'Only to password-protect the item. Omit otherwise.'),
+        new OA\Property(property: 'featured_media', type: 'integer', description: 'ID of an existing media attachment used as avatar (0 = none).'),
+    ],
+    example: [
+        'title'   => 'Alex Morgan (fictional)',
+        'content' => 'Demo testimonial used as placeholder content.',
+        'status'  => 'draft',
     ]
 )]
 #[OA\Schema(

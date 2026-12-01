@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   title: 'DevStudio REST API'
-  description: "Endpoints exposed by the **DevStudio** WordPress site.\n\nThe DevStudio theme does **not** register custom REST routes (`register_rest_route`).\nThe routes below exist because the theme registers its content types with `show_in_rest: true`,\nso WordPress core serves them through its standard controllers, plus the Contact Form 7\nsubmission endpoint used by the Contact page.\n\n**Documented**\n- `ds_project` (Projects), `ds_project_category` (Project categories), `ds_testimonial` (Testimonials)\n- `contact-form-7/v1/contact-forms/{id}/feedback` (contact form submission)\n\n**Intentionally not documented** (they exist but are internal/editor features): revisions and autosaves routes,\nContact Form 7 admin routes (`/contact-forms`, `/contact-forms/{id}`, `/refill`, `/feedback/schema`), and the rest of WordPress core.\n\n**Custom fields** (`_ds_client`, `_ds_year`, `_ds_project_url`, `_ds_role`, `_ds_is_demo`) are registered with\n`show_in_rest: false`, so they are **not** part of these responses.\n\n**Authentication** (needed for create, update and delete, and for `context=edit`)\n- **Cookie + nonce** (`cookieNonce`) — works in the local environment: log in to WordPress, then send the\n  `wp_rest` nonce in the `X-WP-Nonce` header together with the login cookies.\n- **Application Passwords** (`applicationPassword`) — WordPress only enables them when the site is served over\n  **HTTPS** or when `WP_ENVIRONMENT_TYPE` is `local`. The local XAMPP site currently runs over HTTP with the\n  environment type `production`, so Application Passwords are **not available** there (`wp_is_application_passwords_available()` returns false).\n- Without authentication protected operations return **401**; authenticated users without the required\n  capability get **403**.\n\n**Verification:** public (unauthenticated) responses and error codes were tested against the local site.\nAuthenticated success responses (201/200 on create, update, delete) and the 403 responses follow WordPress core\ncontroller behavior and were **not executed**, to avoid creating or changing content.\n\n**Environment-specific values:** the server URL (`http://localhost/devstudio/wp-json`) and the contact form ID (`25`)\nbelong to the local development site and will differ in other environments."
+  description: "Endpoints exposed by the **DevStudio** WordPress site.\n\nThe DevStudio theme does **not** register custom REST routes (`register_rest_route`).\nThe routes below exist because the theme registers its content types with `show_in_rest: true`,\nso WordPress core serves them through its standard controllers, plus the Contact Form 7\nsubmission endpoint used by the Contact page.\n\n**Documented**\n- `ds_project` (Projects), `ds_project_category` (Project categories), `ds_testimonial` (Testimonials)\n- `contact-form-7/v1/contact-forms/{id}/feedback` (contact form submission)\n\n**Intentionally not documented** (they exist but are internal/editor features): revisions and autosaves routes,\nContact Form 7 admin routes (`/contact-forms`, `/contact-forms/{id}`, `/refill`, `/feedback/schema`), and the rest of WordPress core.\n\n**Custom fields** (`_ds_client`, `_ds_year`, `_ds_project_url`, `_ds_role`, `_ds_is_demo`) are registered with\n`show_in_rest: false`, so they are **not** part of these responses.\n\n**Authentication**\n\n| Operation | Authentication |\n|---|---|\n| `GET` (published content) | Not required |\n| `GET` with `context=edit` or a non-public `status` | Required |\n| `POST`, `PUT`, `PATCH`, `DELETE` on Projects, Project Categories and Testimonials | **Required** |\n| `POST` contact form feedback | Not required (public form) |\n\n- **Cookie + `X-WP-Nonce`** (`cookieNonce`) — the method that works on the local site:\n  1. Log in at `http://localhost/devstudio/wp-login.php` with a user that has the needed capability\n     (e.g. `edit_posts` for projects and testimonials, `manage_categories` for categories).\n  2. From the same browser session, get a REST nonce: `GET /devstudio/wp-admin/admin-ajax.php?action=rest-nonce`\n     returns `wp_create_nonce( 'wp_rest' )` as plain text (inside wp-admin it is also available as `wpApiSettings.nonce`).\n  3. Send the request with the WordPress login cookies **and** the header `X-WP-Nonce: <nonce>`\n     (or the `_wpnonce` query parameter). Without a nonce WordPress ignores the cookies and treats the request\n     as unauthenticated (401 on protected operations); an invalid or expired nonce returns\n     **403 `rest_cookie_invalid_nonce`**. Successful responses include a refreshed nonce in the `X-WP-Nonce` header.\n  4. Cookies are only sent by the browser to the same origin, so run these requests from a page on\n     `http://localhost` (e.g. the browser console while logged in) or from an HTTP client that keeps the cookies.\n     The hosted Swagger Editor cannot authenticate against `localhost`.\n- **Application Passwords** (`applicationPassword`) — WordPress only enables them when the site is served over\n  **HTTPS** or when `WP_ENVIRONMENT_TYPE` is `local`. The local XAMPP site currently runs over **HTTP** with the\n  environment type `production`, so Application Passwords are **unavailable** under its current configuration\n  (`wp_is_application_passwords_available()` returns false). This documentation does not change that configuration.\n- Without authentication protected operations return **401**; authenticated users without the required\n  capability get **403**.\n\n**Verification:** public (unauthenticated) responses and error codes were tested against the local site.\nAuthenticated success responses (201/200 on create, update, delete) and the 403 responses follow WordPress core\ncontroller behavior and were **not executed**, to avoid creating or changing content.\n\n**Environment-specific values:** the server URL (`http://localhost/devstudio/wp-json`) and the contact form ID (`25`)\nbelong to the local development site and will differ in other environments."
   version: 0.1.0
 servers:
   -
@@ -13,7 +13,7 @@ paths:
       tags:
         - 'Contact Form'
       summary: 'Submit the contact form'
-      description: 'Public endpoint used by the Contact page (Contact Form 7 JavaScript). Messages are e-mailed to the configured recipient and stored by the Flamingo plugin.'
+      description: 'Public endpoint used by the Contact page (Contact Form 7 JavaScript). No authentication required. Valid messages are stored by the Flamingo plugin and passed to `wp_mail()` for the configured recipient. HTTP 200 is returned for every processed submission, so the `status` field is the only indicator of the result. Note: each call is a real submission — avoid sending test data to a production site.'
       operationId: submitContactForm
       parameters:
         -
@@ -32,7 +32,7 @@ paths:
         required: true
       responses:
         '200':
-          description: 'Submission processed. Check `status`.'
+          description: 'Submission processed. **HTTP 200 does not mean the e-mail was sent or delivered** — check `status` (`mail_sent`, `mail_failed`, `validation_failed`, `acceptance_missing`, `spam`, `aborted`).'
           content:
             application/json:
               schema:
@@ -44,6 +44,9 @@ paths:
                 acceptance_missing:
                   summary: 'No privacy consent'
                   value: { contact_form_id: 25, status: acceptance_missing, message: 'Please accept the privacy terms to send your message.', invalid_fields: [], posted_data_hash: '', into: '#wpcf7-f25-p11-o1' }
+                mail_failed:
+                  summary: 'Valid submission, e-mail not sent (current local state, no SMTP)'
+                  value: { contact_form_id: 25, status: mail_failed, message: 'Sorry, your message could not be sent right now. Please try again later.', invalid_fields: [], posted_data_hash: '<hash>', into: '#wpcf7-f25-p11-o1' }
         '400':
           description: 'Missing or invalid unit tag (`wpcf7_unit_tag_not_found`).'
           content:
@@ -882,14 +885,14 @@ components:
           example: wpcf7-f25-p11-o1-ve-your-email
     ContactFeedback:
       type: object
-      description: 'Submission result. The HTTP status is 200 for every processed submission; the outcome is in `status`.'
+      description: 'Submission result. The HTTP status is **200 for every processed submission — including failed ones**. Always read `status` to know the outcome; HTTP 200 does not mean the e-mail was delivered.'
       properties:
         contact_form_id:
           type: integer
           example: 25
         status:
           type: string
-          description: '`mail_sent`: delivered to the mail system. `mail_failed`: mail could not be sent (current local state: XAMPP has no SMTP; the message is still stored by Flamingo). `validation_failed`: see `invalid_fields`. `acceptance_missing`: privacy consent not given. `spam` / `aborted`: rejected by spam checks or a hook.'
+          description: "- `mail_sent` — `wp_mail()` returned true: the message was **handed to the mail transport**. This does not guarantee delivery to the inbox (spam filters, SMTP rejection, etc.).\n- `mail_failed` — `wp_mail()` returned false. **Current local state:** XAMPP has no SMTP configured, so valid submissions end with `mail_failed`; the message is still stored by the Flamingo plugin.\n- `validation_failed` — one or more fields are invalid; see `invalid_fields`.\n- `acceptance_missing` — the privacy consent checkbox was not accepted.\n- `spam` — rejected by spam checks.\n- `aborted` — submission stopped by a plugin hook.\n\nObserved on the local site: `validation_failed`, `acceptance_missing`, `mail_failed`. The other statuses come from the Contact Form 7 6.1.7 source code."
           enum:
             - mail_sent
             - mail_failed
@@ -951,18 +954,27 @@ components:
           $ref: '#/components/schemas/Links'
     ProjectCategoryInput:
       type: object
+      description: 'Writable fields. Send only what you want to set; `name` is required when creating.'
       properties:
         name:
           type: string
           description: 'Required when creating.'
+          example: 'Web Development'
         description:
           type: string
+          example: 'Websites and web applications.'
         slug:
           type: string
+          description: 'Generated from the name when omitted.'
         parent:
           type: integer
+          description: 'ID of an existing parent category (0 = top level).'
         meta:
           type: object
+          description: 'Registered term meta. The theme registers none, so omit it.'
+      example:
+        name: 'Web Development'
+        description: 'Websites and web applications.'
     DeletedProjectCategory:
       type: object
       properties:
@@ -1023,6 +1035,9 @@ components:
           description: 'Attachment ID of the featured image (0 = none).'
         template:
           type: string
+          description: 'Always an empty string: no page templates are registered for this post type.'
+          readOnly: true
+          example: ''
         class_list:
           type: array
           items:
@@ -1048,44 +1063,56 @@ components:
           $ref: '#/components/schemas/Links'
     ProjectInput:
       type: object
-      description: 'Writable fields for creating/updating a project. `title`, `content` and `excerpt` accept a plain string or `{ "raw": "..." }`.'
+      description: "Writable fields for creating/updating a project. All fields are optional; send only what you want to set.\n`title`, `content` and `excerpt` accept a plain string or `{ \"raw\": \"...\" }`.\n\n`template` is intentionally **not** listed: no page templates are registered for `ds_project`, so WordPress\nonly accepts an empty value and rejects anything else with **400 `rest_invalid_param`** (\"template is not one of .\")."
       properties:
         title:
           type: string
           example: 'Nimbus — SaaS Analytics Platform (demo)'
         content:
           type: string
+          example: 'Fictional case study used as demonstration content.'
         excerpt:
           type: string
+          example: 'Product website and dashboard UI for a fictional analytics startup.'
         status:
           type: string
+          description: 'Defaults to `draft` when creating.'
           enum:
             - publish
             - future
             - draft
             - pending
             - private
-          default: draft
+          example: draft
         slug:
           type: string
+          description: 'Generated from the title when omitted.'
         date:
           type: string
           format: date-time
+          description: 'Publish date (site timezone). Omit to use the current date.'
           nullable: true
         date_gmt:
           type: string
           format: date-time
+          description: 'Publish date (GMT). Omit to use the current date.'
           nullable: true
         password:
           type: string
+          description: 'Only to password-protect the project. Omit otherwise.'
         featured_media:
           type: integer
-        template:
-          type: string
+          description: 'ID of an existing media attachment (0 = none).'
         ds_project_category:
           type: array
+          description: 'IDs of existing project categories.'
           items:
             type: integer
+      example:
+        title: 'Nimbus — SaaS Analytics Platform (demo)'
+        content: 'Fictional case study used as demonstration content.'
+        excerpt: 'Product website and dashboard UI for a fictional analytics startup.'
+        status: draft
     DeletedProject:
       type: object
       description: 'Response of a permanent delete (`force=true`).'
@@ -1218,6 +1245,9 @@ components:
           description: 'Avatar attachment ID (0 = none).'
         template:
           type: string
+          description: 'Always an empty string: no page templates are registered for this post type.'
+          readOnly: true
+          example: ''
         password:
           type: string
           description: '`context=edit` only.'
@@ -1225,38 +1255,49 @@ components:
           $ref: '#/components/schemas/Links'
     TestimonialInput:
       type: object
-      description: 'Writable fields. `title` (author name) and `content` (quote) accept a plain string or `{ "raw": "..." }`.'
+      description: "Writable fields. All fields are optional; send only what you want to set.\n`title` (author name) and `content` (quote) accept a plain string or `{ \"raw\": \"...\" }`.\n\n`template` is intentionally **not** listed: no page templates are registered for `ds_testimonial`, so WordPress\nonly accepts an empty value and rejects anything else with **400 `rest_invalid_param`**."
       properties:
         title:
           type: string
-          example: 'Alex Morgan'
+          description: 'Author name.'
+          example: 'Alex Morgan (fictional)'
         content:
           type: string
+          description: Quote.
+          example: 'Demo testimonial used as placeholder content.'
         status:
           type: string
+          description: 'Defaults to `draft` when creating.'
           enum:
             - publish
             - future
             - draft
             - pending
             - private
-          default: draft
+          example: draft
         slug:
           type: string
+          description: 'Generated from the title when omitted.'
         date:
           type: string
           format: date-time
+          description: 'Omit to use the current date.'
           nullable: true
         date_gmt:
           type: string
           format: date-time
+          description: 'Omit to use the current date.'
           nullable: true
         password:
           type: string
+          description: 'Only to password-protect the item. Omit otherwise.'
         featured_media:
           type: integer
-        template:
-          type: string
+          description: 'ID of an existing media attachment used as avatar (0 = none).'
+      example:
+        title: 'Alex Morgan (fictional)'
+        content: 'Demo testimonial used as placeholder content.'
+        status: draft
     DeletedTestimonial:
       type: object
       properties:
@@ -1279,7 +1320,7 @@ components:
           schema:
             $ref: '#/components/schemas/WpError'
     Forbidden:
-      description: 'Authenticated but without the required capability — same error codes as 401. WordPress returns 403 instead of 401 when a user is logged in (`rest_authorization_required_code()`). Documented from WordPress core behavior; not executed against the local site.'
+      description: 'Authenticated but without the required capability — same error codes as 401; WordPress returns 403 instead of 401 when a user is logged in (`rest_authorization_required_code()`). Also returned for cookie authentication with an invalid or expired nonce (`rest_cookie_invalid_nonce`). Documented from WordPress core source; not executed against the local site.'
       content:
         application/json:
           schema:
@@ -1489,7 +1530,7 @@ components:
   securitySchemes:
     cookieNonce:
       type: apiKey
-      description: "Recommended for the local environment. Logged-in WordPress cookie session plus a `wp_rest` nonce (created with `wp_create_nonce( 'wp_rest' )`, e.g. available to the block editor as `wpApiSettings.nonce`) sent in the `X-WP-Nonce` header. Without a valid nonce the request is treated as unauthenticated."
+      description: 'Works on the local site. Log in to WordPress, get a nonce from `GET /wp-admin/admin-ajax.php?action=rest-nonce` (or `wpApiSettings.nonce` inside wp-admin), then send the login cookies plus the `X-WP-Nonce` header. No nonce → treated as unauthenticated (401); invalid/expired nonce → 403 `rest_cookie_invalid_nonce`. Cookies are same-origin only: send requests from `http://localhost` or a client that keeps the session cookies.'
       name: X-WP-Nonce
       in: header
     applicationPassword:
