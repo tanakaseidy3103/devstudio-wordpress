@@ -2,7 +2,8 @@
 
 @use "../abstracts" as *;
 
-.hero {
+// First screen of the front page.
+.home-introduction {
   &__inner {
     display: grid;
     gap: var(--space-2xl);

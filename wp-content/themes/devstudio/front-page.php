@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 get_header();
 
 $devstudio_sections = array(
-	'hero',
+	'home-introduction',
 	'introduction',
 	'services',
 	'projects',
