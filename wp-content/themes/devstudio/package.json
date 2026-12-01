@@ -1,0 +1,15 @@
+{
+  "name": "devstudio-theme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DevStudio custom WordPress theme — Sass build scripts.",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "sass": "sass assets/scss/main.scss assets/css/main.css --style=expanded --source-map",
+    "watch": "sass assets/scss/main.scss assets/css/main.css --style=expanded --source-map --watch",
+    "build": "sass assets/scss/main.scss assets/css/main.css --style=compressed --no-source-map"
+  },
+  "devDependencies": {
+    "sass": "^1.83.0"
+  }
+}

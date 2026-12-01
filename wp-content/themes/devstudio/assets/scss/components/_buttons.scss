@@ -1,0 +1,81 @@
+// Buttons and text links (Figma: Button component).
+
+@use "../abstracts" as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 44px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  transition: box-shadow $transition, background-color $transition, border-color $transition;
+
+  .icon {
+    width: 18px;
+    height: 18px;
+    transition: transform $transition;
+  }
+
+  &:hover .icon {
+    transform: translateX(4px);
+  }
+
+  &--large {
+    padding: var(--space-md) var(--space-xl);
+    font-size: 1rem;
+  }
+
+  &--medium {
+    padding: var(--space-sm) var(--space-lg);
+    font-size: 0.875rem;
+  }
+
+  &--primary {
+    color: var(--color-text-on-accent);
+    background: var(--gradient-brand);
+
+    &:hover {
+      color: var(--color-text-on-accent);
+      box-shadow: $glow-violet;
+    }
+  }
+
+  &--secondary {
+    color: var(--color-text-primary);
+    background: var(--color-bg-surface);
+    border-color: var(--color-border-strong);
+
+    &:hover {
+      color: var(--color-text-primary);
+      background: var(--color-bg-elevated);
+      border-color: var(--color-accent-primary);
+    }
+  }
+
+  &--ghost {
+    color: var(--color-text-primary);
+
+    &:hover {
+      background: var(--color-bg-subtle);
+    }
+  }
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  .icon {
+    width: 16px;
+    height: 16px;
+  }
+}

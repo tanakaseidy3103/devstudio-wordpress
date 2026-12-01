@@ -1,0 +1,130 @@
+// Sticky header + responsive navigation.
+
+@use "../abstracts" as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgb(11 13 23 / 80%);
+  border-bottom: 1px solid var(--color-border-default);
+  backdrop-filter: blur(24px);
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-height);
+    gap: var(--space-lg);
+  }
+}
+
+.site-branding__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-branding__mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  color: var(--color-text-on-accent);
+  background: var(--gradient-brand);
+  border-radius: 10px;
+
+  .icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+// Mobile toggle (44×44 touch target).
+.site-nav-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+
+  &__close {
+    display: none;
+  }
+
+  &[aria-expanded="true"] {
+    .site-nav-toggle__open {
+      display: none;
+    }
+
+    .site-nav-toggle__close {
+      display: block;
+    }
+  }
+
+  @include mq("lg") {
+    display: none;
+  }
+}
+
+.site-nav {
+  position: fixed;
+  inset: var(--header-height) 0 0 0;
+  display: none;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-md);
+  background: var(--color-bg-base);
+
+  &.is-open {
+    display: flex;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+
+  &__link,
+  .menu-item > a {
+    display: block;
+    padding: var(--space-sm) 0;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+  }
+
+  .current-menu-item > a,
+  [aria-current="page"] {
+    color: var(--color-text-primary);
+  }
+
+  @include mq("lg") {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-xl);
+    padding: 0;
+    background: none;
+
+    &__list {
+      flex-direction: row;
+      gap: var(--space-lg);
+    }
+
+    &__link,
+    .menu-item > a {
+      padding: var(--space-xs) 0;
+      font-size: 0.875rem;
+    }
+  }
+}

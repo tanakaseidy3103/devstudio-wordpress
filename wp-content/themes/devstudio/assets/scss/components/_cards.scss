@@ -1,0 +1,136 @@
+// Cards (Figma: Service, Project, Testimonial and Blog cards).
+
+@use "../abstracts" as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-xl);
+  overflow: hidden;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  transition: transform 250ms ease-out, border-color 250ms ease-out, box-shadow 250ms ease-out;
+
+  &:hover {
+    border-color: rgb(124 92 255 / 60%);
+    box-shadow: $shadow-elevated;
+    transform: translateY(-4px);
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding: var(--space-lg);
+  }
+
+  &__title {
+    font-size: 1.375rem;
+
+    a {
+      text-decoration: none;
+    }
+  }
+}
+
+// Cards with media have no outer padding.
+.project-card,
+.blog-card {
+  gap: 0;
+  padding: 0;
+}
+
+.project-card {
+  border-radius: var(--radius-xl);
+
+  &__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+}
+
+.blog-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+.project-card__media,
+.blog-card__media {
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: var(--color-bg-deep);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.media-placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  background:
+    radial-gradient(circle at 20% 20%, rgb(124 92 255 / 25%), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgb(62 224 245 / 18%), transparent 55%),
+    var(--color-bg-deep);
+
+  &--hero {
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-xl);
+  }
+}
+
+.service-card__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  color: var(--color-accent-secondary);
+  background: rgb(124 92 255 / 14%);
+  border: 1px solid rgb(124 92 255 / 35%);
+  border-radius: var(--radius-md);
+}
+
+.testimonial-card {
+  &__quote {
+    font-size: 1.125rem;
+    color: var(--color-text-primary);
+  }
+
+  &__author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  &__avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+  }
+
+  &__name {
+    display: block;
+    color: var(--color-text-primary);
+  }
+
+  &__role {
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+  }
+
+  .badge {
+    align-self: flex-start;
+  }
+}

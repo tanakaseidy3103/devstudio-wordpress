@@ -1,0 +1,21 @@
+// =====================================================================
+// DevStudio — stylesheet entry point.
+// Only @use statements here. Compiled to assets/css/main.css.
+// Order: base → layout → components → pages.
+// =====================================================================
+
+@use "base/reset";
+@use "base/root";
+@use "base/base";
+
+@use "layout/container";
+@use "layout/header";
+@use "layout/footer";
+
+@use "components/buttons";
+@use "components/badges";
+@use "components/cards";
+@use "components/forms";
+
+@use "pages/home";
+@use "pages/content";

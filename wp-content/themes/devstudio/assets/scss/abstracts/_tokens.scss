@@ -1,0 +1,58 @@
+// =====================================================================
+// Design tokens — mirror the Figma variables (see docs/design-system.md).
+// Sass maps are the single source; base/_root.scss exports them as
+// CSS custom properties.
+// =====================================================================
+
+$colors: (
+  "bg-deep": #07080f,
+  "bg-base": #0b0d17,
+  "bg-subtle": #10121f,
+  "bg-surface": #151827,
+  "bg-elevated": #1e2235,
+  "border-default": #2a2f47,
+  "border-strong": #3b4160,
+  "text-primary": #f5f7ff,
+  "text-secondary": #a9aecb,
+  "text-muted": #8b91b0,
+  "text-on-accent": #ffffff,
+  "accent-primary": #7c5cff,
+  "accent-primary-hover": #9b7bff,
+  "accent-secondary": #3ee0f5,
+  "status-success": #34d399,
+  "status-warning": #fbbf24,
+  "status-error": #f87171,
+);
+
+$space: (
+  "2xs": 4px,
+  "xs": 8px,
+  "sm": 12px,
+  "md": 16px,
+  "lg": 24px,
+  "xl": 32px,
+  "2xl": 48px,
+  "3xl": 64px,
+  "4xl": 96px,
+  "5xl": 128px,
+);
+
+$radius: (
+  "sm": 8px,
+  "md": 12px,
+  "lg": 20px,
+  "xl": 28px,
+  "full": 999px,
+);
+
+$font-heading: "Sora", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+$font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+$gradient-brand: linear-gradient(90deg, #7c5cff 0%, #3ee0f5 100%);
+
+$shadow-card: 0 8px 24px rgb(0 0 0 / 35%);
+$shadow-elevated: 0 24px 64px -8px rgb(0 0 0 / 50%);
+$glow-violet: 0 8px 32px rgb(124 92 255 / 45%);
+
+$container: 1280px;
+$transition: 200ms ease-out;

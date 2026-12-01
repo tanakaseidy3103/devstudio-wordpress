@@ -1,0 +1,48 @@
+// Site footer.
+
+@use "../abstracts" as *;
+
+.site-footer {
+  padding-top: var(--space-3xl);
+  font-size: 0.875rem;
+  background: var(--color-bg-deep);
+  border-top: 1px solid var(--color-border-default);
+
+  &__inner {
+    display: grid;
+    gap: var(--space-xl);
+
+    @include mq("lg") {
+      grid-template-columns: 2fr 3fr;
+    }
+  }
+
+  &__name {
+    margin-bottom: var(--space-sm);
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-text-primary);
+  }
+
+  &__description {
+    max-width: 360px;
+  }
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md) var(--space-lg);
+  }
+
+  &__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-sm);
+    padding-block: var(--space-lg);
+    margin-top: var(--space-2xl);
+    color: var(--color-text-muted);
+    border-top: 1px solid var(--color-border-default);
+  }
+}

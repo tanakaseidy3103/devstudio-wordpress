@@ -1,0 +1,85 @@
+// Global element styles, typography and accessibility helpers.
+
+@use "../abstracts" as *;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--space-md));
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-base);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
+}
+
+h3 {
+  font-size: 1.375rem;
+}
+
+a {
+  color: var(--color-text-primary);
+  text-underline-offset: 3px;
+  transition: color $transition;
+
+  &:hover {
+    color: var(--color-accent-secondary);
+  }
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+.text-gradient {
+  color: transparent;
+  background: var(--gradient-brand);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.screen-reader-text {
+  @include visually-hidden;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  z-index: 1000;
+  padding: var(--space-xs) var(--space-md);
+  color: var(--color-text-on-accent);
+  background: var(--color-accent-primary);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+.entry-content {
+  > * + * {
+    margin-top: var(--space-md);
+  }
+}
