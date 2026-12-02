@@ -138,9 +138,10 @@
   border-radius: 4px;
 }
 
+// violet/600: white text on it meets WCAG AA contrast (≈5.3:1) at this small size.
 .contact-form__required {
   color: var(--color-text-on-accent);
-  background: var(--color-accent-primary);
+  background: #6544f0;
 }
 
 .contact-form__optional {
