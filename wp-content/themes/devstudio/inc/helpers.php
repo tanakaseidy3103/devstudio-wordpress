@@ -311,3 +311,31 @@ function devstudio_get_service_url( $slug ) {
  * "Category:" style prefix is redundant.
  */
 add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
+
+/**
+ * Mark the right parent menu item as current.
+ *
+ * WordPress adds "current_page_parent" to the Posts page item on every
+ * non-page view, so "Blog" was highlighted on projects, search results
+ * and the 404 page. Project views mark the Portfolio page instead.
+ *
+ * @param string[] $classes Menu item classes.
+ * @param WP_Post  $item    Menu item.
+ * @return string[]
+ */
+function devstudio_blog_menu_item_classes( $classes, $item ) {
+	$is_blog_view = is_home() || is_singular( 'post' ) || is_category() || is_tag() || is_date() || is_author();
+
+	if ( ! $is_blog_view && (int) $item->object_id === (int) get_option( 'page_for_posts' ) ) {
+		$classes = array_diff( $classes, array( 'current_page_parent' ) );
+	}
+
+	$is_project_view = is_singular( 'ds_project' ) || is_tax( 'ds_project_category' );
+
+	if ( $is_project_view && (int) $item->object_id === devstudio_get_portfolio_page_id() ) {
+		$classes[] = 'current_page_parent';
+	}
+
+	return $classes;
+}
+add_filter( 'nav_menu_css_class', 'devstudio_blog_menu_item_classes', 10, 2 );
