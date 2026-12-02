@@ -75,6 +75,15 @@ msgstr "Webサイト、WordPressプラットフォーム、AIを活用したソ�
 msgid "© %1$s %2$s. Portfolio project — clients, projects and testimonials are fictional."
 msgstr "© %1$s %2$s　ポートフォリオ用のサイトです。掲載しているクライアント・実績・お客様の声は架空のものです。"
 
+msgid "Site map"
+msgstr "サイトマップ"
+
+msgid "About this site"
+msgstr "このサイトについて"
+
+msgid "Source code on GitHub"
+msgstr "GitHubのソースコード"
+
 # ---------------------------------------------------------------------
 # Home
 # ---------------------------------------------------------------------

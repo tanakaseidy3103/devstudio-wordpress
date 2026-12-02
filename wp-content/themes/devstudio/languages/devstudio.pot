@@ -7,7 +7,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: devstudio\n"
 
-#: inc/helpers.php:232
+#: inc/helpers.php:237
 #. translators: %d: minutes.
 msgid "%d min read"
 msgid_plural "%d min read"
@@ -28,6 +28,7 @@ msgid_plural "(%s projects)"
 msgstr[0] ""
 msgstr[1] ""
 
+#: footer.php:65
 #: single-ds_project.php:19
 msgid "(opens in a new tab)"
 msgstr ""
@@ -41,7 +42,7 @@ msgstr ""
 msgid "A clear process from idea to launch"
 msgstr ""
 
-#: footer.php:18
+#: footer.php:21
 msgid "A digital studio crafting websites, WordPress platforms and AI-powered solutions for ambitious teams."
 msgstr ""
 
@@ -49,12 +50,16 @@ msgstr ""
 msgid "A digital studio for the AI era"
 msgstr ""
 
-#: inc/helpers.php:33
+#: inc/helpers.php:37
 msgid "AI Solutions"
 msgstr ""
 
-#: inc/helpers.php:263
+#: inc/helpers.php:268
 msgid "About"
+msgstr ""
+
+#: footer.php:59
+msgid "About this site"
 msgstr ""
 
 #: inc/post-types/project.php:139
@@ -126,7 +131,7 @@ msgid "Be a trusted partner for teams adopting modern web and AI technologies."
 msgstr ""
 
 #: home.php:18
-#: inc/helpers.php:266
+#: inc/helpers.php:271
 msgid "Blog"
 msgstr ""
 
@@ -181,7 +186,7 @@ msgstr ""
 msgid "Concept"
 msgstr ""
 
-#: header.php:57
+#: header.php:50
 msgid "Contact"
 msgstr ""
 
@@ -189,7 +194,7 @@ msgstr ""
 msgid "Cover image"
 msgstr ""
 
-#: inc/helpers.php:216
+#: inc/helpers.php:221
 #: inc/post-types/project.php:82
 #: inc/post-types/testimonial.php:25
 msgid "Demo content"
@@ -208,11 +213,11 @@ msgstr ""
 msgid "DevStudio designs and builds websites, platforms and intelligent tools that help teams work better and reach more people."
 msgstr ""
 
-#: inc/helpers.php:60
+#: inc/helpers.php:65
 msgid "Development"
 msgstr ""
 
-#: inc/helpers.php:38
+#: inc/helpers.php:43
 msgid "Digital Transformation"
 msgstr ""
 
@@ -220,7 +225,7 @@ msgstr ""
 msgid "Digital solutions"
 msgstr ""
 
-#: inc/helpers.php:52
+#: inc/helpers.php:57
 msgid "Discovery"
 msgstr ""
 
@@ -261,7 +266,7 @@ msgstr ""
 msgid "F Y"
 msgstr ""
 
-#: inc/helpers.php:24
+#: inc/helpers.php:26
 msgid "Fast, accessible and scalable websites and web apps built with modern technologies."
 msgstr ""
 
@@ -292,10 +297,6 @@ msgstr ""
 msgid "Filter projects by category"
 msgstr ""
 
-#: footer.php:23
-msgid "Footer"
-msgstr ""
-
 #: inc/theme-setup.php:47
 msgid "Footer Menu"
 msgstr ""
@@ -316,7 +317,7 @@ msgstr ""
 msgid "Help businesses grow with digital products that are useful, fast and accessible."
 msgstr ""
 
-#: inc/helpers.php:262
+#: inc/helpers.php:267
 msgid "Home"
 msgstr ""
 
@@ -332,7 +333,7 @@ msgstr ""
 msgid "Insights & articles"
 msgstr ""
 
-#: inc/helpers.php:29
+#: inc/helpers.php:32
 msgid "Interfaces designed around real users, with clear hierarchy and consistent design systems."
 msgstr ""
 
@@ -341,7 +342,7 @@ msgstr ""
 msgid "Latest content"
 msgstr ""
 
-#: inc/helpers.php:64
+#: inc/helpers.php:69
 msgid "Launch"
 msgstr ""
 
@@ -365,7 +366,7 @@ msgstr ""
 msgid "Live demo URL"
 msgstr ""
 
-#: header.php:40
+#: header.php:33
 msgid "Menu"
 msgstr ""
 
@@ -377,7 +378,7 @@ msgstr ""
 msgid "Mission, vision and values"
 msgstr ""
 
-#: inc/helpers.php:39
+#: inc/helpers.php:44
 msgid "Modernizing processes and platforms so teams can move faster with less friction."
 msgstr ""
 
@@ -449,7 +450,7 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
-#: inc/helpers.php:265
+#: inc/helpers.php:270
 #: inc/post-types/project.php:115
 #: template-parts/sections/portfolio-listing.php:25
 #: template-parts/sections/portfolio-listing.php:56
@@ -465,7 +466,7 @@ msgstr ""
 msgid "Portfolio Projects"
 msgstr ""
 
-#: inc/helpers.php:34
+#: inc/helpers.php:38
 msgid "Practical AI features — assistants, automation and smart search — integrated into your product."
 msgstr ""
 
@@ -473,7 +474,7 @@ msgstr ""
 msgid "Previous"
 msgstr ""
 
-#: header.php:43
+#: header.php:36
 msgid "Primary"
 msgstr ""
 
@@ -573,7 +574,8 @@ msgstr ""
 msgid "Separate technologies with commas"
 msgstr ""
 
-#: inc/helpers.php:264
+#: footer.php:50
+#: inc/helpers.php:269
 #: template-parts/sections/service-overview.php:15
 msgid "Services"
 msgstr ""
@@ -582,12 +584,20 @@ msgstr ""
 msgid "Set cover image"
 msgstr ""
 
+#: footer.php:32
+msgid "Site map"
+msgstr ""
+
 #: header.php:21
 msgid "Skip to content"
 msgstr ""
 
 #: inc/custom-post-types.php:398
 msgid "Some fields were not saved:"
+msgstr ""
+
+#: footer.php:64
+msgid "Source code on GitHub"
 msgstr ""
 
 #: single-ds_project.php:71
@@ -603,7 +613,7 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: inc/helpers.php:56
+#: inc/helpers.php:61
 msgid "Strategy"
 msgstr ""
 
@@ -661,7 +671,7 @@ msgstr ""
 msgid "This page could not be found."
 msgstr ""
 
-#: inc/helpers.php:28
+#: inc/helpers.php:31
 msgid "UI/UX Design"
 msgstr ""
 
@@ -710,23 +720,23 @@ msgstr ""
 msgid "We combine web development, intelligent technology and creative thinking to build digital solutions that make a difference."
 msgstr ""
 
-#: inc/helpers.php:65
+#: inc/helpers.php:70
 msgid "We deploy, monitor and keep improving the product after it goes live."
 msgstr ""
 
-#: inc/helpers.php:61
+#: inc/helpers.php:66
 msgid "We design and build in short iterations, testing quality, accessibility and performance."
 msgstr ""
 
-#: inc/helpers.php:53
+#: inc/helpers.php:58
 msgid "We learn your goals, users and constraints, and define what success looks like."
 msgstr ""
 
-#: inc/helpers.php:57
+#: inc/helpers.php:62
 msgid "We plan the architecture, content and roadmap before writing a single line of code."
 msgstr ""
 
-#: inc/helpers.php:23
+#: inc/helpers.php:25
 msgid "Web Development"
 msgstr ""
 
@@ -763,7 +773,7 @@ msgstr ""
 msgid "about %s"
 msgstr ""
 
-#: footer.php:44
+#: footer.php:81
 #. translators: 1: year, 2: site name.
 msgid "© %1$s %2$s. Portfolio project — clients, projects and testimonials are fictional."
 msgstr ""

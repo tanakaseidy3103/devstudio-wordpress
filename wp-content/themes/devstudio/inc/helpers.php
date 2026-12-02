@@ -14,26 +14,31 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Services shown on the Home and Services pages.
  *
- * @return array[] List of [ icon, title, description ].
+ * @return array[] List of [ slug, icon, title, description ]. The slug is the
+ *                 anchor of the service on the Services page.
  */
 function devstudio_get_services() {
 	return array(
 		array(
+			'slug'        => 'web-development',
 			'icon'        => 'code',
 			'title'       => __( 'Web Development', 'devstudio' ),
 			'description' => __( 'Fast, accessible and scalable websites and web apps built with modern technologies.', 'devstudio' ),
 		),
 		array(
+			'slug'        => 'ui-ux-design',
 			'icon'        => 'pen',
 			'title'       => __( 'UI/UX Design', 'devstudio' ),
 			'description' => __( 'Interfaces designed around real users, with clear hierarchy and consistent design systems.', 'devstudio' ),
 		),
 		array(
+			'slug'        => 'ai-solutions',
 			'icon'        => 'sparkles',
 			'title'       => __( 'AI Solutions', 'devstudio' ),
 			'description' => __( 'Practical AI features — assistants, automation and smart search — integrated into your product.', 'devstudio' ),
 		),
 		array(
+			'slug'        => 'digital-transformation',
 			'icon'        => 'chart',
 			'title'       => __( 'Digital Transformation', 'devstudio' ),
 			'description' => __( 'Modernizing processes and platforms so teams can move faster with less friction.', 'devstudio' ),
@@ -271,4 +276,14 @@ function devstudio_primary_menu_fallback() {
 		printf( '<li class="site-nav__item"><a class="site-nav__link" href="%1$s">%2$s</a></li>', esc_url( $url ), esc_html( $label ) );
 	}
 	echo '</ul>';
+}
+
+/**
+ * URL of one service on the Services page.
+ *
+ * @param string $slug Service slug.
+ * @return string
+ */
+function devstudio_get_service_url( $slug ) {
+	return home_url( '/services/#service-' . sanitize_title( $slug ) );
 }

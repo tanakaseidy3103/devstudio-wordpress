@@ -24,14 +24,7 @@ defined( 'ABSPATH' ) || exit;
 	<div class="container site-header__inner">
 
 		<div class="site-branding">
-			<?php if ( has_custom_logo() ) : ?>
-				<?php the_custom_logo(); ?>
-			<?php else : ?>
-				<a class="site-branding__name" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
-					<span class="site-branding__mark" aria-hidden="true"><?php devstudio_the_icon( 'code' ); ?></span>
-					<?php bloginfo( 'name' ); ?>
-				</a>
-			<?php endif; ?>
+			<?php get_template_part( 'template-parts/components/site-logo' ); ?>
 		</div>
 
 		<button class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" data-nav-toggle>
