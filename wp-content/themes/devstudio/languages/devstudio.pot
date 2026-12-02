@@ -178,7 +178,7 @@ msgstr ""
 msgid "Back end"
 msgstr ""
 
-#: 404.php:23
+#: 404.php:42
 msgid "Back to home"
 msgstr ""
 
@@ -186,6 +186,7 @@ msgstr ""
 msgid "Be a trusted partner for teams adopting modern web and AI technologies."
 msgstr ""
 
+#: 404.php:16
 #: home.php:18
 #: inc/helpers.php:289
 #: template-parts/sections/blog-listing.php:21
@@ -257,6 +258,7 @@ msgstr ""
 msgid "Concept"
 msgstr ""
 
+#: 404.php:17
 #: header.php:50
 #: page-templates/page-contact.php:36
 msgid "Contact"
@@ -470,6 +472,7 @@ msgstr ""
 msgid "Helpful details to include"
 msgstr ""
 
+#: 404.php:13
 #: inc/helpers.php:285
 msgid "Home"
 msgstr ""
@@ -538,6 +541,10 @@ msgstr ""
 
 #: page-templates/page-services.php:40
 msgid "Local language models (no data sent to external APIs)"
+msgstr ""
+
+#: 404.php:33
+msgid "Main pages"
 msgstr ""
 
 #: header.php:33
@@ -668,6 +675,7 @@ msgstr ""
 msgid "Personal projects are listed under \"Personal projects\"; demo projects show a \"Demo project\" badge."
 msgstr ""
 
+#: 404.php:14
 #: inc/helpers.php:288
 #: inc/post-types/project.php:167
 #: template-parts/sections/portfolio-listing.php:26
@@ -809,6 +817,10 @@ msgstr ""
 msgid "Screenshots"
 msgstr ""
 
+#: 404.php:30
+msgid "Search"
+msgstr ""
+
 #: inc/post-types/project.php:158
 msgid "Search Projects"
 msgstr ""
@@ -817,9 +829,17 @@ msgstr ""
 msgid "Search Testimonials"
 msgstr ""
 
+#: 404.php:29
+msgid "Search articles and projects"
+msgstr ""
+
 #: index.php:22
 #. translators: %s: search query.
 msgid "Search results for “%s”"
+msgstr ""
+
+#: 404.php:28
+msgid "Search this site"
 msgstr ""
 
 #: inc/custom-post-types.php:274
@@ -842,6 +862,7 @@ msgstr ""
 msgid "Service details"
 msgstr ""
 
+#: 404.php:15
 #: footer.php:50
 #: inc/helpers.php:287
 #: page-templates/page-services.php:68
@@ -949,7 +970,7 @@ msgstr ""
 msgid "The goal of the project and what you want to improve"
 msgstr ""
 
-#: 404.php:17
+#: 404.php:25
 msgid "The link may be broken or the page may have been moved. Try searching or go back to the homepage."
 msgstr ""
 
@@ -961,7 +982,7 @@ msgstr ""
 msgid "This is a fictional demo project created for this portfolio site. The client, figures and results are not real."
 msgstr ""
 
-#: 404.php:16
+#: 404.php:24
 msgid "This page could not be found."
 msgstr ""
 

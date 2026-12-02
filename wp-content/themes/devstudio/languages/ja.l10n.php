@@ -274,6 +274,10 @@ return [
 		'Existing website or system, if any'=>'既存のWebサイトやシステム（ある場合）',
 		'We usually reply within two business days.'=>'通常2営業日以内にご返信します。',
 		'This website is a portfolio. Messages sent with this form are delivered to its developer, who will reply in person.'=>'このWebサイトはポートフォリオです。フォームから送信された内容は開発者本人に届き、本人がご返信します。',
+		'Search this site'=>'サイト内を検索',
+		'Search articles and projects'=>'記事や実績を検索',
+		'Search'=>'検索',
+		'Main pages'=>'主なページ',
 		'completion date label'."\4".'Completed'=>'完了時期'
 	]
 ];

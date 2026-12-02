@@ -874,3 +874,19 @@ msgstr "通常2営業日以内にご返信します。"
 
 msgid "This website is a portfolio. Messages sent with this form are delivered to its developer, who will reply in person."
 msgstr "このWebサイトはポートフォリオです。フォームから送信された内容は開発者本人に届き、本人がご返信します。"
+
+# ---------------------------------------------------------------------
+# 404
+# ---------------------------------------------------------------------
+
+msgid "Search this site"
+msgstr "サイト内を検索"
+
+msgid "Search articles and projects"
+msgstr "記事や実績を検索"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Main pages"
+msgstr "主なページ"

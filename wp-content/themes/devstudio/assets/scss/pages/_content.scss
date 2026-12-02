@@ -446,3 +446,65 @@
     color: var(--color-text-primary);
   }
 }
+
+// ---------------------------------------------------------------------
+// 404 and search box
+// ---------------------------------------------------------------------
+
+.error-404 {
+  &__inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+
+    > * {
+      max-width: 720px;
+    }
+  }
+
+  &__code {
+    font-family: var(--font-heading);
+    font-size: clamp(4.5rem, 3rem + 6vw, 8rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  &__text {
+    font-size: 1.0625rem;
+  }
+
+  &__links ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm) var(--space-lg);
+    padding: 0;
+    list-style: none;
+  }
+
+  &__links .text-link {
+    min-height: 44px;
+  }
+}
+
+.search-box {
+  display: flex;
+  gap: var(--space-xs);
+  width: 100%;
+  max-width: 520px;
+
+  &__input {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    padding: var(--space-xs) var(--space-md);
+    color: var(--color-text-primary);
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius-full);
+
+    &:focus-visible {
+      border-color: var(--color-accent-primary);
+    }
+  }
+}
