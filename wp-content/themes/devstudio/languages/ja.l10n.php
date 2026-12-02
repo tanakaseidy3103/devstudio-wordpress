@@ -261,6 +261,12 @@ return [
 		'Yes. Pages, blog posts and portfolio projects — including their technologies, links and screenshots — are edited in the WordPress admin, without touching code.'=>'はい。固定ページ、ブログ記事、実績（使用技術・リンク・スクリーンショットを含む）は、コードを触らずにWordPressの管理画面から編集できます。',
 		'How is quality checked?'=>'品質はどのように確認していますか？',
 		'With automated PHP integration tests and Playwright end-to-end tests that cover the main pages, the portfolio, the navigation and the admin screens.'=>'PHPの結合テストと、主要ページ・実績・ナビゲーション・管理画面を対象にしたPlaywrightのE2Eテストを自動で実行しています。',
+		'Articles'=>'記事',
+		'Articles pagination'=>'記事のページ送り',
+		'All articles'=>'すべての記事',
+		'Previous article'=>'前の記事',
+		'Next article'=>'次の記事',
+		'Article navigation'=>'記事のナビゲーション',
 		'completion date label'."\4".'Completed'=>'完了時期'
 	]
 ];

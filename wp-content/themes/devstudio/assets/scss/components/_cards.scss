@@ -134,3 +134,13 @@
     align-self: flex-start;
   }
 }
+
+// Excerpts are trimmed visually: wp_trim_words() counts characters for
+// Japanese and cut sentences after ~20 characters.
+.blog-card__excerpt {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}

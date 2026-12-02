@@ -827,3 +827,25 @@ msgstr "品質はどのように確認していますか？"
 
 msgid "With automated PHP integration tests and Playwright end-to-end tests that cover the main pages, the portfolio, the navigation and the admin screens."
 msgstr "PHPの結合テストと、主要ページ・実績・ナビゲーション・管理画面を対象にしたPlaywrightのE2Eテストを自動で実行しています。"
+
+# ---------------------------------------------------------------------
+# Blog
+# ---------------------------------------------------------------------
+
+msgid "Articles"
+msgstr "記事"
+
+msgid "Articles pagination"
+msgstr "記事のページ送り"
+
+msgid "All articles"
+msgstr "すべての記事"
+
+msgid "Previous article"
+msgstr "前の記事"
+
+msgid "Next article"
+msgstr "次の記事"
+
+msgid "Article navigation"
+msgstr "記事のナビゲーション"

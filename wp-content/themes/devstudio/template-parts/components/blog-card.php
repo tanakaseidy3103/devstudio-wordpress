@@ -32,6 +32,6 @@ $devstudio_category = get_the_category();
 			<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
 		</h3>
 
-		<p class="card__text"><?php echo esc_html( wp_trim_words( get_the_excerpt(), 20 ) ); ?></p>
+		<p class="card__text blog-card__excerpt"><?php echo esc_html( get_the_excerpt() ); ?></p>
 	</div>
 </article>

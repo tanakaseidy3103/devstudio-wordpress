@@ -12,7 +12,7 @@ msgstr ""
 msgid "%1$s – %2$s"
 msgstr ""
 
-#: inc/helpers.php:238
+#: inc/helpers.php:237
 #. translators: %d: minutes.
 msgid "%d min read"
 msgid_plural "%d min read"
@@ -63,7 +63,7 @@ msgstr ""
 msgid "AI assistant"
 msgstr ""
 
-#: inc/helpers.php:269
+#: inc/helpers.php:286
 #: page-templates/page-about.php:43
 msgid "About"
 msgstr ""
@@ -113,6 +113,7 @@ msgid "Agency demo"
 msgstr ""
 
 #: template-parts/components/project-filter.php:33
+#: template-parts/sections/blog-listing.php:47
 msgid "All"
 msgstr ""
 
@@ -132,6 +133,10 @@ msgstr ""
 msgid "All Testimonials"
 msgstr ""
 
+#: template-parts/sections/blog-listing.php:87
+msgid "All articles"
+msgstr ""
+
 #: single-ds_project.php:40
 msgid "All projects"
 msgstr ""
@@ -147,6 +152,18 @@ msgstr ""
 #: inc/portfolio.php:258
 #: inc/post-types/project.php:114
 msgid "Architecture and implementation"
+msgstr ""
+
+#: single.php:60
+msgid "Article navigation"
+msgstr ""
+
+#: template-parts/sections/blog-listing.php:41
+msgid "Articles"
+msgstr ""
+
+#: template-parts/sections/blog-listing.php:75
+msgid "Articles pagination"
 msgstr ""
 
 #: template-parts/sections/studio-profile.php:13
@@ -170,11 +187,13 @@ msgid "Be a trusted partner for teams adopting modern web and AI technologies."
 msgstr ""
 
 #: home.php:18
-#: inc/helpers.php:272
+#: inc/helpers.php:289
+#: template-parts/sections/blog-listing.php:21
+#: template-parts/sections/blog-listing.php:35
 msgid "Blog"
 msgstr ""
 
-#: home.php:30
+#: template-parts/sections/blog-listing.php:44
 msgid "Blog categories"
 msgstr ""
 
@@ -438,7 +457,7 @@ msgstr ""
 msgid "Help businesses grow with digital products that are useful, fast and accessible."
 msgstr ""
 
-#: inc/helpers.php:268
+#: inc/helpers.php:285
 msgid "Home"
 msgstr ""
 
@@ -461,10 +480,6 @@ msgstr ""
 
 #: page-templates/page-services.php:30
 msgid "Information architecture and wireframes"
-msgstr ""
-
-#: home.php:19
-msgid "Insights & articles"
 msgstr ""
 
 #: inc/helpers.php:32
@@ -549,11 +564,16 @@ msgstr ""
 msgid "New Testimonial"
 msgstr ""
 
+#: template-parts/sections/blog-listing.php:74
 #: template-parts/sections/portfolio-listing.php:105
 msgid "Next"
 msgstr ""
 
-#: home.php:54
+#: single.php:59
+msgid "Next article"
+msgstr ""
+
+#: template-parts/sections/blog-listing.php:85
 msgid "No articles published yet."
 msgstr ""
 
@@ -585,16 +605,8 @@ msgstr ""
 msgid "Not featured"
 msgstr ""
 
-#: home.php:20
-msgid "Notes on web development, design and AI."
-msgstr ""
-
 #: index.php:41
 msgid "Nothing found."
-msgstr ""
-
-#: archive.php:32
-msgid "Nothing published here yet."
 msgstr ""
 
 #: template-parts/sections/portfolio-personal.php:43
@@ -643,7 +655,7 @@ msgstr ""
 msgid "Personal projects are listed under \"Personal projects\"; demo projects show a \"Demo project\" badge."
 msgstr ""
 
-#: inc/helpers.php:271
+#: inc/helpers.php:288
 #: inc/post-types/project.php:167
 #: template-parts/sections/portfolio-listing.php:26
 #: template-parts/sections/portfolio-listing.php:58
@@ -663,8 +675,13 @@ msgstr ""
 msgid "Practical AI features — assistants, automation and smart search — integrated into your product."
 msgstr ""
 
+#: template-parts/sections/blog-listing.php:73
 #: template-parts/sections/portfolio-listing.php:104
 msgid "Previous"
+msgstr ""
+
+#: single.php:58
+msgid "Previous article"
 msgstr ""
 
 #: header.php:36
@@ -746,7 +763,7 @@ msgstr ""
 msgid "Real projects from my GitHub, including the source of this website."
 msgstr ""
 
-#: single.php:58
+#: single.php:81
 msgid "Related articles"
 msgstr ""
 
@@ -813,7 +830,7 @@ msgid "Service details"
 msgstr ""
 
 #: footer.php:50
-#: inc/helpers.php:270
+#: inc/helpers.php:287
 #: page-templates/page-services.php:68
 #: template-parts/sections/service-overview.php:16
 msgid "Services"
