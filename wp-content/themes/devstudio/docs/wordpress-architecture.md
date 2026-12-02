@@ -24,19 +24,21 @@ devstudio/
 │   ├── enqueue.php            main.css + main.js (ES module), filemtime cache-busting
 │   ├── helpers.php            Static content (services, process), icons, section heading, badges, related posts
 │   ├── custom-post-types.php  Loads post-types/*, shared meta box helpers (nonce, capability, sanitization)
+│   ├── contact-form.php       Contact Form 7 lookup by form title (no hardcoded IDs)
 │   └── post-types/
 │       ├── project.php        ds_project + ds_project_category + "Project details" meta box
 │       └── testimonial.php    ds_testimonial + "Testimonial details" meta box
 │
 ├── template-parts/
-│   ├── sections/              hero, introduction, services, projects, process, testimonials, cta
+│   ├── sections/              home-introduction, studio-profile, service-overview, project-showcase,
+│   │                          workflow-steps, testimonials, contact-invitation
 │   └── components/            service-card, project-card, testimonial-card, blog-card
 │
 ├── page-templates/            Assign in the page editor (Template dropdown)
 │   ├── page-about.php         Template Name: About
 │   ├── page-services.php      Template Name: Services
 │   ├── page-portfolio.php     Template Name: Portfolio (WP_Query + JS category filter)
-│   └── page-contact.php       Template Name: Contact (CF7 shortcode goes in the page content)
+│   └── page-contact.php       Template Name: Contact (renders the "DevStudio Contact" CF7 form)
 │
 └── assets/
     ├── scss/                  abstracts · base · layout · components · pages → main.scss
@@ -101,11 +103,11 @@ JavaScript is a native ES module loaded with `wp_enqueue_script_module()` (WordP
 
 1. **Appearance → Menus:** create a menu and assign it to *Primary Menu* (a fallback list is shown until then) and optionally *Footer Menu*.
 2. **Pages:** create About, Services, Portfolio, Contact and Blog pages; assign the matching template; set Blog as *Posts page* in Settings → Reading.
-3. **Contact:** install Contact Form 7 and paste its shortcode into the Contact page content.
+3. **Contact:** install Contact Form 7 and create a form titled exactly *DevStudio Contact*; the Contact template finds it by title. Flamingo (optional) stores submissions in the database.
 
 ## 7. Known limitations (current phase)
 
 - Visual layer is provisional — it will be replaced section by section after the Figma design is approved.
 - Fonts (Sora, Inter) are not self-hosted yet; system fonts are used as fallback.
 - `screenshot.png` is a generated placeholder.
-- Contact Form 7, SMTP and message storage are not configured yet.
+- SMTP is not configured yet, so outgoing mail depends on the server's mail setup.
