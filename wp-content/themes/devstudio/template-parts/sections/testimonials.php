@@ -22,7 +22,7 @@ if ( ! $devstudio_testimonials->have_posts() ) {
 	return;
 }
 ?>
-<section class="section section--testimonials" aria-labelledby="testimonials-title">
+<section class="section testimonials" aria-labelledby="testimonials-title">
 	<div class="container">
 		<?php
 		devstudio_section_heading(

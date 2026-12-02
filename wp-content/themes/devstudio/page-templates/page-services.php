@@ -23,9 +23,9 @@ while ( have_posts() ) :
 	<?php
 endwhile;
 
-get_template_part( 'template-parts/sections/services' );
-get_template_part( 'template-parts/sections/process' );
+get_template_part( 'template-parts/sections/service-overview' );
+get_template_part( 'template-parts/sections/workflow-steps' );
 get_template_part( 'template-parts/sections/testimonials' );
-get_template_part( 'template-parts/sections/cta' );
+get_template_part( 'template-parts/sections/contact-invitation' );
 
 get_footer();

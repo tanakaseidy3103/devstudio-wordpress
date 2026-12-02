@@ -43,7 +43,7 @@ while ( have_posts() ) :
 
 			<?php if ( has_post_thumbnail() ) : ?>
 				<figure class="single__media">
-					<?php the_post_thumbnail( 'devstudio-hero', array( 'loading' => 'eager' ) ); ?>
+					<?php the_post_thumbnail( 'devstudio-wide', array( 'loading' => 'eager' ) ); ?>
 				</figure>
 			<?php endif; ?>
 

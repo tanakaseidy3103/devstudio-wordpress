@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<section class="section section--services" aria-labelledby="services-title">
+<section class="section service-overview" aria-labelledby="service-overview-title">
 	<div class="container">
 		<?php
 		devstudio_section_heading(
@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 				'eyebrow' => __( 'Services', 'devstudio' ),
 				'title'   => __( 'What we do', 'devstudio' ),
 				'lead'    => __( 'From the first idea to launch and beyond.', 'devstudio' ),
-				'id'      => 'services-title',
+				'id'      => 'service-overview-title',
 			)
 		);
 		?>

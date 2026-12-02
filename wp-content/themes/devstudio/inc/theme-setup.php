@@ -50,7 +50,7 @@ function devstudio_setup() {
 
 	// 16:10 card images, matching the Figma Thumbnail component.
 	add_image_size( 'devstudio-card', 800, 500, true );
-	add_image_size( 'devstudio-hero', 1600, 1000, true );
+	add_image_size( 'devstudio-wide', 1600, 1000, true );
 }
 add_action( 'after_setup_theme', 'devstudio_setup' );
 

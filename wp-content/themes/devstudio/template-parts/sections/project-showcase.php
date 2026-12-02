@@ -18,14 +18,14 @@ $devstudio_projects = new WP_Query(
 	)
 );
 ?>
-<section class="section section--projects" aria-labelledby="projects-title">
+<section class="section project-showcase" aria-labelledby="project-showcase-title">
 	<div class="container">
 		<?php
 		devstudio_section_heading(
 			array(
 				'eyebrow' => __( 'Portfolio', 'devstudio' ),
 				'title'   => __( 'Selected projects', 'devstudio' ),
-				'id'      => 'projects-title',
+				'id'      => 'project-showcase-title',
 			)
 		);
 		?>

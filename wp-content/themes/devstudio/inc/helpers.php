@@ -271,18 +271,3 @@ function devstudio_primary_menu_fallback() {
 	}
 	echo '</ul>';
 }
-
-/**
- * Add a modifier class to the <body> on pages that use a dark hero.
- *
- * @param string[] $classes Body classes.
- * @return string[]
- */
-function devstudio_body_classes( $classes ) {
-	if ( is_front_page() ) {
-		$classes[] = 'has-hero';
-	}
-
-	return $classes;
-}
-add_filter( 'body_class', 'devstudio_body_classes' );

@@ -15,12 +15,12 @@ get_header();
 
 $devstudio_sections = array(
 	'home-introduction',
-	'introduction',
-	'services',
-	'projects',
-	'process',
+	'studio-profile',
+	'service-overview',
+	'project-showcase',
+	'workflow-steps',
 	'testimonials',
-	'cta',
+	'contact-invitation',
 );
 
 foreach ( $devstudio_sections as $devstudio_section ) {

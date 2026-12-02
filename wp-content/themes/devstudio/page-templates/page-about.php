@@ -31,7 +31,7 @@ while ( have_posts() ) :
 endwhile;
 ?>
 
-<section class="section section--values" aria-labelledby="values-title">
+<section class="section studio-values" aria-labelledby="values-title">
 	<div class="container">
 		<?php
 		devstudio_section_heading(
@@ -54,7 +54,7 @@ endwhile;
 </section>
 
 <?php
-get_template_part( 'template-parts/sections/process' );
-get_template_part( 'template-parts/sections/cta' );
+get_template_part( 'template-parts/sections/workflow-steps' );
+get_template_part( 'template-parts/sections/contact-invitation' );
 
 get_footer();
