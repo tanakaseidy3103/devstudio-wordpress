@@ -45,7 +45,7 @@ return [
 		'Digital solutions'=>'デジタルソリューション',
 		'Artificial intelligence'=>'人工知能（AI）',
 		'Technology & innovation'=>'テクノロジーとイノベーション',
-		'What we do'=>'サービス',
+		'What we do'=>'提供しているサービス',
 		'From the first idea to launch and beyond.'=>'最初のアイデアから、公開後の運用まで。',
 		'Web Development'=>'Web開発',
 		'Fast, accessible and scalable websites and web apps built with modern technologies.'=>'最新の技術で、高速かつアクセシブルで拡張しやすいWebサイト・Webアプリを構築します。',
@@ -218,6 +218,8 @@ return [
 		'repository of %s (opens in a new tab)'=>'（%sのリポジトリ・新しいタブで開きます）',
 		'Live demo'=>'デモサイト',
 		'of %s (opens in a new tab)'=>'（%s・新しいタブで開きます）',
+		'All services'=>'すべてのサービス',
+		'More about DevStudio'=>'DevStudioについて詳しく',
 		'completion date label'."\4".'Completed'=>'完了時期'
 	]
 ];

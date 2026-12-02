@@ -22,9 +22,14 @@ $devstudio_service = wp_parse_args(
 		'icon'        => 'code',
 		'title'       => '',
 		'description' => '',
-		'url'         => home_url( '/services/' ),
+		'url'         => '',
 	)
 );
+
+// Each card links to its own section on the Services page.
+if ( ! $devstudio_service['url'] ) {
+	$devstudio_service['url'] = ! empty( $devstudio_service['slug'] ) ? devstudio_get_service_url( $devstudio_service['slug'] ) : home_url( '/services/' );
+}
 ?>
 <article class="card service-card">
 	<span class="service-card__icon"><?php devstudio_the_icon( $devstudio_service['icon'] ); ?></span>

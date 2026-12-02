@@ -16,6 +16,7 @@ $devstudio_focus_areas = array(
 ?>
 <section class="section studio-profile" aria-labelledby="studio-profile-title">
 	<div class="container studio-profile__inner">
+		<div class="studio-profile__intro">
 		<?php
 		devstudio_section_heading(
 			array(
@@ -26,6 +27,13 @@ $devstudio_focus_areas = array(
 			)
 		);
 		?>
+		<p class="studio-profile__more">
+			<a class="text-link" href="<?php echo esc_url( home_url( '/about/' ) ); ?>">
+				<?php esc_html_e( 'More about DevStudio', 'devstudio' ); ?>
+				<?php devstudio_the_icon( 'arrow-right' ); ?>
+			</a>
+		</p>
+		</div>
 
 		<ul class="studio-profile__focus-list">
 			<?php foreach ( $devstudio_focus_areas as $devstudio_focus_area ) : ?>

@@ -131,6 +131,10 @@ msgstr ""
 msgid "All projects"
 msgstr ""
 
+#: template-parts/sections/service-overview.php:24
+msgid "All services"
+msgstr ""
+
 #: template-parts/sections/home-introduction.php:72
 msgid "All tests passed"
 msgstr ""
@@ -345,7 +349,7 @@ msgstr ""
 msgid "Footer Menu"
 msgstr ""
 
-#: template-parts/sections/service-overview.php:17
+#: template-parts/sections/service-overview.php:18
 msgid "From the first idea to launch and beyond."
 msgstr ""
 
@@ -394,7 +398,7 @@ msgstr ""
 msgid "Launch"
 msgstr ""
 
-#: template-parts/components/service-card.php:37
+#: template-parts/components/service-card.php:42
 msgid "Learn more"
 msgstr ""
 
@@ -432,6 +436,10 @@ msgstr ""
 
 #: inc/helpers.php:44
 msgid "Modernizing processes and platforms so teams can move faster with less friction."
+msgstr ""
+
+#: template-parts/sections/studio-profile.php:31
+msgid "More about DevStudio"
 msgstr ""
 
 #: single-ds_project.php:191
@@ -680,7 +688,7 @@ msgstr ""
 
 #: footer.php:50
 #: inc/helpers.php:270
-#: template-parts/sections/service-overview.php:15
+#: template-parts/sections/service-overview.php:16
 msgid "Services"
 msgstr ""
 
@@ -869,7 +877,7 @@ msgstr ""
 msgid "Websites and systems that <em>move business forward</em>."
 msgstr ""
 
-#: template-parts/sections/service-overview.php:16
+#: template-parts/sections/service-overview.php:17
 msgid "What we do"
 msgstr ""
 
@@ -889,7 +897,7 @@ msgstr ""
 msgid "Your responsibility, e.g. \"Full-stack development, UI design\"."
 msgstr ""
 
-#: template-parts/components/service-card.php:38
+#: template-parts/components/service-card.php:43
 #. translators: %s: service name.
 msgid "about %s"
 msgstr ""

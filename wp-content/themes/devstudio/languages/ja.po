@@ -143,7 +143,7 @@ msgid "Technology & innovation"
 msgstr "テクノロジーとイノベーション"
 
 msgid "What we do"
-msgstr "サービス"
+msgstr "提供しているサービス"
 
 msgid "From the first idea to launch and beyond."
 msgstr "最初のアイデアから、公開後の運用まで。"
@@ -687,3 +687,9 @@ msgstr "デモサイト"
 
 msgid "of %s (opens in a new tab)"
 msgstr "（%s・新しいタブで開きます）"
+
+msgid "All services"
+msgstr "すべてのサービス"
+
+msgid "More about DevStudio"
+msgstr "DevStudioについて詳しく"
