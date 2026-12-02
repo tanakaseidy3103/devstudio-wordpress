@@ -31,11 +31,28 @@ function devstudio_enqueue_assets() {
 		devstudio_asset_version( 'assets/css/main.css' )
 	);
 
-	// Native ES module (WordPress 6.5+): no bundler needed, deferred by default.
+	// Native ES modules (WordPress 6.5+): no bundler. Each module is in the
+	// import map with its own cache-busting version. "static" dependencies
+	// are preloaded; "dynamic" ones download only when main.js imports them.
+	$modules = array(
+		'@devstudio/navigation'       => 'assets/js/modules/navigation.js',
+		'@devstudio/portfolio-filter' => 'assets/js/modules/portfolio-filter.js',
+	);
+
+	foreach ( $modules as $id => $path ) {
+		wp_register_script_module( $id, DEVSTUDIO_URI . '/' . $path, array(), devstudio_asset_version( $path ) );
+	}
+
 	wp_enqueue_script_module(
 		'devstudio-main',
 		DEVSTUDIO_URI . '/assets/js/main.js',
-		array(),
+		array(
+			'@devstudio/navigation',
+			array(
+				'id'     => '@devstudio/portfolio-filter',
+				'import' => 'dynamic',
+			),
+		),
 		devstudio_asset_version( 'assets/js/main.js' )
 	);
 
