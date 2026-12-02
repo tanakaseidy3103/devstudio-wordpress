@@ -1,0 +1,769 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: DevStudio\n"
+"Report-Msgid-Bugs-To: https://github.com/tanakaseidy3103/devstudio-wordpress/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: devstudio\n"
+
+#: inc/helpers.php:232
+#. translators: %d: minutes.
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/sections/portfolio-listing.php:44
+#. translators: %s: number of projects.
+msgid "%s project"
+msgid_plural "%s projects"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/components/project-filter.php:56
+#. translators: %s: number of projects.
+msgid "(%s project)"
+msgid_plural "(%s projects)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: single-ds_project.php:19
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: template-parts/components/project-card.php:68
+#. translators: %d: number of additional technologies.
+msgid "+%d more"
+msgstr ""
+
+#: template-parts/sections/workflow-steps.php:16
+msgid "A clear process from idea to launch"
+msgstr ""
+
+#: footer.php:18
+msgid "A digital studio crafting websites, WordPress platforms and AI-powered solutions for ambitious teams."
+msgstr ""
+
+#: template-parts/sections/studio-profile.php:23
+msgid "A digital studio for the AI era"
+msgstr ""
+
+#: inc/helpers.php:33
+msgid "AI Solutions"
+msgstr ""
+
+#: inc/helpers.php:263
+msgid "About"
+msgstr ""
+
+#: inc/post-types/project.php:139
+msgid "Add New Category"
+msgstr ""
+
+#: inc/post-types/project.php:101
+msgid "Add New Project"
+msgstr ""
+
+#: inc/post-types/project.php:163
+msgid "Add New Technology"
+msgstr ""
+
+#: inc/post-types/testimonial.php:43
+msgid "Add New Testimonial"
+msgstr ""
+
+#: inc/post-types/project.php:100
+msgid "Add Project"
+msgstr ""
+
+#: template-parts/sections/portfolio-listing.php:118
+msgid "Add a project in Portfolio → Add Project; it will appear here once published."
+msgstr ""
+
+#: template-parts/sections/portfolio-listing.php:120
+msgid "Add the first project"
+msgstr ""
+
+#: inc/post-types/project.php:73
+msgid "Additional images shown in the project gallery. Set the alt text of each image in the Media Library."
+msgstr ""
+
+#: template-parts/components/project-filter.php:31
+msgid "All"
+msgstr ""
+
+#: inc/post-types/project.php:137
+msgid "All Categories"
+msgstr ""
+
+#: inc/post-types/project.php:109
+msgid "All Projects"
+msgstr ""
+
+#: inc/post-types/project.php:161
+msgid "All Technologies"
+msgstr ""
+
+#: inc/post-types/testimonial.php:49
+msgid "All Testimonials"
+msgstr ""
+
+#: single-ds_project.php:36
+msgid "All projects"
+msgstr ""
+
+#: template-parts/sections/studio-profile.php:13
+msgid "Artificial intelligence"
+msgstr ""
+
+#: 404.php:23
+msgid "Back to home"
+msgstr ""
+
+#: page-templates/page-about.php:17
+msgid "Be a trusted partner for teams adopting modern web and AI technologies."
+msgstr ""
+
+#: home.php:18
+#: inc/helpers.php:266
+msgid "Blog"
+msgstr ""
+
+#: home.php:30
+msgid "Blog categories"
+msgstr ""
+
+#: template-parts/sections/portfolio-listing.php:103
+msgid "Browse the full portfolio in the meantime."
+msgstr ""
+
+#: template-parts/sections/home-introduction.php:18
+msgid "Building Digital Experiences That"
+msgstr ""
+
+#: inc/post-types/project.php:140
+msgid "Categories"
+msgstr ""
+
+#: inc/post-types/project.php:165
+msgid "Choose from the most used technologies"
+msgstr ""
+
+#: inc/custom-post-types.php:90
+msgid "Choose one of the listed options."
+msgstr ""
+
+#: page-templates/page-about.php:18
+msgid "Clarity, craftsmanship, honesty and continuous learning."
+msgstr ""
+
+#: inc/post-types/project.php:47
+#: single-ds_project.php:23
+msgid "Client"
+msgstr ""
+
+#: inc/post-types/project.php:27
+msgid "Completed"
+msgstr ""
+
+#: inc/post-types/project.php:288
+#: single-ds_project.php:26
+msgctxt "completion date label"
+msgid "Completed"
+msgstr ""
+
+#: inc/post-types/project.php:57
+msgid "Completion date"
+msgstr ""
+
+#: inc/post-types/project.php:30
+msgid "Concept"
+msgstr ""
+
+#: header.php:57
+msgid "Contact"
+msgstr ""
+
+#: inc/post-types/project.php:111
+msgid "Cover image"
+msgstr ""
+
+#: inc/helpers.php:216
+#: inc/post-types/project.php:82
+#: inc/post-types/testimonial.php:25
+msgid "Demo content"
+msgstr ""
+
+#: single-ds_project.php:48
+#: template-parts/components/project-card.php:46
+msgid "Demo project"
+msgstr ""
+
+#: template-parts/components/testimonial-card.php:35
+msgid "Demo testimonial"
+msgstr ""
+
+#: template-parts/sections/studio-profile.php:24
+msgid "DevStudio designs and builds websites, platforms and intelligent tools that help teams work better and reach more people."
+msgstr ""
+
+#: inc/helpers.php:60
+msgid "Development"
+msgstr ""
+
+#: inc/helpers.php:38
+msgid "Digital Transformation"
+msgstr ""
+
+#: template-parts/sections/studio-profile.php:12
+msgid "Digital solutions"
+msgstr ""
+
+#: inc/helpers.php:52
+msgid "Discovery"
+msgstr ""
+
+#: inc/post-types/project.php:138
+msgid "Edit Category"
+msgstr ""
+
+#: inc/post-types/project.php:102
+msgid "Edit Project"
+msgstr ""
+
+#: inc/post-types/project.php:162
+msgid "Edit Technology"
+msgstr ""
+
+#: inc/post-types/testimonial.php:44
+msgid "Edit Testimonial"
+msgstr ""
+
+#: inc/custom-post-types.php:105
+msgid "Enter a full URL starting with https://."
+msgstr ""
+
+#: inc/custom-post-types.php:84
+msgid "Enter a valid date (YYYY-MM-DD)."
+msgstr ""
+
+#: inc/custom-post-types.php:77
+msgid "Enter a year between 1990 and 2100."
+msgstr ""
+
+#: template-parts/sections/home-introduction.php:28
+msgid "Explore Our Work"
+msgstr ""
+
+#: inc/portfolio.php:172
+#. translators: Date format for project completion, see https://www.php.net/manual/datetime.format.php
+msgid "F Y"
+msgstr ""
+
+#: inc/helpers.php:24
+msgid "Fast, accessible and scalable websites and web apps built with modern technologies."
+msgstr ""
+
+#: inc/post-types/project.php:286
+#: inc/post-types/project.php:306
+#: single-ds_project.php:44
+#: template-parts/components/project-card.php:39
+msgid "Featured"
+msgstr ""
+
+#: inc/post-types/project.php:76
+msgid "Featured project"
+msgstr ""
+
+#: inc/post-types/project.php:79
+msgid "Featured projects are listed first and appear on the home page."
+msgstr ""
+
+#: inc/post-types/project.php:85
+msgid "Fictional project — shows a \"Demo project\" badge on the site."
+msgstr ""
+
+#: inc/post-types/testimonial.php:28
+msgid "Fictional testimonial — shows a \"Demo testimonial\" badge on the site."
+msgstr ""
+
+#: template-parts/components/project-filter.php:45
+msgid "Filter projects by category"
+msgstr ""
+
+#: footer.php:23
+msgid "Footer"
+msgstr ""
+
+#: inc/theme-setup.php:47
+msgid "Footer Menu"
+msgstr ""
+
+#: template-parts/sections/service-overview.php:17
+msgid "From the first idea to launch and beyond."
+msgstr ""
+
+#: inc/post-types/project.php:62
+msgid "GitHub repository URL"
+msgstr ""
+
+#: template-parts/sections/contact-invitation.php:13
+msgid "Have a Project in Mind?"
+msgstr ""
+
+#: page-templates/page-about.php:16
+msgid "Help businesses grow with digital products that are useful, fast and accessible."
+msgstr ""
+
+#: inc/helpers.php:262
+msgid "Home"
+msgstr ""
+
+#: template-parts/sections/workflow-steps.php:15
+msgid "How we work"
+msgstr ""
+
+#: inc/post-types/project.php:28
+msgid "In progress"
+msgstr ""
+
+#: home.php:19
+msgid "Insights & articles"
+msgstr ""
+
+#: inc/helpers.php:29
+msgid "Interfaces designed around real users, with clear hierarchy and consistent design systems."
+msgstr ""
+
+#: index.php:24
+#. translators: %s: search query.
+msgid "Latest content"
+msgstr ""
+
+#: inc/helpers.php:64
+msgid "Launch"
+msgstr ""
+
+#: template-parts/components/service-card.php:37
+msgid "Learn more"
+msgstr ""
+
+#: template-parts/sections/home-introduction.php:32
+msgid "Let’s Talk"
+msgstr ""
+
+#: template-parts/sections/contact-invitation.php:14
+msgid "Let’s turn your ideas into meaningful digital experiences."
+msgstr ""
+
+#: inc/post-types/project.php:29
+msgid "Live & maintained"
+msgstr ""
+
+#: inc/post-types/project.php:67
+msgid "Live demo URL"
+msgstr ""
+
+#: header.php:40
+msgid "Menu"
+msgstr ""
+
+#: page-templates/page-about.php:16
+msgid "Mission"
+msgstr ""
+
+#: page-templates/page-about.php:40
+msgid "Mission, vision and values"
+msgstr ""
+
+#: inc/helpers.php:39
+msgid "Modernizing processes and platforms so teams can move faster with less friction."
+msgstr ""
+
+#: single-ds_project.php:176
+msgid "More projects"
+msgstr ""
+
+#: template-parts/sections/home-introduction.php:19
+msgid "Move Businesses Forward."
+msgstr ""
+
+#: inc/post-types/project.php:103
+msgid "New Project"
+msgstr ""
+
+#: inc/post-types/testimonial.php:45
+msgid "New Testimonial"
+msgstr ""
+
+#: template-parts/sections/portfolio-listing.php:88
+msgid "Next"
+msgstr ""
+
+#: home.php:54
+msgid "No articles published yet."
+msgstr ""
+
+#: inc/post-types/project.php:108
+msgid "No projects found in Trash."
+msgstr ""
+
+#: inc/post-types/project.php:107
+msgid "No projects found."
+msgstr ""
+
+#: template-parts/sections/portfolio-listing.php:102
+msgid "No projects in this category yet."
+msgstr ""
+
+#: inc/post-types/testimonial.php:48
+msgid "No testimonials found in Trash."
+msgstr ""
+
+#: inc/post-types/testimonial.php:47
+msgid "No testimonials found."
+msgstr ""
+
+#: inc/post-types/project.php:307
+msgid "Not featured"
+msgstr ""
+
+#: home.php:20
+msgid "Notes on web development, design and AI."
+msgstr ""
+
+#: index.php:41
+msgid "Nothing found."
+msgstr ""
+
+#: archive.php:32
+msgid "Nothing published here yet."
+msgstr ""
+
+#: page-templates/page-about.php:39
+msgid "Our foundation"
+msgstr ""
+
+#: page.php:27
+msgid "Page"
+msgstr ""
+
+#: inc/helpers.php:265
+#: inc/post-types/project.php:115
+#: template-parts/sections/portfolio-listing.php:25
+#: template-parts/sections/portfolio-listing.php:56
+#: template-parts/sections/project-showcase.php:25
+msgid "Portfolio"
+msgstr ""
+
+#: inc/post-types/project.php:99
+msgid "Portfolio Project"
+msgstr ""
+
+#: inc/post-types/project.php:98
+msgid "Portfolio Projects"
+msgstr ""
+
+#: inc/helpers.php:34
+msgid "Practical AI features — assistants, automation and smart search — integrated into your product."
+msgstr ""
+
+#: template-parts/sections/portfolio-listing.php:87
+msgid "Previous"
+msgstr ""
+
+#: header.php:43
+msgid "Primary"
+msgstr ""
+
+#: inc/theme-setup.php:46
+msgid "Primary Menu"
+msgstr ""
+
+#: inc/post-types/project.php:110
+msgid "Project Archives"
+msgstr ""
+
+#: inc/post-types/project.php:135
+msgid "Project Categories"
+msgstr ""
+
+#: inc/post-types/project.php:136
+msgid "Project Category"
+msgstr ""
+
+#: inc/post-types/project.php:200
+#: single-ds_project.php:105
+msgid "Project details"
+msgstr ""
+
+#: inc/post-types/project.php:42
+msgid "Project role"
+msgstr ""
+
+#: inc/post-types/project.php:262
+msgid "Project screenshots"
+msgstr ""
+
+#: inc/post-types/project.php:51
+msgid "Project status"
+msgstr ""
+
+#: template-parts/sections/portfolio-listing.php:93
+msgid "Projects pagination"
+msgstr ""
+
+#: template-parts/sections/portfolio-listing.php:117
+#: template-parts/sections/project-showcase.php:50
+msgid "Projects will be published soon."
+msgstr ""
+
+#: single.php:58
+msgid "Related articles"
+msgstr ""
+
+#: inc/custom-post-types.php:261
+msgid "Remove all"
+msgstr ""
+
+#: inc/post-types/project.php:113
+msgid "Remove cover image"
+msgstr ""
+
+#: single-ds_project.php:24
+msgid "Role"
+msgstr ""
+
+#: inc/post-types/testimonial.php:21
+msgid "Role and company"
+msgstr ""
+
+#: inc/post-types/project.php:71
+#: single-ds_project.php:134
+msgid "Screenshots"
+msgstr ""
+
+#: inc/post-types/project.php:106
+msgid "Search Projects"
+msgstr ""
+
+#: inc/post-types/testimonial.php:46
+msgid "Search Testimonials"
+msgstr ""
+
+#: index.php:22
+#. translators: %s: search query.
+msgid "Search results for “%s”"
+msgstr ""
+
+#: inc/custom-post-types.php:260
+msgid "Select screenshots"
+msgstr ""
+
+#: template-parts/sections/project-showcase.php:26
+msgid "Selected projects"
+msgstr ""
+
+#: page-templates/page-portfolio.php:25
+msgid "Selected websites, platforms and tools — what was built, why, and with which technologies."
+msgstr ""
+
+#: inc/post-types/project.php:164
+msgid "Separate technologies with commas"
+msgstr ""
+
+#: inc/helpers.php:264
+#: template-parts/sections/service-overview.php:15
+msgid "Services"
+msgstr ""
+
+#: inc/post-types/project.php:112
+msgid "Set cover image"
+msgstr ""
+
+#: header.php:21
+msgid "Skip to content"
+msgstr ""
+
+#: inc/custom-post-types.php:398
+msgid "Some fields were not saved:"
+msgstr ""
+
+#: single-ds_project.php:71
+msgid "Source on GitHub"
+msgstr ""
+
+#: template-parts/sections/contact-invitation.php:16
+msgid "Start a Project"
+msgstr ""
+
+#: inc/post-types/project.php:287
+#: single-ds_project.php:25
+msgid "Status"
+msgstr ""
+
+#: inc/helpers.php:56
+msgid "Strategy"
+msgstr ""
+
+#: inc/post-types/project.php:159
+#: inc/post-types/project.php:166
+#: single-ds_project.php:119
+#: template-parts/components/project-card.php:60
+msgid "Technologies"
+msgstr ""
+
+#: inc/post-types/project.php:160
+msgid "Technology"
+msgstr ""
+
+#: template-parts/sections/studio-profile.php:14
+msgid "Technology & innovation"
+msgstr ""
+
+#: page-templates/page-contact.php:24
+msgid "Tell us about your project. We usually reply within two business days."
+msgstr ""
+
+#: inc/post-types/testimonial.php:42
+msgid "Testimonial"
+msgstr ""
+
+#: inc/post-types/testimonial.php:75
+msgid "Testimonial details"
+msgstr ""
+
+#: inc/post-types/testimonial.php:41
+#: inc/post-types/testimonial.php:50
+#: template-parts/sections/testimonials.php:30
+msgid "Testimonials"
+msgstr ""
+
+#: inc/custom-post-types.php:109
+#. translators: %s: comma-separated list of allowed domains.
+msgid "The URL must point to %s."
+msgstr ""
+
+#: page-templates/page-contact.php:59
+msgid "The contact form will be available soon."
+msgstr ""
+
+#: 404.php:17
+msgid "The link may be broken or the page may have been moved. Try searching or go back to the homepage."
+msgstr ""
+
+#: inc/post-types/project.php:202
+msgid "The short description is the Excerpt; technologies and the category are set in the sidebar."
+msgstr ""
+
+#: 404.php:16
+msgid "This page could not be found."
+msgstr ""
+
+#: inc/helpers.php:28
+msgid "UI/UX Design"
+msgstr ""
+
+#: inc/post-types/project.php:114
+msgid "Use as cover image"
+msgstr ""
+
+#: inc/post-types/project.php:263
+msgid "Use these images"
+msgstr ""
+
+#: inc/post-types/project.php:59
+msgid "Used for ordering. Leave empty for ongoing projects."
+msgstr ""
+
+#: page-templates/page-about.php:18
+msgid "Values"
+msgstr ""
+
+#: inc/post-types/project.php:104
+msgid "View Project"
+msgstr ""
+
+#: inc/post-types/project.php:105
+msgid "View Projects"
+msgstr ""
+
+#: template-parts/sections/portfolio-listing.php:105
+#: template-parts/sections/project-showcase.php:45
+msgid "View all projects"
+msgstr ""
+
+#: single-ds_project.php:152
+msgid "View full-size image"
+msgstr ""
+
+#: single-ds_project.php:63
+msgid "View live demo"
+msgstr ""
+
+#: page-templates/page-about.php:17
+msgid "Vision"
+msgstr ""
+
+#: template-parts/sections/home-introduction.php:23
+msgid "We combine web development, intelligent technology and creative thinking to build digital solutions that make a difference."
+msgstr ""
+
+#: inc/helpers.php:65
+msgid "We deploy, monitor and keep improving the product after it goes live."
+msgstr ""
+
+#: inc/helpers.php:61
+msgid "We design and build in short iterations, testing quality, accessibility and performance."
+msgstr ""
+
+#: inc/helpers.php:53
+msgid "We learn your goals, users and constraints, and define what success looks like."
+msgstr ""
+
+#: inc/helpers.php:57
+msgid "We plan the architecture, content and roadmap before writing a single line of code."
+msgstr ""
+
+#: inc/helpers.php:23
+msgid "Web Development"
+msgstr ""
+
+#: template-parts/sections/studio-profile.php:11
+msgid "Web development"
+msgstr ""
+
+#: template-parts/sections/home-introduction.php:15
+msgid "Web · AI · Digital"
+msgstr ""
+
+#: template-parts/sections/service-overview.php:16
+msgid "What we do"
+msgstr ""
+
+#: template-parts/sections/testimonials.php:31
+msgid "What working with us feels like"
+msgstr ""
+
+#: template-parts/sections/studio-profile.php:22
+msgid "Who we are"
+msgstr ""
+
+#: inc/post-types/project.php:187
+msgid "Year"
+msgstr ""
+
+#: inc/post-types/project.php:44
+msgid "Your responsibility, e.g. \"Full-stack development, UI design\"."
+msgstr ""
+
+#: template-parts/components/service-card.php:38
+#. translators: %s: service name.
+msgid "about %s"
+msgstr ""
+
+#: footer.php:44
+#. translators: 1: year, 2: site name.
+msgid "© %1$s %2$s. Portfolio project — clients, projects and testimonials are fictional."
+msgstr ""

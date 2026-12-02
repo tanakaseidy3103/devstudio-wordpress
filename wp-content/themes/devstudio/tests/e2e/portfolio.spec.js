@@ -52,7 +52,7 @@ test.describe('Listing', () => {
 			'E2E Filler 03',
 			'E2E Filler 02',
 		]);
-		await expect(cards(page).first().locator('.badge', { hasText: 'Featured' })).toBeVisible();
+		await expect(cards(page).first().locator('.badge', { hasText: '注目' })).toBeVisible();
 		await expect(page.getByText('E2E Draft')).toHaveCount(0);
 	});
 
@@ -82,7 +82,7 @@ test.describe('Category filter without JavaScript', () => {
 
 	test('category links are real, SEO-friendly archive URLs', async ({ page }) => {
 		await page.goto('portfolio/');
-		await expect(page.locator('[data-portfolio-filter] a[aria-current="page"]')).toContainText('All');
+		await expect(page.locator('[data-portfolio-filter] a[aria-current="page"]')).toContainText('すべて');
 		// Empty categories are not offered as filters.
 		await expect(page.locator('[data-portfolio-filter] a', { hasText: 'E2E Empty' })).toHaveCount(0);
 
@@ -113,7 +113,7 @@ test.describe('Category filter with JavaScript (progressive enhancement)', () =>
 		await page.locator('[data-portfolio-filter] a', { hasText: 'E2E Mobile' }).click();
 		await expect(page).toHaveURL(/\/project-category\/e2e-mobile\/$/);
 		await expect(titles(page)).toHaveText(['E2E Mobile App']);
-		await expect(page.locator('[data-portfolio-status]')).toHaveText('1 project — E2E Mobile');
+		await expect(page.locator('[data-portfolio-status]')).toHaveText('1件の実績 — E2E Mobile');
 		await expect(page.locator('[data-portfolio-filter] a[aria-current="page"]')).toContainText('E2E Mobile');
 		await expect(page.locator('[data-portfolio-filter] a', { hasText: 'E2E Mobile' })).toBeFocused();
 		// @ts-ignore
@@ -122,7 +122,7 @@ test.describe('Category filter with JavaScript (progressive enhancement)', () =>
 		await page.goBack();
 		await expect(page).toHaveURL(/\/portfolio\/$/);
 		await expect(titles(page)).toHaveCount(9);
-		await expect(page.locator('[data-portfolio-filter] a[aria-current="page"]')).toContainText('All');
+		await expect(page.locator('[data-portfolio-filter] a[aria-current="page"]')).toContainText('すべて');
 		// @ts-ignore
 		expect(await page.evaluate(() => window.__noReload)).toBe(true);
 	});
@@ -152,7 +152,7 @@ test.describe('Empty states', () => {
 	test('empty category shows a helpful message and a way back', async ({ page }) => {
 		const response = await page.goto('project-category/e2e-empty/');
 		expect(response?.status()).toBe(200);
-		await expect(page.locator('.empty-state__title')).toHaveText('No projects in this category yet.');
+		await expect(page.locator('.empty-state__title')).toHaveText('このカテゴリーの実績はまだありません。');
 		await expect(page.locator('.empty-state a')).toHaveAttribute('href', /\/portfolio\/$/);
 	});
 
@@ -168,19 +168,19 @@ test.describe('Single project', () => {
 		await expect(page.locator('h1')).toHaveText('E2E Full Project');
 		await expect(page.locator('.project-single__lead')).toHaveText('A project with every field filled in.');
 		await expect(page.locator('.project-single__badges')).toContainText('E2E Web');
-		await expect(page.locator('.project-single__badges')).toContainText('Featured');
-		await expect(page.locator('.project-single__badges')).toContainText('Demo project');
+		await expect(page.locator('.project-single__badges')).toContainText('注目');
+		await expect(page.locator('.project-single__badges')).toContainText('デモ案件');
 
-		const demo = page.getByRole('link', { name: /View live demo/ });
+		const demo = page.getByRole('link', { name: /デモサイトを見る/ });
 		await expect(demo).toHaveAttribute('href', 'https://example.com/');
 		await expect(demo).toHaveAttribute('rel', 'noopener noreferrer');
 		await expect(demo).toHaveAttribute('target', '_blank');
-		await expect(page.getByRole('link', { name: /Source on GitHub/ })).toHaveAttribute('href', 'https://github.com/example/e2e');
+		await expect(page.getByRole('link', { name: /GitHubでソースを見る/ })).toHaveAttribute('href', 'https://github.com/example/e2e');
 
 		const facts = page.locator('.project-facts');
-		await expect(facts.locator('dt')).toHaveText(['Client', 'Role', 'Status', 'Completed']);
-		// Month names follow the site language (wp_date), so only the year is asserted.
-		await expect(facts.locator('dd')).toHaveText(['E2E Client', 'Full-stack development', 'Live & maintained', /2025/]);
+		await expect(facts.locator('dt')).toHaveText(['クライアント', '担当', 'ステータス', '完了時期']);
+		// Japanese date format from the translated "F Y" format string.
+		await expect(facts.locator('dd')).toHaveText(['E2E Client', 'Full-stack development', '公開・運用中', '2025年3月']);
 		await expect(facts.locator('.tech-list__item')).toHaveCount(5);
 
 		await expect(page.locator('.project-single__cover img')).toHaveAttribute('fetchpriority', 'high');
@@ -202,7 +202,7 @@ test.describe('Single project', () => {
 		await expect(page.locator('.project-single__cover')).toHaveCount(0);
 		await expect(page.locator('.project-gallery')).toHaveCount(0);
 		await expect(page.locator('.project-facts .tech-list')).toHaveCount(0);
-		await expect(page.locator('.project-facts dt')).toHaveText(['Status']);
+		await expect(page.locator('.project-facts dt')).toHaveText(['ステータス']);
 		await expect(page.locator('dd:empty')).toHaveCount(0);
 	});
 

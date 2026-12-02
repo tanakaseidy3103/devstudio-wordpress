@@ -19,6 +19,14 @@ if ( 'cli' !== PHP_SAPI ) {
 
 $devstudio_wp_path = getenv( 'WP_PATH' ) ?: dirname( __DIR__, 5 );
 
+// Logic tests assert on the English source strings, independent of the
+// site language. Hooks can be registered before WordPress loads through
+// the pre-initialized $wp_filter format (WP_Hook::build_preinitialized_hooks).
+$GLOBALS['wp_filter']['locale'][10][] = array(
+	'function'      => static fn() => 'en_US',
+	'accepted_args' => 1,
+);
+
 define( 'WP_USE_THEMES', false );
 require_once $devstudio_wp_path . '/wp-load.php';
 

@@ -76,10 +76,10 @@ test('create, publish, edit, validate and delete a project', async ({ page, requ
 	const front = await page.context().newPage();
 	await front.goto(`?p=${postId}`);
 	await expect(front.locator('h1')).toHaveText(TITLE);
-	await expect(front.locator('.project-facts dd')).toHaveText(['Admin Test Client', 'Backend development', 'In progress', /2025/]);
-	await expect(front.getByRole('link', { name: /Source on GitHub/ })).toHaveAttribute('href', 'https://github.com/example/admin-e2e');
-	await expect(front.locator('.project-single__badges')).toContainText('Featured');
-	await expect(front.locator('.project-single__badges')).not.toContainText('Demo project');
+	await expect(front.locator('.project-facts dd')).toHaveText(['Admin Test Client', 'Backend development', '進行中', '2025年9月']);
+	await expect(front.getByRole('link', { name: /GitHubでソースを見る/ })).toHaveAttribute('href', 'https://github.com/example/admin-e2e');
+	await expect(front.locator('.project-single__badges')).toContainText('注目');
+	await expect(front.locator('.project-single__badges')).not.toContainText('デモ案件');
 
 	// Featured: listed first on the Portfolio page (ties broken by completion date).
 	await front.goto('portfolio/');

@@ -285,7 +285,7 @@ function devstudio_project_columns( $columns ) {
 		if ( 'title' === $key ) {
 			$new['ds_featured']  = __( 'Featured', 'devstudio' );
 			$new['ds_status']    = __( 'Status', 'devstudio' );
-			$new['ds_completed'] = __( 'Completed', 'devstudio' );
+			$new['ds_completed'] = _x( 'Completed', 'completion date label', 'devstudio' );
 		}
 	}
 

@@ -23,7 +23,7 @@ while ( have_posts() ) :
 			__( 'Client', 'devstudio' )    => $devstudio_project['client'],
 			__( 'Role', 'devstudio' )      => $devstudio_project['role'],
 			__( 'Status', 'devstudio' )    => $devstudio_project['status_label'],
-			__( 'Completed', 'devstudio' ) => $devstudio_project['completed_label'],
+			_x( 'Completed', 'completion date label', 'devstudio' ) => $devstudio_project['completed_label'],
 		)
 	);
 	?>

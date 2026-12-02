@@ -11,10 +11,13 @@
     "lint:php": "node tests/bin/lint-php.js",
     "test:php": "php tests/php/portfolio-test.php",
     "test:e2e": "playwright test",
-    "test": "npm run lint:php && npm run test:php && npm run test:e2e"
+    "test": "npm run lint:php && npm run test:php && npm run test:e2e",
+    "i18n": "node scripts/i18n.js",
+    "i18n:check": "node scripts/i18n.js --check"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "gettext-parser": "^8.0.0",
     "sass": "^1.83.0"
   }
 }
