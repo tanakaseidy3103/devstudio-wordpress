@@ -258,7 +258,12 @@ msgid "Concept"
 msgstr ""
 
 #: header.php:50
+#: page-templates/page-contact.php:36
 msgid "Contact"
+msgstr ""
+
+#: page-templates/page-contact.php:42
+msgid "Contact form"
 msgstr ""
 
 #: page-templates/page-about.php:25
@@ -376,6 +381,10 @@ msgstr ""
 msgid "Every technology listed here is used in at least one of the projects on this site."
 msgstr ""
 
+#: page-templates/page-contact.php:19
+msgid "Existing website or system, if any"
+msgstr ""
+
 #: template-parts/sections/home-introduction.php:37
 msgid "Explore Our Work"
 msgstr ""
@@ -455,6 +464,10 @@ msgstr ""
 
 #: page-templates/page-about.php:17
 msgid "Help businesses grow with digital products that are useful, fast and accessible."
+msgstr ""
+
+#: page-templates/page-contact.php:46
+msgid "Helpful details to include"
 msgstr ""
 
 #: inc/helpers.php:285
@@ -901,7 +914,7 @@ msgstr ""
 msgid "Technology & innovation"
 msgstr ""
 
-#: page-templates/page-contact.php:24
+#: page-templates/page-contact.php:38
 msgid "Tell us about your project. We usually reply within two business days."
 msgstr ""
 
@@ -928,8 +941,12 @@ msgstr ""
 msgid "The URL must point to %s."
 msgstr ""
 
-#: page-templates/page-contact.php:59
+#: page-templates/page-contact.php:80
 msgid "The contact form will be available soon."
+msgstr ""
+
+#: page-templates/page-contact.php:17
+msgid "The goal of the project and what you want to improve"
 msgstr ""
 
 #: 404.php:17
@@ -950,6 +967,10 @@ msgstr ""
 
 #: template-parts/sections/home-introduction.php:46
 msgid "This site is built with"
+msgstr ""
+
+#: page-templates/page-contact.php:55
+msgid "This website is a portfolio. Messages sent with this form are delivered to its developer, who will reply in person."
 msgstr ""
 
 #: inc/post-types/project.php:346
@@ -1026,6 +1047,10 @@ msgstr ""
 msgid "We plan the architecture, content and roadmap before writing a single line of code."
 msgstr ""
 
+#: page-templates/page-contact.php:53
+msgid "We usually reply within two business days."
+msgstr ""
+
 #: inc/helpers.php:25
 msgid "Web Development"
 msgstr ""
@@ -1076,6 +1101,10 @@ msgstr ""
 
 #: page-templates/page-services.php:57
 msgid "Yes. Pages, blog posts and portfolio projects — including their technologies, links and screenshots — are edited in the WordPress admin, without touching code."
+msgstr ""
+
+#: page-templates/page-contact.php:18
+msgid "Your preferred schedule or launch date"
 msgstr ""
 
 #: inc/post-types/project.php:66

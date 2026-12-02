@@ -267,6 +267,13 @@ return [
 		'Previous article'=>'前の記事',
 		'Next article'=>'次の記事',
 		'Article navigation'=>'記事のナビゲーション',
+		'Contact form'=>'お問い合わせフォーム',
+		'Helpful details to include'=>'ご記入いただくとスムーズな内容',
+		'The goal of the project and what you want to improve'=>'プロジェクトの目的と、改善したいこと',
+		'Your preferred schedule or launch date'=>'ご希望のスケジュールや公開時期',
+		'Existing website or system, if any'=>'既存のWebサイトやシステム（ある場合）',
+		'We usually reply within two business days.'=>'通常2営業日以内にご返信します。',
+		'This website is a portfolio. Messages sent with this form are delivered to its developer, who will reply in person.'=>'このWebサイトはポートフォリオです。フォームから送信された内容は開発者本人に届き、本人がご返信します。',
 		'completion date label'."\4".'Completed'=>'完了時期'
 	]
 ];

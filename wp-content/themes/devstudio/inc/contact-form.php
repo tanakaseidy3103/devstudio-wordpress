@@ -51,3 +51,30 @@ function devstudio_get_contact_form_shortcode() {
  * so CF7 must not add extra <p>/<br> tags around it.
  */
 add_filter( 'wpcf7_autop_or_not', '__return_false' );
+
+/**
+ * Honeypot field name. The field is in the form template, visually hidden
+ * and removed from the tab order: people leave it empty, bots fill it.
+ */
+const DEVSTUDIO_CONTACT_HONEYPOT = 'ds-website';
+
+/**
+ * Mark a submission as spam when the honeypot field has a value.
+ *
+ * Spam submissions are rejected by Contact Form 7 with its standard
+ * "spam" message, no mail is sent and Flamingo stores them as spam.
+ *
+ * @param bool $spam Spam status from other checks.
+ * @return bool
+ */
+function devstudio_contact_honeypot( $spam ) {
+	if ( $spam ) {
+		return $spam;
+	}
+
+	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- CF7 verifies its own submissions.
+	$value = isset( $_POST[ DEVSTUDIO_CONTACT_HONEYPOT ] ) ? sanitize_text_field( wp_unslash( $_POST[ DEVSTUDIO_CONTACT_HONEYPOT ] ) ) : '';
+
+	return '' !== $value;
+}
+add_filter( 'wpcf7_spam', 'devstudio_contact_honeypot', 10 );

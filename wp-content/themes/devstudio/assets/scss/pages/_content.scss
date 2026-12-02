@@ -35,15 +35,50 @@
     gap: var(--space-2xl);
 
     @include mq("lg") {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      align-items: start;
     }
   }
 
-  &__details li {
+  &__info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  &__title {
+    font-size: 1.125rem;
+  }
+
+  &__tips {
+    display: grid;
+    gap: var(--space-sm);
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      gap: var(--space-xs);
+      color: var(--color-text-primary);
+    }
+
+    .icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-top: 0.35em;
+      color: var(--color-status-success);
+    }
+  }
+
+  &__reply {
+    font-size: 0.9375rem;
+  }
+
+  &__email {
     display: flex;
     align-items: center;
     gap: var(--space-sm);
-    margin-top: var(--space-lg);
   }
 }
 
