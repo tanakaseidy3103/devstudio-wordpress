@@ -693,3 +693,58 @@ msgstr "すべてのサービス"
 
 msgid "More about DevStudio"
 msgstr "DevStudioについて詳しく"
+
+# ---------------------------------------------------------------------
+# About page
+# ---------------------------------------------------------------------
+
+msgid "Studio introduction"
+msgstr "スタジオ紹介"
+
+msgid "Quality with evidence"
+msgstr "根拠のある品質"
+
+msgid "Features are covered by automated tests, and \"done\" means verified — not just written."
+msgstr "機能は自動テストで確認し、「完了」とは書き終えたことではなく、検証できたことを指します。"
+
+msgid "Accessible by default"
+msgstr "最初からアクセシブルに"
+
+msgid "Semantic HTML, keyboard navigation and readable Japanese typography from the first version."
+msgstr "セマンティックなHTML、キーボード操作、読みやすい日本語の組版を、最初のバージョンから取り入れます。"
+
+msgid "Easy to maintain"
+msgstr "保守しやすく"
+
+msgid "Content is edited in the CMS, code follows WordPress standards, and decisions are documented."
+msgstr "コンテンツは管理画面から更新でき、コードはWordPressの規約に沿い、設計の判断はドキュメントに残します。"
+
+msgid "Honest communication"
+msgstr "誠実なコミュニケーション"
+
+msgid "Clear about what is finished, what is not, and what is fictional on this site."
+msgstr "完成していること、まだのこと、そしてこのサイトの中で架空のものを明確にします。"
+
+msgid "What we care about"
+msgstr "大切にしていること"
+
+msgid "Technology"
+msgstr "技術"
+
+msgid "Technologies used in the projects"
+msgstr "プロジェクトで使用している技術"
+
+msgid "Every technology listed here is used in at least one of the projects on this site."
+msgstr "ここに挙げた技術は、このサイトに掲載しているいずれかのプロジェクトで使用しています。"
+
+msgid "Front end"
+msgstr "フロントエンド"
+
+msgid "Back end"
+msgstr "バックエンド"
+
+msgid "Data & infrastructure"
+msgstr "データ・インフラ"
+
+msgid "Testing & tools"
+msgstr "テスト・ツール"

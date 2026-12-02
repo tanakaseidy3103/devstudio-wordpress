@@ -82,3 +82,99 @@
     }
   }
 }
+
+// ---------------------------------------------------------------------
+// About page
+// ---------------------------------------------------------------------
+
+.section--compact {
+  padding-block: var(--space-xl) var(--space-3xl);
+}
+
+.about-story__body {
+  > * {
+    max-width: 44em;
+  }
+
+  font-size: 1.0625rem;
+}
+
+.studio-values__card .card__text {
+  margin: 0;
+}
+
+.about-principles {
+  background: var(--color-bg-subtle);
+  border-block: 1px solid var(--color-border-default);
+
+  &__inner {
+    display: grid;
+    gap: var(--space-xl);
+
+    @include mq("lg") {
+      grid-template-columns: 1fr 1.4fr;
+    }
+  }
+
+  &__list {
+    display: grid;
+    gap: var(--space-lg);
+    margin: 0;
+
+    @include mq("md") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__item {
+    dt {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xs);
+      font-weight: 700;
+      color: var(--color-text-primary);
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    .icon {
+      width: 18px;
+      height: 18px;
+      color: var(--color-status-success);
+    }
+  }
+}
+
+.about-stack {
+  &__grid {
+    display: grid;
+    gap: var(--space-lg);
+
+    @include mq("md") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include mq("lg") {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  &__group {
+    padding: var(--space-lg);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-lg);
+  }
+
+  &__title {
+    margin-bottom: var(--space-md);
+    font-size: 1rem;
+  }
+
+  .tech-list {
+    margin-top: 0;
+  }
+}

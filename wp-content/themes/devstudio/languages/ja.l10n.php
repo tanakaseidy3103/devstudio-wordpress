@@ -220,6 +220,22 @@ return [
 		'of %s (opens in a new tab)'=>'（%s・新しいタブで開きます）',
 		'All services'=>'すべてのサービス',
 		'More about DevStudio'=>'DevStudioについて詳しく',
+		'Studio introduction'=>'スタジオ紹介',
+		'Quality with evidence'=>'根拠のある品質',
+		'Features are covered by automated tests, and "done" means verified — not just written.'=>'機能は自動テストで確認し、「完了」とは書き終えたことではなく、検証できたことを指します。',
+		'Accessible by default'=>'最初からアクセシブルに',
+		'Semantic HTML, keyboard navigation and readable Japanese typography from the first version.'=>'セマンティックなHTML、キーボード操作、読みやすい日本語の組版を、最初のバージョンから取り入れます。',
+		'Easy to maintain'=>'保守しやすく',
+		'Content is edited in the CMS, code follows WordPress standards, and decisions are documented.'=>'コンテンツは管理画面から更新でき、コードはWordPressの規約に沿い、設計の判断はドキュメントに残します。',
+		'Honest communication'=>'誠実なコミュニケーション',
+		'Clear about what is finished, what is not, and what is fictional on this site.'=>'完成していること、まだのこと、そしてこのサイトの中で架空のものを明確にします。',
+		'What we care about'=>'大切にしていること',
+		'Technologies used in the projects'=>'プロジェクトで使用している技術',
+		'Every technology listed here is used in at least one of the projects on this site.'=>'ここに挙げた技術は、このサイトに掲載しているいずれかのプロジェクトで使用しています。',
+		'Front end'=>'フロントエンド',
+		'Back end'=>'バックエンド',
+		'Data & infrastructure'=>'データ・インフラ',
+		'Testing & tools'=>'テスト・ツール',
 		'completion date label'."\4".'Completed'=>'完了時期'
 	]
 ];
