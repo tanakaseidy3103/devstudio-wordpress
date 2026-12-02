@@ -262,7 +262,7 @@ function devstudio_primary_menu_fallback() {
 		home_url( '/' )          => __( 'Home', 'devstudio' ),
 		home_url( '/about/' )    => __( 'About', 'devstudio' ),
 		home_url( '/services/' ) => __( 'Services', 'devstudio' ),
-		home_url( '/projects/' ) => __( 'Portfolio', 'devstudio' ),
+		devstudio_get_portfolio_url() => __( 'Portfolio', 'devstudio' ),
 		home_url( '/blog/' )     => __( 'Blog', 'devstudio' ),
 	);
 
