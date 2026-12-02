@@ -9,6 +9,8 @@
  * @package DevStudio
  *
  * @var array $args { @type int $current_term Term ID of the active category, 0 for "All". }
+ *
+ * The <nav> is a swap region of the JavaScript filter (data-portfolio-region).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -34,15 +36,35 @@ $devstudio_links = array(
 );
 
 foreach ( $devstudio_terms as $devstudio_term ) {
+	// The filter belongs to the demo section, so it counts demo projects only
+	// and hides categories that contain only personal projects.
+	$devstudio_count = devstudio_get_projects_query(
+		array(
+			'project_type'   => 'demo',
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+				array(
+					'taxonomy' => 'ds_project_category',
+					'terms'    => $devstudio_term->term_id,
+				),
+			),
+		)
+	)->found_posts;
+
+	if ( ! $devstudio_count && $devstudio_term->term_id !== $devstudio_current ) {
+		continue;
+	}
+
 	$devstudio_links[] = array(
 		'url'     => get_term_link( $devstudio_term ),
 		'label'   => $devstudio_term->name,
-		'count'   => $devstudio_term->count,
+		'count'   => $devstudio_count,
 		'current' => $devstudio_term->term_id === $devstudio_current,
 	);
 }
 ?>
-<nav class="project-filter" aria-label="<?php esc_attr_e( 'Filter projects by category', 'devstudio' ); ?>" data-portfolio-filter>
+<nav class="project-filter" aria-label="<?php esc_attr_e( 'Filter projects by category', 'devstudio' ); ?>" data-portfolio-filter data-portfolio-region="filter">
 	<ul class="project-filter__list">
 		<?php foreach ( $devstudio_links as $devstudio_link ) : ?>
 			<li>

@@ -3,8 +3,9 @@
  *
  * Without JavaScript the category links are normal links to
  * /project-category/{slug}/ and pagination links reload the page.
- * With JavaScript the same URLs are fetched and only the filter and
- * the results are swapped, the URL is updated with the History API,
+ * With JavaScript the same URLs are fetched and every
+ * [data-portfolio-region] (page header, personal projects, filter,
+ * results) is swapped, the URL is updated with the History API,
  * and the result count is announced to screen readers.
  * Any failure falls back to a normal page load.
  */
@@ -41,7 +42,6 @@ function canEnhance(event, link) {
  * @param {{push: boolean, focusResults: boolean}} options
  */
 async function load(url, { push, focusResults }) {
-	const filter = document.querySelector(FILTER);
 	const results = document.querySelector(RESULTS);
 
 	if (controller) {
@@ -60,7 +60,6 @@ async function load(url, { push, focusResults }) {
 		});
 
 		const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-		const nextFilter = doc.querySelector(FILTER);
 		const nextResults = doc.querySelector(RESULTS);
 
 		// A 404 (deleted category) or unexpected markup: let the browser handle it.
@@ -69,10 +68,13 @@ async function load(url, { push, focusResults }) {
 			return;
 		}
 
-		if (filter && nextFilter) {
-			filter.replaceWith(nextFilter);
-		}
-		results.replaceWith(nextResults);
+		// Swap each region present on both pages (header, personal, filter, results).
+		document.querySelectorAll('[data-portfolio-region]').forEach((region) => {
+			const next = doc.querySelector(`[data-portfolio-region="${region.dataset.portfolioRegion}"]`);
+			if (next) {
+				region.replaceWith(next);
+			}
+		});
 		document.title = doc.title;
 
 		if (push) {
@@ -86,6 +88,7 @@ async function load(url, { push, focusResults }) {
 		}
 
 		if (focusResults) {
+			// Adopted into this document by replaceWith(), so it is the live node.
 			nextResults.setAttribute('tabindex', '-1');
 			nextResults.focus({ preventScroll: true });
 			nextResults.scrollIntoView({ behavior: reduceMotion.matches ? 'auto' : 'smooth', block: 'start' });

@@ -297,3 +297,54 @@
     transition: none;
   }
 }
+
+// ---------------------------------------------------------------------
+// Personal projects vs. demo case studies
+// ---------------------------------------------------------------------
+
+.portfolio-section {
+  &--personal {
+    padding-top: var(--space-xl);
+  }
+
+  &--demo {
+    border-top: 1px solid var(--color-border-default);
+  }
+}
+
+.project-card--personal {
+  border-color: rgb(52 211 153 / 35%);
+}
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-lg);
+  padding-top: var(--space-md);
+  margin-top: var(--space-xs);
+  border-top: 1px solid var(--color-border-default);
+
+  .text-link {
+    min-height: 32px;
+  }
+}
+
+.notice-box {
+  padding: var(--space-md) var(--space-lg);
+  font-size: 0.9375rem;
+  color: var(--color-text-primary);
+  background: rgb(251 191 36 / 8%);
+  border: 1px solid rgb(251 191 36 / 35%);
+  border-radius: var(--radius-md);
+}
+
+.case-study-section {
+  padding-top: var(--space-xl);
+  margin-top: var(--space-xl);
+  border-top: 1px solid var(--color-border-default);
+
+  h2 {
+    margin-bottom: var(--space-md);
+    font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  }
+}

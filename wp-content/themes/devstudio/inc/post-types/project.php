@@ -32,12 +32,34 @@ function devstudio_project_statuses() {
 }
 
 /**
+ * Project types. Personal projects are real work by the site author;
+ * demo projects are fictional agency case studies. The two are always
+ * listed separately and labelled on the site.
+ *
+ * @return array<string,string> value => label.
+ */
+function devstudio_project_types() {
+	return array(
+		'demo'     => __( 'Demo project (fictional)', 'devstudio' ),
+		'personal' => __( 'Personal project (real)', 'devstudio' ),
+	);
+}
+
+/**
  * Meta fields shown in the "Project details" box.
  *
  * @return array
  */
 function devstudio_project_fields() {
 	return array(
+		// Default "demo": a project is never presented as real work by accident.
+		'_ds_project_type'    => array(
+			'label'       => __( 'Project type', 'devstudio' ),
+			'type'        => 'select',
+			'options'     => devstudio_project_types(),
+			'default'     => 'demo',
+			'description' => __( 'Personal projects are listed under "Personal projects"; demo projects show a "Demo project" badge.', 'devstudio' ),
+		),
 		'_ds_project_role'    => array(
 			'label'       => __( 'Project role', 'devstudio' ),
 			'type'        => 'text',
@@ -52,6 +74,11 @@ function devstudio_project_fields() {
 			'type'    => 'select',
 			'options' => devstudio_project_statuses(),
 			'default' => 'completed',
+		),
+		'_ds_period_start'    => array(
+			'label'       => __( 'Start date', 'devstudio' ),
+			'type'        => 'date',
+			'description' => __( 'Optional. Shown with the completion date as the project period.', 'devstudio' ),
 		),
 		'_ds_completion_date' => array(
 			'label'       => __( 'Completion date', 'devstudio' ),
@@ -78,13 +105,38 @@ function devstudio_project_fields() {
 			'default'     => 0,
 			'description' => __( 'Featured projects are listed first and appear on the home page.', 'devstudio' ),
 		),
-		'_ds_is_demo'         => array(
-			'label'       => __( 'Demo content', 'devstudio' ),
-			'type'        => 'checkbox',
-			'default'     => 1,
-			'description' => __( 'Fictional project — shows a "Demo project" badge on the site.', 'devstudio' ),
+		// Case study: plain text, one section each on the project page.
+		'_ds_case_problem'    => array(
+			'label' => __( 'Problem and objective', 'devstudio' ),
+			'type'  => 'textarea',
+		),
+		'_ds_case_solution'   => array(
+			'label' => __( 'Architecture and implementation', 'devstudio' ),
+			'type'  => 'textarea',
+		),
+		'_ds_case_contribution' => array(
+			'label' => __( 'My contribution', 'devstudio' ),
+			'type'  => 'textarea',
+		),
+		'_ds_case_challenges' => array(
+			'label' => __( 'Challenges and solutions', 'devstudio' ),
+			'type'  => 'textarea',
 		),
 	);
+}
+
+/**
+ * Keep the legacy _ds_is_demo flag in sync with the project type, so code
+ * and data from the first version keep working.
+ *
+ * @param int $post_id Post ID.
+ */
+function devstudio_sync_project_demo_flag( $post_id ) {
+	$type = get_post_meta( $post_id, '_ds_project_type', true );
+
+	if ( $type ) {
+		update_post_meta( $post_id, '_ds_is_demo', 'demo' === $type ? 1 : 0 );
+	}
 }
 
 /**
@@ -179,13 +231,19 @@ function devstudio_register_project_post_type() {
 
 	devstudio_register_meta_fields( 'ds_project', devstudio_project_fields() );
 
-	// Legacy field of the first version: no longer edited, still read.
+	// Legacy fields of the first version: no longer edited in the box.
+	// _ds_year is still read as a fallback; _ds_is_demo mirrors the type.
 	devstudio_register_meta_fields(
 		'ds_project',
 		array(
-			'_ds_year' => array(
+			'_ds_year'    => array(
 				'label' => __( 'Year', 'devstudio' ),
 				'type'  => 'year',
+			),
+			'_ds_is_demo' => array(
+				'label'   => __( 'Demo content', 'devstudio' ),
+				'type'    => 'checkbox',
+				'default' => 1,
 			),
 		)
 	);
@@ -216,6 +274,7 @@ add_action( 'add_meta_boxes', 'devstudio_project_meta_box' );
  */
 function devstudio_save_project_meta( $post_id ) {
 	devstudio_save_meta_fields( $post_id, devstudio_project_fields(), 'devstudio_project_details' );
+	devstudio_sync_project_demo_flag( $post_id );
 }
 add_action( 'save_post_ds_project', 'devstudio_save_project_meta' );
 
@@ -232,6 +291,7 @@ function devstudio_project_meta_defaults( $post_id, $post ) {
 	}
 
 	devstudio_ensure_meta_defaults( $post_id, devstudio_project_fields() );
+	devstudio_sync_project_demo_flag( $post_id );
 }
 add_action( 'wp_after_insert_post', 'devstudio_project_meta_defaults', 10, 2 );
 
@@ -283,6 +343,7 @@ function devstudio_project_columns( $columns ) {
 		$new[ $key ] = $label;
 
 		if ( 'title' === $key ) {
+			$new['ds_type']      = __( 'Type', 'devstudio' );
 			$new['ds_featured']  = __( 'Featured', 'devstudio' );
 			$new['ds_status']    = __( 'Status', 'devstudio' );
 			$new['ds_completed'] = _x( 'Completed', 'completion date label', 'devstudio' );
@@ -305,6 +366,11 @@ function devstudio_project_column_content( $column, $post_id ) {
 			echo get_post_meta( $post_id, '_ds_featured', true )
 				? '<span class="dashicons dashicons-star-filled" aria-hidden="true"></span><span class="screen-reader-text">' . esc_html__( 'Featured', 'devstudio' ) . '</span>'
 				: '<span aria-hidden="true">—</span><span class="screen-reader-text">' . esc_html__( 'Not featured', 'devstudio' ) . '</span>';
+			break;
+
+		case 'ds_type':
+			$types = devstudio_project_types();
+			echo esc_html( $types[ get_post_meta( $post_id, '_ds_project_type', true ) ] ?? '—' );
 			break;
 
 		case 'ds_status':

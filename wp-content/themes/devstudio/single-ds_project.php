@@ -18,12 +18,16 @@ while ( have_posts() ) :
 	$devstudio_project = devstudio_get_project();
 	$devstudio_new_tab = '<span class="screen-reader-text">' . esc_html__( '(opens in a new tab)', 'devstudio' ) . '</span>';
 
+	$devstudio_types   = devstudio_project_types();
+	$devstudio_has_start = (bool) get_post_meta( get_the_ID(), '_ds_period_start', true );
 	$devstudio_details = array_filter(
 		array(
+			__( 'Type', 'devstudio' )      => $devstudio_types[ $devstudio_project['type'] ] ?? '',
 			__( 'Client', 'devstudio' )    => $devstudio_project['client'],
 			__( 'Role', 'devstudio' )      => $devstudio_project['role'],
 			__( 'Status', 'devstudio' )    => $devstudio_project['status_label'],
-			_x( 'Completed', 'completion date label', 'devstudio' ) => $devstudio_project['completed_label'],
+			// A start date turns the completion month into a full period.
+			( $devstudio_has_start ? __( 'Period', 'devstudio' ) : _x( 'Completed', 'completion date label', 'devstudio' ) ) => $devstudio_has_start ? $devstudio_project['period_label'] : $devstudio_project['completed_label'],
 		)
 	);
 	?>
@@ -37,17 +41,17 @@ while ( have_posts() ) :
 				</a>
 
 				<div class="project-single__badges">
+					<?php if ( $devstudio_project['demo'] ) : ?>
+						<?php devstudio_demo_badge( __( 'Demo project', 'devstudio' ) ); ?>
+					<?php else : ?>
+						<span class="badge badge--personal"><?php esc_html_e( 'Personal project', 'devstudio' ); ?></span>
+					<?php endif; ?>
 					<?php foreach ( $devstudio_project['categories'] as $devstudio_category ) : ?>
 						<a class="badge badge--neutral" href="<?php echo esc_url( get_term_link( $devstudio_category ) ); ?>"><?php echo esc_html( $devstudio_category->name ); ?></a>
 					<?php endforeach; ?>
 					<?php if ( $devstudio_project['featured'] ) : ?>
 						<span class="badge badge--accent"><?php esc_html_e( 'Featured', 'devstudio' ); ?></span>
 					<?php endif; ?>
-					<?php
-					if ( $devstudio_project['demo'] ) {
-						devstudio_demo_badge( __( 'Demo project', 'devstudio' ) );
-					}
-					?>
 				</div>
 
 				<?php the_title( '<h1 class="project-single__title">', '</h1>' ); ?>
@@ -97,7 +101,18 @@ while ( have_posts() ) :
 		<div class="section project-single__body">
 			<div class="container project-single__layout">
 				<div class="entry-content project-single__content">
+					<?php if ( $devstudio_project['demo'] ) : ?>
+						<p class="notice-box"><?php esc_html_e( 'This is a fictional demo project created for this portfolio site. The client, figures and results are not real.', 'devstudio' ); ?></p>
+					<?php endif; ?>
+
 					<?php the_content(); ?>
+
+					<?php foreach ( $devstudio_project['case_study'] as $devstudio_heading => $devstudio_text ) : ?>
+						<section class="case-study-section">
+							<h2><?php echo esc_html( $devstudio_heading ); ?></h2>
+							<?php echo wp_kses_post( wpautop( esc_html( $devstudio_text ) ) ); ?>
+						</section>
+					<?php endforeach; ?>
 				</div>
 
 				<?php if ( $devstudio_details || $devstudio_project['technologies'] ) : ?>

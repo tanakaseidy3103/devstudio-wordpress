@@ -216,6 +216,26 @@ for ( $i = 1; $i <= 8; $i++ ) {
 
 ds_e2e_project( array( 'post_title' => 'E2E Draft', 'post_status' => 'draft' ), array( '_ds_featured' => 1 ) );
 
+// Real (personal) project: own section, GitHub link, case study.
+ds_e2e_project(
+	array(
+		'post_title'   => 'E2E Real Project',
+		'post_name'    => 'e2e-real-project',
+		'post_excerpt' => 'A real personal project.',
+		'post_date'    => '2024-01-04 10:00:00',
+	),
+	array(
+		'_ds_project_type'    => 'personal',
+		'_ds_project_role'    => 'Solo developer',
+		'_ds_period_start'    => '2025-09-01',
+		'_ds_completion_date' => '2025-11-15',
+		'_ds_github_url'      => 'https://github.com/example/e2e-real',
+		'_ds_case_problem'    => 'E2E problem statement.',
+		'_ds_case_challenges' => 'E2E challenge and solution.',
+	),
+	array( 'ds_project_category' => array( $web ) )
+);
+
 // Temporary administrator for the admin tests.
 $password = wp_generate_password( 32, false );
 $user_id  = wp_insert_user(

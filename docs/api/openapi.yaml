@@ -373,6 +373,14 @@ paths:
             items:
               type: integer
         -
+          name: ds_project_technology
+          in: query
+          description: 'Limit to projects using these technology term IDs.'
+          schema:
+            type: array
+            items:
+              type: integer
+        -
           name: tax_relation
           in: query
           description: 'Relation between multiple taxonomy filters.'
@@ -1048,6 +1056,11 @@ components:
           description: 'Assigned project category term IDs.'
           items:
             type: integer
+        ds_project_technology:
+          type: array
+          description: 'Assigned technology term IDs (admin-only taxonomy without public archive pages).'
+          items:
+            type: integer
         password:
           type: string
           description: '`context=edit` only.'
@@ -1106,6 +1119,11 @@ components:
         ds_project_category:
           type: array
           description: 'IDs of existing project categories.'
+          items:
+            type: integer
+        ds_project_technology:
+          type: array
+          description: 'IDs of existing technologies.'
           items:
             type: integer
       example:

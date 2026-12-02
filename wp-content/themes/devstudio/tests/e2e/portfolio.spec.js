@@ -71,9 +71,28 @@ test.describe('Listing', () => {
 		expect(paged.headers().location).toMatch(/\/portfolio\/page\/2\/$/);
 	});
 
-	test('home page showcases the featured project first', async ({ page }) => {
+	test('home page showcases real personal projects', async ({ page }) => {
 		await page.goto('');
-		await expect(page.locator('.project-showcase .card__title').first()).toHaveText('E2E Full Project');
+		await expect(page.locator('.project-showcase .card__title')).toHaveText(['E2E Real Project']);
+		await expect(page.locator('.project-showcase .badge--personal')).toHaveText('個人開発');
+	});
+
+	test('personal projects are listed apart from demo case studies', async ({ page }) => {
+		await page.goto('portfolio/');
+		const personal = page.locator('.portfolio-section--personal');
+		await expect(personal.locator('h2')).toHaveText('設計から実装まで手がけた実在のプロジェクト');
+		await expect(personal.locator('.card__title')).toHaveText(['E2E Real Project']);
+		await expect(page.locator('[data-portfolio-results]')).not.toContainText('E2E Real Project');
+		await expect(page.locator('.portfolio-section--demo h2')).toHaveText('制作デモ（架空の案件）');
+		await expect(page.locator('[data-portfolio-results] .badge--demo').first()).toHaveText('制作デモ');
+
+		// External links: only real URLs, safe attributes, no empty buttons.
+		const github = personal.locator('.project-card__links a');
+		await expect(github).toHaveCount(1);
+		await expect(github).toHaveAttribute('href', 'https://github.com/example/e2e-real');
+		await expect(github).toHaveAttribute('rel', 'noopener noreferrer');
+		await expect(github).toHaveAttribute('target', '_blank');
+		await expect(page.locator('a[href=""], a[href="#"]')).toHaveCount(0);
 	});
 });
 
@@ -169,7 +188,8 @@ test.describe('Single project', () => {
 		await expect(page.locator('.project-single__lead')).toHaveText('A project with every field filled in.');
 		await expect(page.locator('.project-single__badges')).toContainText('E2E Web');
 		await expect(page.locator('.project-single__badges')).toContainText('注目');
-		await expect(page.locator('.project-single__badges')).toContainText('デモ案件');
+		await expect(page.locator('.project-single__badges')).toContainText('制作デモ');
+		await expect(page.locator('.notice-box')).toBeVisible();
 
 		const demo = page.getByRole('link', { name: /デモサイトを見る/ });
 		await expect(demo).toHaveAttribute('href', 'https://example.com/');
@@ -178,9 +198,9 @@ test.describe('Single project', () => {
 		await expect(page.getByRole('link', { name: /GitHubでソースを見る/ })).toHaveAttribute('href', 'https://github.com/example/e2e');
 
 		const facts = page.locator('.project-facts');
-		await expect(facts.locator('dt')).toHaveText(['クライアント', '担当', 'ステータス', '完了時期']);
+		await expect(facts.locator('dt')).toHaveText(['種別', 'クライアント', '担当', 'ステータス', '完了時期']);
 		// Japanese date format from the translated "F Y" format string.
-		await expect(facts.locator('dd')).toHaveText(['E2E Client', 'Full-stack development', '公開・運用中', '2025年3月']);
+		await expect(facts.locator('dd')).toHaveText(['制作デモ（架空の案件）', 'E2E Client', 'Full-stack development', '公開・運用中', '2025年3月']);
 		await expect(facts.locator('.tech-list__item')).toHaveCount(5);
 
 		await expect(page.locator('.project-single__cover img')).toHaveAttribute('fetchpriority', 'high');
@@ -202,8 +222,19 @@ test.describe('Single project', () => {
 		await expect(page.locator('.project-single__cover')).toHaveCount(0);
 		await expect(page.locator('.project-gallery')).toHaveCount(0);
 		await expect(page.locator('.project-facts .tech-list')).toHaveCount(0);
-		await expect(page.locator('.project-facts dt')).toHaveText(['ステータス']);
+		await expect(page.locator('.project-facts dt')).toHaveText(['種別', 'ステータス']);
 		await expect(page.locator('dd:empty')).toHaveCount(0);
+	});
+
+	test('real project shows its case study, period and GitHub link', async ({ page }) => {
+		await page.goto('projects/e2e-real-project/');
+		await expect(page.locator('.project-single__badges .badge--personal')).toHaveText('個人開発');
+		await expect(page.locator('.notice-box')).toHaveCount(0);
+		await expect(page.locator('.project-facts dt')).toHaveText(['種別', '担当', 'ステータス', '期間']);
+		await expect(page.locator('.project-facts dd').last()).toHaveText('2025年9月〜2025年11月');
+		await expect(page.locator('.case-study-section h2')).toHaveText(['課題と目的', '技術的な課題と解決策']);
+		await expect(page.getByRole('link', { name: /GitHubでソースを見る/ })).toHaveAttribute('href', 'https://github.com/example/e2e-real');
+		await expect(page.getByRole('link', { name: /デモサイトを見る/ })).toHaveCount(0);
 	});
 
 	test('drafts are not publicly reachable', async ({ request }) => {
