@@ -33,7 +33,11 @@ C:\xampp\htdocs\devstudio\          ← local WordPress install (Git root)
 │   └── themes\
 │       └── devstudio\               ✓ tracked — the custom theme
 ├── docs\                            ✓ tracked — documentation
+│   └── api\                         ✓ tracked — OpenAPI sources + generated openapi.yaml (see §10)
 ├── screenshots\                     ✓ tracked — README images
+├── vendor\                          ✗ ignored (Composer dev dependencies)
+├── composer.json                    ✓ tracked — dev tooling (swagger-php)
+├── composer.lock                    ✓ tracked — exact dev tooling versions
 ├── .gitattributes                   ✓ tracked
 ├── .gitignore                       ✓ tracked
 └── README.md                        ✓ tracked
@@ -192,7 +196,7 @@ Components receive data through the `$args` parameter of `get_template_part()` (
 |---|---|
 | Slug / archive | `/projects/{slug}/`, archive `/projects/` (the "Portfolio" page at `/portfolio/` lists them too) |
 | Supports | title, editor, excerpt, thumbnail, revisions |
-| `show_in_rest` | `true` (block editor + REST API) |
+| `show_in_rest` | `true` (block editor + REST API, see §10) |
 | Taxonomy | `ds_project_category` (hierarchical, `/project-category/{slug}/`) |
 | Meta fields | `_ds_client`, `_ds_year`, `_ds_project_url`, `_ds_is_demo` (default on) |
 | Meta registration | `register_post_meta()` with type, default, `sanitize_callback`, `auth_callback`; `show_in_rest: false` (not exposed by the API) |
@@ -284,7 +288,17 @@ No page builders. No plugin is a hard dependency of the theme: if CF7 is inactiv
 
 ---
 
-## 10. Git workflow
+## 10. REST API & OpenAPI documentation
+
+- The theme registers **no custom REST routes**. Its content types are registered with `show_in_rest: true`, so WordPress core exposes `/wp/v2/ds_project`, `/wp/v2/ds_project_category` and `/wp/v2/ds_testimonial`; Contact Form 7 adds `/contact-form-7/v1/contact-forms/{id}/feedback`, used by the Contact page.
+- These endpoints are documented in **OpenAPI 3.0.3** at [`docs/api/openapi.yaml`](api/openapi.yaml), generated with **swagger-php** (dev dependency in `composer.json`) from PHP attributes (`OpenApi\Attributes`) in `docs/api/src/`. The attribute classes are documentation only and are never loaded by WordPress.
+- Generate: `composer install` once, then `composer docs:api`. Full instructions, verification status and limitations: [`docs/api/README.md`](api/README.md).
+- Authentication: cookie + `X-WP-Nonce` works locally; Application Passwords require HTTPS or `WP_ENVIRONMENT_TYPE=local` and are not available on the current local site.
+- Theme meta fields (`_ds_*`) are registered with `show_in_rest: false` and are not part of API responses.
+
+---
+
+## 11. Git workflow
 
 ```
 main ─────────────●─────────────────────────●──────▶  stable releases (tagged)
@@ -302,7 +316,7 @@ feature/*             ●       ●       ●              one branch per featur
 
 ---
 
-## 11. Roadmap
+## 12. Roadmap
 
 | # | Phase | Branch | Main deliverables | Est. commits |
 |---|---|---|---|---|
@@ -330,7 +344,7 @@ Commit estimates are targets, not quotas — commits are only created for real, 
 
 ---
 
-## 12. Testing strategy
+## 13. Testing strategy
 
 | Area | Tool / method |
 |---|---|
@@ -345,7 +359,7 @@ Commit estimates are targets, not quotas — commits are only created for real, 
 
 ---
 
-## 13. Decision log
+## 14. Decision log
 
 | Date | Decision | Reason |
 |---|---|---|
@@ -361,3 +375,4 @@ Commit estimates are targets, not quotas — commits are only created for real, 
 | 2026-12-01 | Dark premium visual direction, Sora + Inter, vector-only imagery | Approved direction; no AI image credits, all artwork editable |
 | 2026-12-01 | Figma file limited to 3 pages | Figma Starter plan limit — Design System / Home / Pages |
 | 2026-12-01 | Contact Form 7 6.1.7 + Flamingo | CF7 6.2+ requires WordPress 7.1; Flamingo keeps submissions while SMTP is not configured |
+| 2026-12-01 | OpenAPI docs generated with swagger-php (Composer dev dependency) | Documentation lives next to the code as PHP attributes; `composer.json`/`composer.lock` tracked so the generation is reproducible |

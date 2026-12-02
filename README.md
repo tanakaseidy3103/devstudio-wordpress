@@ -37,7 +37,8 @@ The theme is built **from scratch** — no page builders (Elementor, etc.) and n
 | Backend | PHP 8.3, WordPress 6.9, MySQL / MariaDB |
 | Frontend | HTML5, SCSS (Dart Sass), CSS3, JavaScript ES6+ |
 | Plugins | Contact Form 7 |
-| Tooling | Node.js, npm, Git, GitHub CLI, VS Code, XAMPP |
+| Tooling | Node.js, npm, Composer, Git, GitHub CLI, VS Code, XAMPP |
+| API docs | OpenAPI 3.0, swagger-php |
 | Design | Figma |
 
 ## 📁 Repository Structure
@@ -47,12 +48,22 @@ This repository contains **only the project's own code**. WordPress core, `wp-co
 ```
 devstudio-wordpress/
 ├── docs/                          # Technical documentation
+│   └── api/                       # OpenAPI documentation of the REST API
 ├── screenshots/                   # Website screenshots
 ├── wp-content/
 │   └── themes/
 │       └── devstudio/             # Custom WordPress theme
+├── composer.json / composer.lock  # Dev tooling (swagger-php)
 └── README.md
 ```
+
+## 📘 REST API Documentation
+
+The REST API endpoints exposed by the site (Projects, Project Categories, Testimonials and the contact form submission) are documented in **OpenAPI 3.0**:
+
+- Specification: [`docs/api/openapi.yaml`](docs/api/openapi.yaml) — open it in [Swagger Editor](https://editor.swagger.io) (*File → Import file*).
+- Regenerate it with `composer install` (once) and `composer docs:api`.
+- Details, authentication notes and verification status: [`docs/api/README.md`](docs/api/README.md).
 
 ## 🚀 Installation (local)
 

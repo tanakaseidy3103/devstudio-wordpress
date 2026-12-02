@@ -17,6 +17,8 @@
 !/LICENSE
 !/docs/
 !/screenshots/
+!/composer.json
+!/composer.lock
 
 # 3. Re-include only our custom theme inside wp-content
 !/wp-content/
