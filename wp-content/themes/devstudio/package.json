@@ -2,14 +2,19 @@
   "name": "devstudio-theme",
   "version": "0.1.0",
   "private": true,
-  "description": "DevStudio custom WordPress theme — Sass build scripts.",
+  "description": "DevStudio custom WordPress theme — Sass build and test scripts.",
   "license": "GPL-2.0-or-later",
   "scripts": {
     "sass": "sass assets/scss/main.scss assets/css/main.css --style=expanded --source-map",
     "watch": "sass assets/scss/main.scss assets/css/main.css --style=expanded --source-map --watch",
-    "build": "sass assets/scss/main.scss assets/css/main.css --style=compressed --no-source-map"
+    "build": "sass assets/scss/main.scss assets/css/main.css --style=compressed --no-source-map",
+    "lint:php": "node tests/bin/lint-php.js",
+    "test:php": "php tests/php/portfolio-test.php",
+    "test:e2e": "playwright test",
+    "test": "npm run lint:php && npm run test:php && npm run test:e2e"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "sass": "^1.83.0"
   }
 }
