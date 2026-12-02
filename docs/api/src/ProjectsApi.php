@@ -33,6 +33,7 @@ use OpenApi\Attributes as OA;
         new OA\Property(property: 'template', type: 'string', readOnly: true, description: 'Always an empty string: no page templates are registered for this post type.', example: ''),
         new OA\Property(property: 'class_list', type: 'array', readOnly: true, items: new OA\Items(type: 'string')),
         new OA\Property(property: 'ds_project_category', type: 'array', description: 'Assigned project category term IDs.', items: new OA\Items(type: 'integer')),
+        new OA\Property(property: 'ds_project_technology', type: 'array', description: 'Assigned technology term IDs (admin-only taxonomy without public archive pages).', items: new OA\Items(type: 'integer')),
         new OA\Property(property: 'password', type: 'string', description: '`context=edit` only.'),
         new OA\Property(property: 'permalink_template', type: 'string', readOnly: true, description: '`context=edit` only.'),
         new OA\Property(property: 'generated_slug', type: 'string', readOnly: true, description: '`context=edit` only.'),
@@ -59,6 +60,7 @@ MD,
         new OA\Property(property: 'password', type: 'string', description: 'Only to password-protect the project. Omit otherwise.'),
         new OA\Property(property: 'featured_media', type: 'integer', description: 'ID of an existing media attachment (0 = none).'),
         new OA\Property(property: 'ds_project_category', type: 'array', description: 'IDs of existing project categories.', items: new OA\Items(type: 'integer')),
+        new OA\Property(property: 'ds_project_technology', type: 'array', description: 'IDs of existing technologies.', items: new OA\Items(type: 'integer')),
     ],
     example: [
         'title'   => 'Nimbus — SaaS Analytics Platform (demo)',
@@ -103,6 +105,7 @@ final class ProjectsApi
             new OA\Parameter(ref: '#/components/parameters/PostStatus'),
             new OA\Parameter(name: 'ds_project_category', in: 'query', description: 'Limit to projects in these category term IDs.', schema: new OA\Schema(type: 'array', items: new OA\Items(type: 'integer'))),
             new OA\Parameter(name: 'ds_project_category_exclude', in: 'query', description: 'Exclude projects in these category term IDs.', schema: new OA\Schema(type: 'array', items: new OA\Items(type: 'integer'))),
+            new OA\Parameter(name: 'ds_project_technology', in: 'query', description: 'Limit to projects using these technology term IDs.', schema: new OA\Schema(type: 'array', items: new OA\Items(type: 'integer'))),
             new OA\Parameter(name: 'tax_relation', in: 'query', description: 'Relation between multiple taxonomy filters.', schema: new OA\Schema(type: 'string', enum: ['AND', 'OR'])),
         ],
         responses: [
