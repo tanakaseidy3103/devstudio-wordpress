@@ -93,7 +93,7 @@ try {
 	ds_assert( $technology && ! $technology->public && $technology->show_ui && $technology->show_in_rest, 'technologies are editable in the admin but have no public archive' );
 
 	$registered = get_registered_meta_keys( 'post', 'ds_project' );
-	foreach ( array( '_ds_project_role', '_ds_client', '_ds_status', '_ds_completion_date', '_ds_github_url', '_ds_project_url', '_ds_gallery', '_ds_featured', '_ds_is_demo', '_ds_year' ) as $key ) {
+	foreach ( array( '_ds_project_type', '_ds_project_role', '_ds_client', '_ds_status', '_ds_period_start', '_ds_completion_date', '_ds_github_url', '_ds_project_url', '_ds_gallery', '_ds_featured', '_ds_case_problem', '_ds_case_solution', '_ds_case_contribution', '_ds_case_challenges', '_ds_is_demo', '_ds_year' ) as $key ) {
 		ds_assert( isset( $registered[ $key ] ), "meta key {$key} is registered" );
 	}
 
@@ -114,6 +114,9 @@ try {
 	ds_assert_same( 'in_progress', devstudio_validate_meta_value( $fields['_ds_status'], 'in_progress' ), 'known status is accepted' );
 	ds_assert( is_wp_error( devstudio_validate_meta_value( $fields['_ds_status'], 'hacked' ) ), 'unknown status is rejected' );
 	ds_assert_same( 'Lead developer', devstudio_validate_meta_value( $fields['_ds_project_role'], '<b>Lead</b> developer<script>x</script>' ), 'text fields are stripped of HTML' );
+	ds_assert_same( 'personal', devstudio_validate_meta_value( $fields['_ds_project_type'], 'personal' ), 'project type "personal" is accepted' );
+	ds_assert( is_wp_error( devstudio_validate_meta_value( $fields['_ds_project_type'], 'client' ) ), 'unknown project type is rejected' );
+	ds_assert_same( "Line one\nLine two", devstudio_validate_meta_value( $fields['_ds_case_problem'], "Line one\n<script>x</script>Line two" ), 'case study text keeps line breaks and strips HTML' );
 	ds_assert_same( 1, devstudio_validate_meta_value( $fields['_ds_featured'], '1' ), 'checkbox stores 1 when checked' );
 	ds_assert_same( 0, devstudio_validate_meta_value( $fields['_ds_featured'], '' ), 'checkbox stores 0 when unchecked' );
 
@@ -133,7 +136,8 @@ try {
 	$plain = ds_make_project( array( 'post_title' => 'E2E plain' ) );
 	ds_assert( metadata_exists( 'post', $plain, '_ds_featured' ) && metadata_exists( 'post', $plain, '_ds_completion_date' ), 'wp_insert_post() stores the ordering meta rows' );
 	ds_assert_same( 'completed', get_post_meta( $plain, '_ds_status', true ), 'status defaults to "completed"' );
-	ds_assert_same( '1', get_post_meta( $plain, '_ds_is_demo', true ), 'new projects are flagged as demo content by default' );
+	ds_assert_same( 'demo', get_post_meta( $plain, '_ds_project_type', true ), 'new projects default to the demo type, never to real work' );
+	ds_assert_same( '1', get_post_meta( $plain, '_ds_is_demo', true ), 'legacy demo flag follows the type' );
 
 	// -----------------------------------------------------------------
 	ds_group( 'Meta box saving (nonce and capability)' );
@@ -153,6 +157,9 @@ try {
 		'_ds_project_url'     => 'https://example.com/',
 		'_ds_gallery'         => (string) $image_a,
 		'_ds_featured'        => '1',
+		'_ds_project_type'    => 'personal',
+		'_ds_period_start'    => '2025-01-06',
+		'_ds_case_problem'    => 'Manual reports took hours.',
 	);
 
 	wp_set_current_user( $admin );
@@ -161,7 +168,9 @@ try {
 	ds_assert_same( 'Full-stack development', get_post_meta( $saved, '_ds_project_role', true ), 'admin with a valid nonce saves the role' );
 	ds_assert_same( 'https://github.com/example/repo', get_post_meta( $saved, '_ds_github_url', true ), 'admin saves the GitHub URL' );
 	ds_assert_same( '1', get_post_meta( $saved, '_ds_featured', true ), 'admin saves the featured flag' );
-	ds_assert_same( '0', get_post_meta( $saved, '_ds_is_demo', true ), 'unchecked demo checkbox is saved as 0' );
+	ds_assert_same( 'personal', get_post_meta( $saved, '_ds_project_type', true ), 'admin saves the project type' );
+	ds_assert_same( '0', get_post_meta( $saved, '_ds_is_demo', true ), 'personal type clears the legacy demo flag' );
+	ds_assert_same( 'Manual reports took hours.', get_post_meta( $saved, '_ds_case_problem', true ), 'admin saves the case study text' );
 
 	// Invalid value: previous value kept, error reported.
 	$_POST = array_merge( $valid_post, array( '_ds_github_url' => 'https://evil.example/repo' ) ) + array( 'devstudio_project_details_nonce' => wp_create_nonce( 'devstudio_project_details' ) );
@@ -202,17 +211,25 @@ try {
 	update_post_meta( $legacy, '_ds_project_url', 'https://legacy.example/' );
 	update_post_meta( $legacy, '_ds_is_demo', 1 );
 
+	$legacy_real = ds_make_project( array( 'post_title' => 'E2E legacy real', 'post_status' => 'draft' ) );
+	foreach ( array_keys( devstudio_project_fields() ) as $key ) {
+		delete_post_meta( $legacy_real, $key );
+	}
+	update_post_meta( $legacy_real, '_ds_is_demo', 0 );
+
 	$schema = get_option( 'devstudio_project_schema' );
 	update_option( 'devstudio_project_schema', 1 );
 	devstudio_migrate_projects();
 
-	ds_assert_same( 2, (int) get_option( 'devstudio_project_schema' ), 'schema option is bumped to 2' );
+	ds_assert_same( DEVSTUDIO_PROJECT_SCHEMA, (int) get_option( 'devstudio_project_schema' ), 'schema option is bumped to the current version' );
 	ds_assert( metadata_exists( 'post', $legacy, '_ds_featured' ) && metadata_exists( 'post', $legacy, '_ds_completion_date' ), 'legacy project receives the new meta rows' );
 	ds_assert_same( 'Legacy Client', get_post_meta( $legacy, '_ds_client', true ), 'existing client is preserved' );
 	ds_assert_same( 'https://legacy.example/', devstudio_get_project( $legacy )['demo_url'], 'old "Project URL" is shown as the live demo URL' );
 	ds_assert_same( '2023', devstudio_get_project_completion_label( $legacy ), 'legacy year is used as completion label' );
 	ds_assert_same( '1', get_post_meta( $legacy, '_ds_is_demo', true ), 'existing demo flag is preserved' );
-	update_option( 'devstudio_project_schema', $schema ? $schema : 2 );
+	ds_assert_same( 'demo', get_post_meta( $legacy, '_ds_project_type', true ), 'legacy demo project becomes type "demo"' );
+	ds_assert_same( 'personal', get_post_meta( $legacy_real, '_ds_project_type', true ), 'legacy non-demo project becomes type "personal"' );
+	update_option( 'devstudio_project_schema', $schema ? $schema : DEVSTUDIO_PROJECT_SCHEMA );
 
 	// -----------------------------------------------------------------
 	ds_group( 'Ordering: featured first, then completion date, then publish date' );
@@ -257,6 +274,12 @@ try {
 		$actual,
 		'projects are ordered predictably'
 	);
+
+	$real = ds_make_project( array( 'post_title' => 'E2E real' ), array( '_ds_project_type' => 'personal' ) );
+	$only_real = devstudio_get_projects_query( array( 'project_type' => 'personal', 'posts_per_page' => -1, 'fields' => 'ids' ) )->posts;
+	$only_demo = devstudio_get_projects_query( array( 'project_type' => 'demo', 'posts_per_page' => -1, 'fields' => 'ids' ) )->posts;
+	ds_assert( in_array( $real, $only_real, true ) && ! in_array( $ids['a_new_featured'], $only_real, true ), 'personal query returns only personal projects' );
+	ds_assert( ! in_array( $real, $only_demo, true ) && in_array( $ids['a_new_featured'], $only_demo, true ), 'demo query never returns personal projects' );
 
 	$draft = ds_make_project( array( 'post_title' => 'E2E draft', 'post_status' => 'draft' ), array( '_ds_featured' => 1 ) );
 	ds_assert( ! in_array( $draft, devstudio_get_projects_query( array( 'posts_per_page' => -1, 'fields' => 'ids' ) )->posts, true ), 'drafts are never listed' );

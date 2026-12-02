@@ -8,7 +8,7 @@
  *
  * Field definition keys:
  *   label       (string) Field label.
- *   type        (string) text | url | year | date | select | checkbox | gallery.
+ *   type        (string) text | textarea | url | year | date | select | checkbox | gallery.
  *   default     (mixed)  Default value (type-compatible).
  *   description (string) Help text shown under the field.
  *   options     (array)  select only: value => label.
@@ -110,6 +110,10 @@ function devstudio_validate_meta_value( array $field, $value ) {
 			}
 			return $url;
 
+		case 'textarea':
+			// Plain text with line breaks; paragraphs are added on output.
+			return mb_substr( sanitize_textarea_field( $value ), 0, 3000 );
+
 		case 'gallery':
 			$ids = array_filter( array_map( 'absint', explode( ',', $value ) ) );
 			$ids = array_filter( array_unique( $ids ), 'wp_attachment_is_image' );
@@ -210,6 +214,16 @@ function devstudio_render_meta_control( $key, array $field, $value, $id ) {
 				printf( '<option value="%1$s" %2$s>%3$s</option>', esc_attr( $option ), selected( (string) $value, (string) $option, false ), esc_html( $label ) );
 			}
 			echo '</select>';
+			break;
+
+		case 'textarea':
+			printf(
+				'<textarea id="%1$s" name="%2$s" rows="4" class="large-text"%3$s>%4$s</textarea>',
+				esc_attr( $id ),
+				esc_attr( $key ),
+				$aria, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+				esc_textarea( (string) $value )
+			);
 			break;
 
 		case 'gallery':
