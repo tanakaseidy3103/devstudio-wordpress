@@ -45,8 +45,13 @@ $radius: (
   "full": 999px,
 );
 
-$font-heading: "Sora", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-$font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+// Latin glyphs come from the self-hosted fonts; Japanese glyphs fall back
+// to the best Japanese system font on each platform (macOS/iOS, Android/
+// Linux, Windows). Yu Gothic UI is used instead of "Yu Gothic", whose
+// default weight renders too thin on Windows.
+$font-japanese: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+$font-heading: "Sora", $font-japanese;
+$font-body: "Inter", $font-japanese;
 
 $gradient-brand: linear-gradient(90deg, #7c5cff 0%, #3ee0f5 100%);
 

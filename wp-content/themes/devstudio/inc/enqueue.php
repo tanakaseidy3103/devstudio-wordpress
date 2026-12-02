@@ -61,3 +61,18 @@ function devstudio_enqueue_assets() {
 	}
 }
 add_action( 'wp_enqueue_scripts', 'devstudio_enqueue_assets' );
+
+/**
+ * Preload the two Latin font files used above the fold, so headings and
+ * Latin text do not swap fonts late. Japanese text uses system fonts.
+ */
+function devstudio_preload_fonts() {
+	foreach ( array( 'sora-latin-variable.woff2', 'inter-latin-variable.woff2' ) as $font ) {
+		printf(
+			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "
+",
+			esc_url( DEVSTUDIO_URI . '/assets/fonts/' . $font )
+		);
+	}
+}
+add_action( 'wp_head', 'devstudio_preload_fonts', 2 );
