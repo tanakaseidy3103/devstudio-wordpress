@@ -88,17 +88,32 @@ msgstr "GitHubのソースコード"
 # Home
 # ---------------------------------------------------------------------
 
-msgid "Web · AI · Digital"
-msgstr "Web・AI・デジタル"
+msgid "Web · WordPress · AI"
+msgstr "Web・WordPress・AI"
 
-msgid "Building Digital Experiences That"
-msgstr "ビジネスを前進させる"
+msgid "Websites and systems that <em>move business forward</em>."
+msgstr "ビジネスを<em>前に進める</em>、Webサイトとシステムを。"
 
-msgid "Move Businesses Forward."
-msgstr "デジタル体験をつくる。"
+msgid "DevStudio designs and builds websites, WordPress platforms and business tools — from planning and design to development, testing and operation."
+msgstr "DevStudioは、Webサイト・WordPressプラットフォーム・業務ツールを、企画とデザインから開発・テスト・運用まで一貫して手がけるデジタルスタジオです。"
 
-msgid "We combine web development, intelligent technology and creative thinking to build digital solutions that make a difference."
-msgstr "Web開発、インテリジェントな技術、そして創造的な発想を組み合わせ、成果につながるデジタルソリューションを形にします。"
+msgid "This site is built with"
+msgstr "このサイトの構成"
+
+msgid "Custom WordPress theme"
+msgstr "WordPressカスタムテーマ"
+
+msgid "PHP 8.3 / MariaDB"
+msgstr "PHP 8.3 / MariaDB"
+
+msgid "Automated tests with Playwright"
+msgstr "Playwrightによる自動テスト"
+
+msgid "AI assistant"
+msgstr "AIアシスタント"
+
+msgid "All tests passed"
+msgstr "全テスト合格"
 
 msgid "Explore Our Work"
 msgstr "実績を見る"

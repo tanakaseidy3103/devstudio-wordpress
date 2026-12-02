@@ -7,7 +7,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: devstudio\n"
 
-#: inc/helpers.php:237
+#: inc/helpers.php:238
 #. translators: %d: minutes.
 msgid "%d min read"
 msgid_plural "%d min read"
@@ -54,7 +54,11 @@ msgstr ""
 msgid "AI Solutions"
 msgstr ""
 
-#: inc/helpers.php:268
+#: template-parts/sections/home-introduction.php:71
+msgid "AI assistant"
+msgstr ""
+
+#: inc/helpers.php:269
 msgid "About"
 msgstr ""
 
@@ -118,8 +122,16 @@ msgstr ""
 msgid "All projects"
 msgstr ""
 
+#: template-parts/sections/home-introduction.php:72
+msgid "All tests passed"
+msgstr ""
+
 #: template-parts/sections/studio-profile.php:13
 msgid "Artificial intelligence"
+msgstr ""
+
+#: template-parts/sections/home-introduction.php:17
+msgid "Automated tests with Playwright"
 msgstr ""
 
 #: 404.php:23
@@ -131,7 +143,7 @@ msgid "Be a trusted partner for teams adopting modern web and AI technologies."
 msgstr ""
 
 #: home.php:18
-#: inc/helpers.php:271
+#: inc/helpers.php:272
 msgid "Blog"
 msgstr ""
 
@@ -141,10 +153,6 @@ msgstr ""
 
 #: template-parts/sections/portfolio-listing.php:103
 msgid "Browse the full portfolio in the meantime."
-msgstr ""
-
-#: template-parts/sections/home-introduction.php:18
-msgid "Building Digital Experiences That"
 msgstr ""
 
 #: inc/post-types/project.php:140
@@ -194,7 +202,11 @@ msgstr ""
 msgid "Cover image"
 msgstr ""
 
-#: inc/helpers.php:221
+#: template-parts/sections/home-introduction.php:15
+msgid "Custom WordPress theme"
+msgstr ""
+
+#: inc/helpers.php:222
 #: inc/post-types/project.php:82
 #: inc/post-types/testimonial.php:25
 msgid "Demo content"
@@ -207,6 +219,10 @@ msgstr ""
 
 #: template-parts/components/testimonial-card.php:35
 msgid "Demo testimonial"
+msgstr ""
+
+#: template-parts/sections/home-introduction.php:32
+msgid "DevStudio designs and builds websites, WordPress platforms and business tools — from planning and design to development, testing and operation."
 msgstr ""
 
 #: template-parts/sections/studio-profile.php:24
@@ -257,7 +273,7 @@ msgstr ""
 msgid "Enter a year between 1990 and 2100."
 msgstr ""
 
-#: template-parts/sections/home-introduction.php:28
+#: template-parts/sections/home-introduction.php:37
 msgid "Explore Our Work"
 msgstr ""
 
@@ -317,7 +333,7 @@ msgstr ""
 msgid "Help businesses grow with digital products that are useful, fast and accessible."
 msgstr ""
 
-#: inc/helpers.php:267
+#: inc/helpers.php:268
 msgid "Home"
 msgstr ""
 
@@ -350,7 +366,7 @@ msgstr ""
 msgid "Learn more"
 msgstr ""
 
-#: template-parts/sections/home-introduction.php:32
+#: template-parts/sections/home-introduction.php:41
 msgid "Let’s Talk"
 msgstr ""
 
@@ -384,10 +400,6 @@ msgstr ""
 
 #: single-ds_project.php:176
 msgid "More projects"
-msgstr ""
-
-#: template-parts/sections/home-introduction.php:19
-msgid "Move Businesses Forward."
 msgstr ""
 
 #: inc/post-types/project.php:103
@@ -446,11 +458,15 @@ msgstr ""
 msgid "Our foundation"
 msgstr ""
 
+#: template-parts/sections/home-introduction.php:16
+msgid "PHP 8.3 / MariaDB"
+msgstr ""
+
 #: page.php:27
 msgid "Page"
 msgstr ""
 
-#: inc/helpers.php:270
+#: inc/helpers.php:271
 #: inc/post-types/project.php:115
 #: template-parts/sections/portfolio-listing.php:25
 #: template-parts/sections/portfolio-listing.php:56
@@ -575,7 +591,7 @@ msgid "Separate technologies with commas"
 msgstr ""
 
 #: footer.php:50
-#: inc/helpers.php:269
+#: inc/helpers.php:270
 #: template-parts/sections/service-overview.php:15
 msgid "Services"
 msgstr ""
@@ -671,6 +687,10 @@ msgstr ""
 msgid "This page could not be found."
 msgstr ""
 
+#: template-parts/sections/home-introduction.php:46
+msgid "This site is built with"
+msgstr ""
+
 #: inc/helpers.php:31
 msgid "UI/UX Design"
 msgstr ""
@@ -716,10 +736,6 @@ msgstr ""
 msgid "Vision"
 msgstr ""
 
-#: template-parts/sections/home-introduction.php:23
-msgid "We combine web development, intelligent technology and creative thinking to build digital solutions that make a difference."
-msgstr ""
-
 #: inc/helpers.php:70
 msgid "We deploy, monitor and keep improving the product after it goes live."
 msgstr ""
@@ -744,8 +760,12 @@ msgstr ""
 msgid "Web development"
 msgstr ""
 
-#: template-parts/sections/home-introduction.php:15
-msgid "Web · AI · Digital"
+#: template-parts/sections/home-introduction.php:25
+msgid "Web · WordPress · AI"
+msgstr ""
+
+#: template-parts/sections/home-introduction.php:28
+msgid "Websites and systems that <em>move business forward</em>."
 msgstr ""
 
 #: template-parts/sections/service-overview.php:16
