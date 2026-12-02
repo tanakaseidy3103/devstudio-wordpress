@@ -1,4 +1,4 @@
-// Inner pages: generic page, single post/project, contact, 404.
+// Inner pages: generic page, single post, contact, 404.
 
 @use "../abstracts" as *;
 
@@ -29,33 +29,6 @@
   }
 }
 
-.project-details {
-  display: grid;
-  gap: var(--space-md);
-  padding: var(--space-lg);
-  margin-bottom: var(--space-2xl);
-  background: var(--color-bg-surface);
-  border: 1px solid var(--color-border-default);
-  border-radius: var(--radius-lg);
-
-  @include mq("md") {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  dt {
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-text-muted);
-  }
-
-  dd {
-    margin: 0;
-    color: var(--color-text-primary);
-  }
-}
-
 .contact {
   &__inner {
     display: grid;
@@ -83,16 +56,21 @@
 
   ul {
     display: flex;
+    flex-wrap: wrap;
     gap: var(--space-xs);
     padding: 0;
     list-style: none;
   }
 
-  .page-numbers {
+  // paginate_links( 'list' ) also puts .page-numbers on the <ul>,
+  // so the item styles target links and spans only.
+  a.page-numbers,
+  span.page-numbers {
     display: grid;
     place-items: center;
     min-width: 44px;
     min-height: 44px;
+    padding-inline: var(--space-sm);
     text-decoration: none;
     border: 1px solid var(--color-border-default);
     border-radius: var(--radius-md);

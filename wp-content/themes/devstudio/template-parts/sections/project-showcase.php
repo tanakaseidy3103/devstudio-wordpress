@@ -1,6 +1,6 @@
 <?php
 /**
- * Section: Featured projects (latest ds_project posts).
+ * Section: Featured projects on the Home page.
  *
  * @package DevStudio
  *
@@ -9,12 +9,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-$devstudio_projects = new WP_Query(
+// Featured projects first, then the most recently completed ones.
+$devstudio_projects = devstudio_get_projects_query(
 	array(
-		'post_type'           => 'ds_project',
-		'posts_per_page'      => isset( $args['count'] ) ? absint( $args['count'] ) : 3,
-		'ignore_sticky_posts' => true,
-		'no_found_rows'       => true,
+		'posts_per_page' => isset( $args['count'] ) ? absint( $args['count'] ) : 3,
+		'no_found_rows'  => true,
 	)
 );
 ?>
@@ -42,7 +41,7 @@ $devstudio_projects = new WP_Query(
 			</div>
 
 			<p class="section__more">
-				<a class="button button--ghost button--medium" href="<?php echo esc_url( get_post_type_archive_link( 'ds_project' ) ); ?>">
+				<a class="button button--ghost button--medium" href="<?php echo esc_url( devstudio_get_portfolio_url() ); ?>">
 					<?php esc_html_e( 'View all projects', 'devstudio' ); ?>
 					<?php devstudio_the_icon( 'arrow-right' ); ?>
 				</a>

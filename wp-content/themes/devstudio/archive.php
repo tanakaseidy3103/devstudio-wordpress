@@ -1,6 +1,7 @@
 <?php
 /**
- * Archives: blog categories/tags/dates and the Projects archive (/projects/).
+ * Blog archives: categories, tags, authors and dates.
+ * Projects use archive-ds_project.php and taxonomy-ds_project_category.php.
  *
  * @package DevStudio
  */
@@ -8,9 +9,6 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header();
-
-$devstudio_is_projects = is_post_type_archive( 'ds_project' ) || is_tax( 'ds_project_category' );
-$devstudio_card        = $devstudio_is_projects ? 'project-card' : 'blog-card';
 ?>
 
 <section class="section" aria-labelledby="archive-title">
@@ -25,7 +23,7 @@ $devstudio_card        = $devstudio_is_projects ? 'project-card' : 'blog-card';
 				<?php
 				while ( have_posts() ) :
 					the_post();
-					get_template_part( 'template-parts/components/' . $devstudio_card );
+					get_template_part( 'template-parts/components/blog-card' );
 				endwhile;
 				?>
 			</div>
