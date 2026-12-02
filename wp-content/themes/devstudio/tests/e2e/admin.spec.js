@@ -62,7 +62,8 @@ test('create, publish, edit, validate and delete a project', async ({ page, requ
 	await box.getByLabel('GitHub repository URL').fill('https://github.com/example/admin-e2e');
 	await box.getByLabel('Live demo URL').fill('https://example.org/');
 	await box.getByLabel('Featured project').check();
-	await box.getByLabel('Demo content').uncheck();
+	await box.getByLabel('Project type').selectOption('personal');
+	await box.getByLabel('Problem and objective').fill('Admin E2E problem.');
 
 	// ----------------------------------------------------------- publish
 	await page.getByRole('button', { name: 'Publish', exact: true }).first().click();
@@ -76,14 +77,16 @@ test('create, publish, edit, validate and delete a project', async ({ page, requ
 	const front = await page.context().newPage();
 	await front.goto(`?p=${postId}`);
 	await expect(front.locator('h1')).toHaveText(TITLE);
-	await expect(front.locator('.project-facts dd')).toHaveText(['Admin Test Client', 'Backend development', '進行中', '2025年9月']);
+	await expect(front.locator('.project-facts dd')).toHaveText(['個人開発（実在するプロジェクト）', 'Admin Test Client', 'Backend development', '進行中', '2025年9月']);
+	await expect(front.locator('.case-study-section')).toContainText('Admin E2E problem.');
 	await expect(front.getByRole('link', { name: /GitHubでソースを見る/ })).toHaveAttribute('href', 'https://github.com/example/admin-e2e');
 	await expect(front.locator('.project-single__badges')).toContainText('注目');
-	await expect(front.locator('.project-single__badges')).not.toContainText('デモ案件');
+	await expect(front.locator('.project-single__badges')).not.toContainText('制作デモ');
+	await expect(front.locator('.project-single__badges')).toContainText('個人開発');
 
-	// Featured: listed first on the Portfolio page (ties broken by completion date).
+	// Personal + featured: first in the personal section of the Portfolio page.
 	await front.goto('portfolio/');
-	await expect(front.locator('.project-card .card__title').first()).toHaveText(TITLE);
+	await expect(front.locator('.portfolio-section--personal .card__title').first()).toHaveText(TITLE);
 
 	// --------------------------------------------------------------- edit
 	await page.goto(`wp-admin/post.php?post=${postId}&action=edit`);
@@ -99,7 +102,7 @@ test('create, publish, edit, validate and delete a project', async ({ page, requ
 	await expect(box.getByLabel('GitHub repository URL')).toHaveValue('https://github.com/example/admin-e2e');
 	await expect(box.getByLabel('Client')).toHaveValue('Edited Client');
 	await front.goto(`?p=${postId}`);
-	await expect(front.locator('.project-facts dd').first()).toHaveText('Edited Client');
+	await expect(front.locator('.project-facts dd').nth(1)).toHaveText('Edited Client');
 
 	// --------------------------------------------------- admin list columns
 	await page.goto('wp-admin/edit.php?post_type=ds_project');

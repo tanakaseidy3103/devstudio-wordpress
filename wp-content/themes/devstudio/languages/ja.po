@@ -294,7 +294,7 @@ msgid "Featured"
 msgstr "注目"
 
 msgid "Demo project"
-msgstr "デモ案件"
+msgstr "制作デモ"
 
 msgid "Demo testimonial"
 msgstr "デモ用の声"
@@ -535,7 +535,7 @@ msgid "Demo content"
 msgstr "デモコンテンツ"
 
 msgid "Fictional project — shows a \"Demo project\" badge on the site."
-msgstr "架空のプロジェクトです。サイト上に「デモ案件」バッジが表示されます。"
+msgstr "架空のプロジェクトです。サイト上に「制作デモ」バッジが表示されます。"
 
 msgid "Year"
 msgstr "年"
@@ -602,3 +602,88 @@ msgstr "役職・会社名"
 
 msgid "Fictional testimonial — shows a \"Demo testimonial\" badge on the site."
 msgstr "架空のお客様の声です。サイト上に「デモ用の声」バッジが表示されます。"
+
+# ---------------------------------------------------------------------
+# Project types and case studies
+# ---------------------------------------------------------------------
+
+msgid "Demo project (fictional)"
+msgstr "制作デモ（架空の案件）"
+
+msgid "Personal project (real)"
+msgstr "個人開発（実在するプロジェクト）"
+
+msgid "Project type"
+msgstr "プロジェクト種別"
+
+msgid "Personal projects are listed under \"Personal projects\"; demo projects show a \"Demo project\" badge."
+msgstr "個人開発は「個人開発・実績」に、制作デモは「制作デモ」バッジ付きで別に表示されます。"
+
+msgid "Type"
+msgstr "種別"
+
+msgid "Personal project"
+msgstr "個人開発"
+
+msgid "Personal projects"
+msgstr "個人開発・実績"
+
+msgid "Real projects I designed and built"
+msgstr "設計から実装まで手がけた実在のプロジェクト"
+
+msgid "Open-source work from my GitHub, with the source code, the stack and what I was responsible for."
+msgstr "GitHubで公開しているプロジェクトです。ソースコード、使用技術、担当範囲をあわせて紹介します。"
+
+msgid "Real projects from my GitHub, including the source of this website."
+msgstr "このWebサイト自体を含む、GitHubで公開している実在のプロジェクトです。"
+
+msgid "Agency demo"
+msgstr "制作デモ"
+
+msgid "Demo case studies"
+msgstr "制作デモ（架空の案件）"
+
+msgid "Fictional client projects created to show how DevStudio would present agency work. Clients, results and figures are not real."
+msgstr "制作会社としての実績紹介を想定して作成した架空の案件です。クライアント・成果・数値は実在しません。"
+
+msgid "Real personal projects first, followed by fictional agency case studies — clearly separated and labelled."
+msgstr "実在する個人開発のプロジェクトと、架空の制作デモを分けて掲載しています。"
+
+msgid "This is a fictional demo project created for this portfolio site. The client, figures and results are not real."
+msgstr "このプロジェクトは、ポートフォリオ用に作成した架空の制作デモです。クライアント・数値・成果は実在しません。"
+
+msgid "Start date"
+msgstr "開始日"
+
+msgid "Optional. Shown with the completion date as the project period."
+msgstr "任意。完了日とあわせて期間として表示します。"
+
+msgid "Period"
+msgstr "期間"
+
+msgid "%1$s – %2$s"
+msgstr "%1$s〜%2$s"
+
+msgid "Problem and objective"
+msgstr "課題と目的"
+
+msgid "Architecture and implementation"
+msgstr "アーキテクチャと実装"
+
+msgid "My contribution"
+msgstr "担当・貢献"
+
+msgid "Challenges and solutions"
+msgstr "技術的な課題と解決策"
+
+msgid "GitHub"
+msgstr "GitHub"
+
+msgid "repository of %s (opens in a new tab)"
+msgstr "（%sのリポジトリ・新しいタブで開きます）"
+
+msgid "Live demo"
+msgstr "デモサイト"
+
+msgid "of %s (opens in a new tab)"
+msgstr "（%s・新しいタブで開きます）"

@@ -1,15 +1,16 @@
 <?php
 /**
- * Section: portfolio listing (heading, category filter, grid, pagination).
+ * Section: portfolio page body — page header, personal projects, then the
+ * demo case studies with category filter, grid and pagination.
  *
  * Shared by the Portfolio page, the /projects/ archive and the category
- * archives, so the three URLs always render identical markup — which is
- * also what lets the JavaScript filter swap results in place.
+ * archives, so the three URLs render identical regions; the JavaScript
+ * filter swaps every [data-portfolio-region] from the fetched page.
  *
  * @package DevStudio
  *
  * @var array $args {
- *     @type WP_Query $query        Projects to display (required).
+ *     @type WP_Query $query        Demo projects to display (required).
  *     @type string   $title        Page title (h1).
  *     @type string   $lead         Optional intro text.
  *     @type int      $current_term Active category term ID, 0 for all.
@@ -48,16 +49,32 @@ if ( $devstudio_term instanceof WP_Term ) {
 	$devstudio_status .= ' — ' . $devstudio_term->name;
 }
 ?>
-<section class="section portfolio-listing" aria-labelledby="portfolio-title">
+<div data-portfolio-region="header">
+	<?php
+	get_template_part(
+		'template-parts/components/page-header',
+		null,
+		array(
+			'eyebrow' => __( 'Portfolio', 'devstudio' ),
+			'title'   => $devstudio_listing['title'],
+			'lead'    => $devstudio_listing['lead'],
+			'id'      => 'portfolio-title',
+		)
+	);
+	?>
+</div>
+
+<?php get_template_part( 'template-parts/sections/portfolio-personal', null, array( 'term' => $devstudio_listing['current_term'] ) ); ?>
+
+<section class="section portfolio-section portfolio-section--demo" aria-labelledby="portfolio-demo-title">
 	<div class="container">
 		<?php
 		devstudio_section_heading(
 			array(
-				'eyebrow' => __( 'Portfolio', 'devstudio' ),
-				'title'   => $devstudio_listing['title'],
-				'lead'    => $devstudio_listing['lead'],
-				'id'      => 'portfolio-title',
-				'tag'     => 'h1',
+				'eyebrow' => __( 'Agency demo', 'devstudio' ),
+				'title'   => __( 'Demo case studies', 'devstudio' ),
+				'lead'    => __( 'Fictional client projects created to show how DevStudio would present agency work. Clients, results and figures are not real.', 'devstudio' ),
+				'id'      => 'portfolio-demo-title',
 			)
 		);
 
@@ -66,7 +83,7 @@ if ( $devstudio_term instanceof WP_Term ) {
 
 		<p class="screen-reader-text" role="status" data-portfolio-status></p>
 
-		<div class="portfolio-listing__results" data-portfolio-results data-status="<?php echo esc_attr( $devstudio_status ); ?>">
+		<div class="portfolio-listing__results" data-portfolio-region="results" data-portfolio-results data-status="<?php echo esc_attr( $devstudio_status ); ?>">
 			<?php if ( $devstudio_query->have_posts() ) : ?>
 				<div class="grid grid--3 portfolio-listing__grid">
 					<?php

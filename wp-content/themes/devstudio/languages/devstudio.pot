@@ -7,6 +7,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "X-Domain: devstudio\n"
 
+#: inc/portfolio.php:218
+#. translators: 1: start month, 2: end month (empty while the project is ongoing).
+msgid "%1$s – %2$s"
+msgstr ""
+
 #: inc/helpers.php:238
 #. translators: %d: minutes.
 msgid "%d min read"
@@ -14,14 +19,14 @@ msgid_plural "%d min read"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/sections/portfolio-listing.php:44
+#: template-parts/sections/portfolio-listing.php:45
 #. translators: %s: number of projects.
 msgid "%s project"
 msgid_plural "%s projects"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/components/project-filter.php:56
+#: template-parts/components/project-filter.php:78
 #. translators: %s: number of projects.
 msgid "(%s project)"
 msgid_plural "(%s projects)"
@@ -33,7 +38,7 @@ msgstr[1] ""
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: template-parts/components/project-card.php:68
+#: template-parts/components/project-card.php:69
 #. translators: %d: number of additional technologies.
 msgid "+%d more"
 msgstr ""
@@ -66,15 +71,15 @@ msgstr ""
 msgid "About this site"
 msgstr ""
 
-#: inc/post-types/project.php:139
+#: inc/post-types/project.php:191
 msgid "Add New Category"
 msgstr ""
 
-#: inc/post-types/project.php:101
+#: inc/post-types/project.php:153
 msgid "Add New Project"
 msgstr ""
 
-#: inc/post-types/project.php:163
+#: inc/post-types/project.php:215
 msgid "Add New Technology"
 msgstr ""
 
@@ -82,35 +87,39 @@ msgstr ""
 msgid "Add New Testimonial"
 msgstr ""
 
-#: inc/post-types/project.php:100
+#: inc/post-types/project.php:152
 msgid "Add Project"
 msgstr ""
 
-#: template-parts/sections/portfolio-listing.php:118
+#: template-parts/sections/portfolio-listing.php:135
 msgid "Add a project in Portfolio → Add Project; it will appear here once published."
 msgstr ""
 
-#: template-parts/sections/portfolio-listing.php:120
+#: template-parts/sections/portfolio-listing.php:137
 msgid "Add the first project"
 msgstr ""
 
-#: inc/post-types/project.php:73
+#: inc/post-types/project.php:100
 msgid "Additional images shown in the project gallery. Set the alt text of each image in the Media Library."
 msgstr ""
 
-#: template-parts/components/project-filter.php:31
+#: template-parts/sections/portfolio-listing.php:74
+msgid "Agency demo"
+msgstr ""
+
+#: template-parts/components/project-filter.php:33
 msgid "All"
 msgstr ""
 
-#: inc/post-types/project.php:137
+#: inc/post-types/project.php:189
 msgid "All Categories"
 msgstr ""
 
-#: inc/post-types/project.php:109
+#: inc/post-types/project.php:161
 msgid "All Projects"
 msgstr ""
 
-#: inc/post-types/project.php:161
+#: inc/post-types/project.php:213
 msgid "All Technologies"
 msgstr ""
 
@@ -118,12 +127,17 @@ msgstr ""
 msgid "All Testimonials"
 msgstr ""
 
-#: single-ds_project.php:36
+#: single-ds_project.php:40
 msgid "All projects"
 msgstr ""
 
 #: template-parts/sections/home-introduction.php:72
 msgid "All tests passed"
+msgstr ""
+
+#: inc/portfolio.php:258
+#: inc/post-types/project.php:114
+msgid "Architecture and implementation"
 msgstr ""
 
 #: template-parts/sections/studio-profile.php:13
@@ -151,15 +165,20 @@ msgstr ""
 msgid "Blog categories"
 msgstr ""
 
-#: template-parts/sections/portfolio-listing.php:103
+#: template-parts/sections/portfolio-listing.php:120
 msgid "Browse the full portfolio in the meantime."
 msgstr ""
 
-#: inc/post-types/project.php:140
+#: inc/post-types/project.php:192
 msgid "Categories"
 msgstr ""
 
-#: inc/post-types/project.php:165
+#: inc/portfolio.php:260
+#: inc/post-types/project.php:122
+msgid "Challenges and solutions"
+msgstr ""
+
+#: inc/post-types/project.php:217
 msgid "Choose from the most used technologies"
 msgstr ""
 
@@ -171,8 +190,8 @@ msgstr ""
 msgid "Clarity, craftsmanship, honesty and continuous learning."
 msgstr ""
 
-#: inc/post-types/project.php:47
-#: single-ds_project.php:23
+#: inc/post-types/project.php:69
+#: single-ds_project.php:26
 msgid "Client"
 msgstr ""
 
@@ -180,13 +199,13 @@ msgstr ""
 msgid "Completed"
 msgstr ""
 
-#: inc/post-types/project.php:288
-#: single-ds_project.php:26
+#: inc/post-types/project.php:349
+#: single-ds_project.php:30
 msgctxt "completion date label"
 msgid "Completed"
 msgstr ""
 
-#: inc/post-types/project.php:57
+#: inc/post-types/project.php:84
 msgid "Completion date"
 msgstr ""
 
@@ -198,7 +217,7 @@ msgstr ""
 msgid "Contact"
 msgstr ""
 
-#: inc/post-types/project.php:111
+#: inc/post-types/project.php:163
 msgid "Cover image"
 msgstr ""
 
@@ -206,15 +225,23 @@ msgstr ""
 msgid "Custom WordPress theme"
 msgstr ""
 
+#: template-parts/sections/portfolio-listing.php:75
+msgid "Demo case studies"
+msgstr ""
+
 #: inc/helpers.php:222
-#: inc/post-types/project.php:82
+#: inc/post-types/project.php:244
 #: inc/post-types/testimonial.php:25
 msgid "Demo content"
 msgstr ""
 
-#: single-ds_project.php:48
-#: template-parts/components/project-card.php:46
+#: single-ds_project.php:45
+#: template-parts/components/project-card.php:40
 msgid "Demo project"
+msgstr ""
+
+#: inc/post-types/project.php:43
+msgid "Demo project (fictional)"
 msgstr ""
 
 #: template-parts/components/testimonial-card.php:35
@@ -245,15 +272,15 @@ msgstr ""
 msgid "Discovery"
 msgstr ""
 
-#: inc/post-types/project.php:138
+#: inc/post-types/project.php:190
 msgid "Edit Category"
 msgstr ""
 
-#: inc/post-types/project.php:102
+#: inc/post-types/project.php:154
 msgid "Edit Project"
 msgstr ""
 
-#: inc/post-types/project.php:162
+#: inc/post-types/project.php:214
 msgid "Edit Technology"
 msgstr ""
 
@@ -277,7 +304,8 @@ msgstr ""
 msgid "Explore Our Work"
 msgstr ""
 
-#: inc/portfolio.php:172
+#: inc/portfolio.php:190
+#: inc/portfolio.php:215
 #. translators: Date format for project completion, see https://www.php.net/manual/datetime.format.php
 msgid "F Y"
 msgstr ""
@@ -286,30 +314,30 @@ msgstr ""
 msgid "Fast, accessible and scalable websites and web apps built with modern technologies."
 msgstr ""
 
-#: inc/post-types/project.php:286
-#: inc/post-types/project.php:306
-#: single-ds_project.php:44
-#: template-parts/components/project-card.php:39
+#: inc/post-types/project.php:347
+#: inc/post-types/project.php:367
+#: single-ds_project.php:53
+#: template-parts/components/project-card.php:48
 msgid "Featured"
 msgstr ""
 
-#: inc/post-types/project.php:76
+#: inc/post-types/project.php:103
 msgid "Featured project"
 msgstr ""
 
-#: inc/post-types/project.php:79
+#: inc/post-types/project.php:106
 msgid "Featured projects are listed first and appear on the home page."
 msgstr ""
 
-#: inc/post-types/project.php:85
-msgid "Fictional project — shows a \"Demo project\" badge on the site."
+#: template-parts/sections/portfolio-listing.php:76
+msgid "Fictional client projects created to show how DevStudio would present agency work. Clients, results and figures are not real."
 msgstr ""
 
 #: inc/post-types/testimonial.php:28
 msgid "Fictional testimonial — shows a \"Demo testimonial\" badge on the site."
 msgstr ""
 
-#: template-parts/components/project-filter.php:45
+#: template-parts/components/project-filter.php:67
 msgid "Filter projects by category"
 msgstr ""
 
@@ -321,7 +349,11 @@ msgstr ""
 msgid "From the first idea to launch and beyond."
 msgstr ""
 
-#: inc/post-types/project.php:62
+#: template-parts/components/project-card.php:81
+msgid "GitHub"
+msgstr ""
+
+#: inc/post-types/project.php:89
 msgid "GitHub repository URL"
 msgstr ""
 
@@ -378,7 +410,11 @@ msgstr ""
 msgid "Live & maintained"
 msgstr ""
 
-#: inc/post-types/project.php:67
+#: template-parts/components/project-card.php:93
+msgid "Live demo"
+msgstr ""
+
+#: inc/post-types/project.php:94
 msgid "Live demo URL"
 msgstr ""
 
@@ -398,11 +434,16 @@ msgstr ""
 msgid "Modernizing processes and platforms so teams can move faster with less friction."
 msgstr ""
 
-#: single-ds_project.php:176
+#: single-ds_project.php:191
 msgid "More projects"
 msgstr ""
 
-#: inc/post-types/project.php:103
+#: inc/portfolio.php:259
+#: inc/post-types/project.php:118
+msgid "My contribution"
+msgstr ""
+
+#: inc/post-types/project.php:155
 msgid "New Project"
 msgstr ""
 
@@ -410,7 +451,7 @@ msgstr ""
 msgid "New Testimonial"
 msgstr ""
 
-#: template-parts/sections/portfolio-listing.php:88
+#: template-parts/sections/portfolio-listing.php:105
 msgid "Next"
 msgstr ""
 
@@ -418,15 +459,15 @@ msgstr ""
 msgid "No articles published yet."
 msgstr ""
 
-#: inc/post-types/project.php:108
+#: inc/post-types/project.php:160
 msgid "No projects found in Trash."
 msgstr ""
 
-#: inc/post-types/project.php:107
+#: inc/post-types/project.php:159
 msgid "No projects found."
 msgstr ""
 
-#: template-parts/sections/portfolio-listing.php:102
+#: template-parts/sections/portfolio-listing.php:119
 msgid "No projects in this category yet."
 msgstr ""
 
@@ -438,7 +479,7 @@ msgstr ""
 msgid "No testimonials found."
 msgstr ""
 
-#: inc/post-types/project.php:307
+#: inc/post-types/project.php:368
 msgid "Not featured"
 msgstr ""
 
@@ -454,6 +495,14 @@ msgstr ""
 msgid "Nothing published here yet."
 msgstr ""
 
+#: template-parts/sections/portfolio-personal.php:43
+msgid "Open-source work from my GitHub, with the source code, the stack and what I was responsible for."
+msgstr ""
+
+#: inc/post-types/project.php:81
+msgid "Optional. Shown with the completion date as the project period."
+msgstr ""
+
 #: page-templates/page-about.php:39
 msgid "Our foundation"
 msgstr ""
@@ -466,19 +515,41 @@ msgstr ""
 msgid "Page"
 msgstr ""
 
+#: single-ds_project.php:30
+msgid "Period"
+msgstr ""
+
+#: single-ds_project.php:47
+#: template-parts/components/project-card.php:42
+msgid "Personal project"
+msgstr ""
+
+#: inc/post-types/project.php:44
+msgid "Personal project (real)"
+msgstr ""
+
+#: template-parts/sections/portfolio-personal.php:41
+#: template-parts/sections/project-showcase.php:42
+msgid "Personal projects"
+msgstr ""
+
+#: inc/post-types/project.php:61
+msgid "Personal projects are listed under \"Personal projects\"; demo projects show a \"Demo project\" badge."
+msgstr ""
+
 #: inc/helpers.php:271
-#: inc/post-types/project.php:115
-#: template-parts/sections/portfolio-listing.php:25
-#: template-parts/sections/portfolio-listing.php:56
-#: template-parts/sections/project-showcase.php:25
+#: inc/post-types/project.php:167
+#: template-parts/sections/portfolio-listing.php:26
+#: template-parts/sections/portfolio-listing.php:58
+#: template-parts/sections/project-showcase.php:41
 msgid "Portfolio"
 msgstr ""
 
-#: inc/post-types/project.php:99
+#: inc/post-types/project.php:151
 msgid "Portfolio Project"
 msgstr ""
 
-#: inc/post-types/project.php:98
+#: inc/post-types/project.php:150
 msgid "Portfolio Projects"
 msgstr ""
 
@@ -486,7 +557,7 @@ msgstr ""
 msgid "Practical AI features — assistants, automation and smart search — integrated into your product."
 msgstr ""
 
-#: template-parts/sections/portfolio-listing.php:87
+#: template-parts/sections/portfolio-listing.php:104
 msgid "Previous"
 msgstr ""
 
@@ -498,57 +569,78 @@ msgstr ""
 msgid "Primary Menu"
 msgstr ""
 
+#: inc/portfolio.php:257
 #: inc/post-types/project.php:110
+msgid "Problem and objective"
+msgstr ""
+
+#: inc/post-types/project.php:162
 msgid "Project Archives"
 msgstr ""
 
-#: inc/post-types/project.php:135
+#: inc/post-types/project.php:187
 msgid "Project Categories"
 msgstr ""
 
-#: inc/post-types/project.php:136
+#: inc/post-types/project.php:188
 msgid "Project Category"
 msgstr ""
 
-#: inc/post-types/project.php:200
-#: single-ds_project.php:105
+#: inc/post-types/project.php:258
+#: single-ds_project.php:120
 msgid "Project details"
 msgstr ""
 
-#: inc/post-types/project.php:42
+#: inc/post-types/project.php:64
 msgid "Project role"
 msgstr ""
 
-#: inc/post-types/project.php:262
+#: inc/post-types/project.php:322
 msgid "Project screenshots"
 msgstr ""
 
-#: inc/post-types/project.php:51
+#: inc/post-types/project.php:73
 msgid "Project status"
 msgstr ""
 
-#: template-parts/sections/portfolio-listing.php:93
+#: inc/post-types/project.php:57
+msgid "Project type"
+msgstr ""
+
+#: template-parts/sections/portfolio-listing.php:110
 msgid "Projects pagination"
 msgstr ""
 
-#: template-parts/sections/portfolio-listing.php:117
-#: template-parts/sections/project-showcase.php:50
+#: template-parts/sections/portfolio-listing.php:134
+#: template-parts/sections/project-showcase.php:65
 msgid "Projects will be published soon."
+msgstr ""
+
+#: page-templates/page-portfolio.php:30
+msgid "Real personal projects first, followed by fictional agency case studies — clearly separated and labelled."
+msgstr ""
+
+#: template-parts/sections/portfolio-personal.php:42
+msgid "Real projects I designed and built"
+msgstr ""
+
+#: template-parts/sections/project-showcase.php:43
+msgid "Real projects from my GitHub, including the source of this website."
 msgstr ""
 
 #: single.php:58
 msgid "Related articles"
 msgstr ""
 
-#: inc/custom-post-types.php:261
+#: inc/custom-post-types.php:275
 msgid "Remove all"
 msgstr ""
 
-#: inc/post-types/project.php:113
+#: inc/post-types/project.php:165
 msgid "Remove cover image"
 msgstr ""
 
-#: single-ds_project.php:24
+#: single-ds_project.php:27
 msgid "Role"
 msgstr ""
 
@@ -556,12 +648,12 @@ msgstr ""
 msgid "Role and company"
 msgstr ""
 
-#: inc/post-types/project.php:71
-#: single-ds_project.php:134
+#: inc/post-types/project.php:98
+#: single-ds_project.php:149
 msgid "Screenshots"
 msgstr ""
 
-#: inc/post-types/project.php:106
+#: inc/post-types/project.php:158
 msgid "Search Projects"
 msgstr ""
 
@@ -574,19 +666,15 @@ msgstr ""
 msgid "Search results for “%s”"
 msgstr ""
 
-#: inc/custom-post-types.php:260
+#: inc/custom-post-types.php:274
 msgid "Select screenshots"
 msgstr ""
 
-#: template-parts/sections/project-showcase.php:26
+#: template-parts/sections/project-showcase.php:42
 msgid "Selected projects"
 msgstr ""
 
-#: page-templates/page-portfolio.php:25
-msgid "Selected websites, platforms and tools — what was built, why, and with which technologies."
-msgstr ""
-
-#: inc/post-types/project.php:164
+#: inc/post-types/project.php:216
 msgid "Separate technologies with commas"
 msgstr ""
 
@@ -596,7 +684,7 @@ msgstr ""
 msgid "Services"
 msgstr ""
 
-#: inc/post-types/project.php:112
+#: inc/post-types/project.php:164
 msgid "Set cover image"
 msgstr ""
 
@@ -608,7 +696,7 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
-#: inc/custom-post-types.php:398
+#: inc/custom-post-types.php:412
 msgid "Some fields were not saved:"
 msgstr ""
 
@@ -616,7 +704,7 @@ msgstr ""
 msgid "Source code on GitHub"
 msgstr ""
 
-#: single-ds_project.php:71
+#: single-ds_project.php:75
 msgid "Source on GitHub"
 msgstr ""
 
@@ -624,8 +712,12 @@ msgstr ""
 msgid "Start a Project"
 msgstr ""
 
-#: inc/post-types/project.php:287
-#: single-ds_project.php:25
+#: inc/post-types/project.php:79
+msgid "Start date"
+msgstr ""
+
+#: inc/post-types/project.php:348
+#: single-ds_project.php:28
 msgid "Status"
 msgstr ""
 
@@ -633,14 +725,14 @@ msgstr ""
 msgid "Strategy"
 msgstr ""
 
-#: inc/post-types/project.php:159
-#: inc/post-types/project.php:166
-#: single-ds_project.php:119
-#: template-parts/components/project-card.php:60
+#: inc/post-types/project.php:211
+#: inc/post-types/project.php:218
+#: single-ds_project.php:134
+#: template-parts/components/project-card.php:61
 msgid "Technologies"
 msgstr ""
 
-#: inc/post-types/project.php:160
+#: inc/post-types/project.php:212
 msgid "Technology"
 msgstr ""
 
@@ -679,8 +771,12 @@ msgstr ""
 msgid "The link may be broken or the page may have been moved. Try searching or go back to the homepage."
 msgstr ""
 
-#: inc/post-types/project.php:202
+#: inc/post-types/project.php:260
 msgid "The short description is the Excerpt; technologies and the category are set in the sidebar."
+msgstr ""
+
+#: single-ds_project.php:105
+msgid "This is a fictional demo project created for this portfolio site. The client, figures and results are not real."
 msgstr ""
 
 #: 404.php:16
@@ -691,19 +787,24 @@ msgstr ""
 msgid "This site is built with"
 msgstr ""
 
+#: inc/post-types/project.php:346
+#: single-ds_project.php:25
+msgid "Type"
+msgstr ""
+
 #: inc/helpers.php:31
 msgid "UI/UX Design"
 msgstr ""
 
-#: inc/post-types/project.php:114
+#: inc/post-types/project.php:166
 msgid "Use as cover image"
 msgstr ""
 
-#: inc/post-types/project.php:263
+#: inc/post-types/project.php:323
 msgid "Use these images"
 msgstr ""
 
-#: inc/post-types/project.php:59
+#: inc/post-types/project.php:86
 msgid "Used for ordering. Leave empty for ongoing projects."
 msgstr ""
 
@@ -711,24 +812,24 @@ msgstr ""
 msgid "Values"
 msgstr ""
 
-#: inc/post-types/project.php:104
+#: inc/post-types/project.php:156
 msgid "View Project"
 msgstr ""
 
-#: inc/post-types/project.php:105
+#: inc/post-types/project.php:157
 msgid "View Projects"
 msgstr ""
 
-#: template-parts/sections/portfolio-listing.php:105
-#: template-parts/sections/project-showcase.php:45
+#: template-parts/sections/portfolio-listing.php:122
+#: template-parts/sections/project-showcase.php:49
 msgid "View all projects"
 msgstr ""
 
-#: single-ds_project.php:152
+#: single-ds_project.php:167
 msgid "View full-size image"
 msgstr ""
 
-#: single-ds_project.php:63
+#: single-ds_project.php:67
 msgid "View live demo"
 msgstr ""
 
@@ -780,17 +881,27 @@ msgstr ""
 msgid "Who we are"
 msgstr ""
 
-#: inc/post-types/project.php:187
+#: inc/post-types/project.php:240
 msgid "Year"
 msgstr ""
 
-#: inc/post-types/project.php:44
+#: inc/post-types/project.php:66
 msgid "Your responsibility, e.g. \"Full-stack development, UI design\"."
 msgstr ""
 
 #: template-parts/components/service-card.php:38
 #. translators: %s: service name.
 msgid "about %s"
+msgstr ""
+
+#: template-parts/components/project-card.php:97
+#. translators: %s: project title.
+msgid "of %s (opens in a new tab)"
+msgstr ""
+
+#: template-parts/components/project-card.php:85
+#. translators: %s: project title.
+msgid "repository of %s (opens in a new tab)"
 msgstr ""
 
 #: footer.php:81

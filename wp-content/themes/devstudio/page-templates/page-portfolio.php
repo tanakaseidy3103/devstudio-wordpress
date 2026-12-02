@@ -20,9 +20,14 @@ while ( have_posts() ) :
 		'template-parts/sections/portfolio-listing',
 		null,
 		array(
-			'query' => devstudio_get_projects_query( array( 'paged' => max( 1, absint( get_query_var( 'paged' ) ) ) ) ),
+			'query' => devstudio_get_projects_query(
+				array(
+					'project_type' => 'demo',
+					'paged'        => max( 1, absint( get_query_var( 'paged' ) ) ),
+				)
+			),
 			'title' => get_the_title(),
-			'lead'  => has_excerpt() ? get_the_excerpt() : __( 'Selected websites, platforms and tools — what was built, why, and with which technologies.', 'devstudio' ),
+			'lead'  => has_excerpt() ? get_the_excerpt() : __( 'Real personal projects first, followed by fictional agency case studies — clearly separated and labelled.', 'devstudio' ),
 		)
 	);
 endwhile;
