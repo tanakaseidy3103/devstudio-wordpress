@@ -1,0 +1,25 @@
+// Export tokens as CSS custom properties (names match Figma code syntax).
+
+@use "../abstracts" as *;
+
+:root {
+  @each $name, $value in $colors {
+    --color-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $space {
+    --space-#{$name}: #{$value};
+  }
+
+  @each $name, $value in $radius {
+    --radius-#{$name}: #{$value};
+  }
+
+  --font-heading: #{$font-heading};
+  --font-body: #{$font-body};
+  --gradient-brand: #{$gradient-brand};
+  --container: #{$container};
+  --header-height: 72px;
+
+  color-scheme: dark;
+}

@@ -1,0 +1,299 @@
+// Portfolio: listing, category filter, project card extras, single project.
+
+@use "../abstracts" as *;
+
+// ---------------------------------------------------------------------
+// Category filter (links — works without JavaScript)
+// ---------------------------------------------------------------------
+
+.project-filter {
+  margin-bottom: var(--space-2xl);
+
+  &__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 44px; // WCAG 2.2 target size.
+    padding: var(--space-xs) var(--space-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-full);
+    transition: color $transition, border-color $transition, background-color $transition;
+
+    &:hover {
+      color: var(--color-text-primary);
+      border-color: var(--color-border-strong);
+    }
+
+    &[aria-current="page"] {
+      color: var(--color-text-primary);
+      background: rgb(124 92 255 / 18%);
+      border-color: var(--color-accent-primary);
+    }
+  }
+
+  &__count {
+    min-width: 1.5em;
+    padding: 0 var(--space-2xs);
+    font-size: 0.75rem;
+    text-align: center;
+    color: var(--color-text-muted);
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-full);
+  }
+}
+
+.portfolio-listing__results {
+  transition: opacity $transition;
+
+  &.is-loading {
+    opacity: 0.5;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// ---------------------------------------------------------------------
+// Card extras
+// ---------------------------------------------------------------------
+
+.project-card--featured {
+  border-color: rgb(124 92 255 / 45%);
+}
+
+.tech-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-xs);
+  padding: 0;
+  margin-top: auto;
+  list-style: none;
+
+  &__item {
+    padding: 2px var(--space-xs);
+    font-size: 0.8125rem;
+    color: var(--color-text-secondary);
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-sm);
+
+    &--more {
+      color: var(--color-text-muted);
+      border-style: dashed;
+    }
+  }
+}
+
+.project-card .card__body {
+  flex: 1;
+}
+
+// ---------------------------------------------------------------------
+// Single project
+// ---------------------------------------------------------------------
+
+.icon--flip {
+  transform: scaleX(-1);
+}
+
+.project-single {
+  &__header {
+    padding-bottom: var(--space-2xl);
+  }
+
+  &__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-xl);
+    font-size: 0.875rem;
+  }
+
+  &__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-md);
+  }
+
+  &__title {
+    max-width: 20ch;
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+    line-height: 1.12;
+  }
+
+  &__lead {
+    max-width: 680px;
+    margin-top: var(--space-md);
+    font-size: 1.125rem;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    margin-top: var(--space-xl);
+
+    @media (max-width: 479px) {
+      .button {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+  }
+
+  &__cover {
+    overflow: hidden;
+    background: var(--color-bg-deep);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-xl);
+
+    img {
+      width: 100%;
+    }
+  }
+
+  &__body {
+    padding-top: var(--space-2xl);
+  }
+
+  &__layout {
+    display: grid;
+    gap: var(--space-2xl);
+
+    @include mq("lg") {
+      grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+      align-items: start;
+    }
+  }
+
+  &__content {
+    max-width: 720px;
+  }
+}
+
+.project-facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+
+  @include mq("lg") {
+    position: sticky;
+    top: calc(var(--header-height, 80px) + var(--space-lg));
+  }
+
+  &__title {
+    font-size: 1.125rem;
+  }
+
+  &__list {
+    display: grid;
+    gap: var(--space-md);
+    margin: 0;
+
+    @media (min-width: 600px) and (max-width: 1023px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__item {
+    padding-bottom: var(--space-md);
+    border-bottom: 1px solid var(--color-border-default);
+  }
+
+  dt,
+  &__subtitle {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+
+  dd {
+    margin: var(--space-2xs) 0 0;
+    color: var(--color-text-primary);
+  }
+
+  .tech-list {
+    margin-top: 0;
+  }
+}
+
+.project-gallery {
+  padding-top: 0;
+
+  &__title {
+    margin-bottom: var(--space-xl);
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  }
+
+  &__grid {
+    display: grid;
+    gap: var(--space-lg);
+    padding: 0;
+    list-style: none;
+
+    @include mq("md") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__item {
+    margin: 0;
+
+    a {
+      display: block;
+      overflow: hidden;
+      border: 1px solid var(--color-border-default);
+      border-radius: var(--radius-lg);
+      transition: border-color $transition;
+
+      &:hover {
+        border-color: rgb(124 92 255 / 60%);
+      }
+    }
+
+    img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    figcaption {
+      margin-top: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--color-text-muted);
+    }
+  }
+}
+
+.related-projects {
+  border-top: 1px solid var(--color-border-default);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-listing__results,
+  .project-filter__link {
+    transition: none;
+  }
+}

@@ -1,0 +1,604 @@
+# Japanese translation of the DevStudio theme.
+# Source strings are English; this file is compiled by `npm run i18n`
+# into ja.mo and ja.l10n.php.
+msgid ""
+msgstr ""
+"Project-Id-Version: DevStudio\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Domain: devstudio\n"
+
+# ---------------------------------------------------------------------
+# Global UI
+# ---------------------------------------------------------------------
+
+msgid "Skip to content"
+msgstr "本文へスキップ"
+
+msgid "Menu"
+msgstr "メニュー"
+
+msgid "Primary"
+msgstr "メイン"
+
+msgid "Primary Menu"
+msgstr "メインメニュー"
+
+msgid "Footer"
+msgstr "フッター"
+
+msgid "Footer Menu"
+msgstr "フッターメニュー"
+
+msgid "Home"
+msgstr "ホーム"
+
+msgid "About"
+msgstr "私たちについて"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Portfolio"
+msgstr "実績"
+
+msgid "Blog"
+msgstr "ブログ"
+
+msgid "Contact"
+msgstr "お問い合わせ"
+
+msgid "Page"
+msgstr "ページ"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Learn more"
+msgstr "詳しく見る"
+
+msgid "about %s"
+msgstr "（%s）"
+
+msgid "(opens in a new tab)"
+msgstr "（新しいタブで開きます）"
+
+msgid "A digital studio crafting websites, WordPress platforms and AI-powered solutions for ambitious teams."
+msgstr "Webサイト、WordPressプラットフォーム、AIを活用したソリューションを設計・開発するデジタルスタジオです。"
+
+msgid "© %1$s %2$s. Portfolio project — clients, projects and testimonials are fictional."
+msgstr "© %1$s %2$s　ポートフォリオ用のサイトです。掲載しているクライアント・実績・お客様の声は架空のものです。"
+
+msgid "Site map"
+msgstr "サイトマップ"
+
+msgid "About this site"
+msgstr "このサイトについて"
+
+msgid "Source code on GitHub"
+msgstr "GitHubのソースコード"
+
+# ---------------------------------------------------------------------
+# Home
+# ---------------------------------------------------------------------
+
+msgid "Web · WordPress · AI"
+msgstr "Web・WordPress・AI"
+
+msgid "Websites and systems that <em>move business forward</em>."
+msgstr "ビジネスを<em>前に進める</em>、Webサイトとシステムを。"
+
+msgid "DevStudio designs and builds websites, WordPress platforms and business tools — from planning and design to development, testing and operation."
+msgstr "DevStudioは、Webサイト・WordPressプラットフォーム・業務ツールを、企画とデザインから開発・テスト・運用まで一貫して手がけるデジタルスタジオです。"
+
+msgid "This site is built with"
+msgstr "このサイトの構成"
+
+msgid "Custom WordPress theme"
+msgstr "WordPressカスタムテーマ"
+
+msgid "PHP 8.3 / MariaDB"
+msgstr "PHP 8.3 / MariaDB"
+
+msgid "Automated tests with Playwright"
+msgstr "Playwrightによる自動テスト"
+
+msgid "AI assistant"
+msgstr "AIアシスタント"
+
+msgid "All tests passed"
+msgstr "全テスト合格"
+
+msgid "Explore Our Work"
+msgstr "実績を見る"
+
+msgid "Let’s Talk"
+msgstr "相談する"
+
+msgid "Who we are"
+msgstr "私たちについて"
+
+msgid "A digital studio for the AI era"
+msgstr "AI時代のデジタルスタジオ"
+
+msgid "DevStudio designs and builds websites, platforms and intelligent tools that help teams work better and reach more people."
+msgstr "DevStudioは、チームの働き方を改善し、より多くの人に届くWebサイト・プラットフォーム・ツールを設計・開発しています。"
+
+msgid "Web development"
+msgstr "Web開発"
+
+msgid "Digital solutions"
+msgstr "デジタルソリューション"
+
+msgid "Artificial intelligence"
+msgstr "人工知能（AI）"
+
+msgid "Technology & innovation"
+msgstr "テクノロジーとイノベーション"
+
+msgid "What we do"
+msgstr "サービス"
+
+msgid "From the first idea to launch and beyond."
+msgstr "最初のアイデアから、公開後の運用まで。"
+
+msgid "Web Development"
+msgstr "Web開発"
+
+msgid "Fast, accessible and scalable websites and web apps built with modern technologies."
+msgstr "最新の技術で、高速かつアクセシブルで拡張しやすいWebサイト・Webアプリを構築します。"
+
+msgid "UI/UX Design"
+msgstr "UI/UXデザイン"
+
+msgid "Interfaces designed around real users, with clear hierarchy and consistent design systems."
+msgstr "実際の利用者を起点に、わかりやすい情報設計と一貫したデザインシステムでUIをつくります。"
+
+msgid "AI Solutions"
+msgstr "AIソリューション"
+
+msgid "Practical AI features — assistants, automation and smart search — integrated into your product."
+msgstr "アシスタント、業務の自動化、高度な検索など、実用的なAI機能をプロダクトに組み込みます。"
+
+msgid "Digital Transformation"
+msgstr "DX推進"
+
+msgid "Modernizing processes and platforms so teams can move faster with less friction."
+msgstr "業務とシステムを見直し、チームが少ない負担で素早く動ける環境を整えます。"
+
+msgid "Selected projects"
+msgstr "主な実績"
+
+msgid "How we work"
+msgstr "進め方"
+
+msgid "A clear process from idea to launch"
+msgstr "構想から公開まで、明確なプロセスで"
+
+msgid "Discovery"
+msgstr "ヒアリング"
+
+msgid "We learn your goals, users and constraints, and define what success looks like."
+msgstr "目的・利用者・制約を理解し、何をもって成功とするかを定義します。"
+
+msgid "Strategy"
+msgstr "設計"
+
+msgid "We plan the architecture, content and roadmap before writing a single line of code."
+msgstr "コードを書く前に、アーキテクチャ・コンテンツ・ロードマップを設計します。"
+
+msgid "Development"
+msgstr "開発"
+
+msgid "We design and build in short iterations, testing quality, accessibility and performance."
+msgstr "短いサイクルで設計と実装を繰り返し、品質・アクセシビリティ・パフォーマンスを検証します。"
+
+msgid "Launch"
+msgstr "公開・運用"
+
+msgid "We deploy, monitor and keep improving the product after it goes live."
+msgstr "リリース後も監視と改善を続け、プロダクトを育てていきます。"
+
+msgid "Testimonials"
+msgstr "お客様の声"
+
+msgid "What working with us feels like"
+msgstr "お客様の声"
+
+msgid "Have a Project in Mind?"
+msgstr "プロジェクトのご相談はこちら"
+
+msgid "Let’s turn your ideas into meaningful digital experiences."
+msgstr "アイデアを、価値あるデジタル体験へ。まずはお気軽にご相談ください。"
+
+msgid "Start a Project"
+msgstr "相談してみる"
+
+# ---------------------------------------------------------------------
+# About
+# ---------------------------------------------------------------------
+
+msgid "Our foundation"
+msgstr "私たちの指針"
+
+msgid "Mission, vision and values"
+msgstr "ミッション・ビジョン・バリュー"
+
+msgid "Mission"
+msgstr "ミッション"
+
+msgid "Help businesses grow with digital products that are useful, fast and accessible."
+msgstr "役に立ち、速く、誰もが使えるデジタルプロダクトで、事業の成長を支えること。"
+
+msgid "Vision"
+msgstr "ビジョン"
+
+msgid "Be a trusted partner for teams adopting modern web and AI technologies."
+msgstr "モダンなWeb技術とAIを取り入れるチームにとって、信頼できるパートナーであること。"
+
+msgid "Values"
+msgstr "バリュー"
+
+msgid "Clarity, craftsmanship, honesty and continuous learning."
+msgstr "わかりやすさ、丁寧なものづくり、誠実さ、そして学び続ける姿勢。"
+
+# ---------------------------------------------------------------------
+# Portfolio (front end)
+# ---------------------------------------------------------------------
+
+msgid "Selected websites, platforms and tools — what was built, why, and with which technologies."
+msgstr "これまでに手がけたWebサイト・プラットフォーム・ツールを、目的と使用技術とあわせて紹介します。"
+
+msgid "Filter projects by category"
+msgstr "カテゴリーで実績を絞り込む"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "%s project"
+msgid_plural "%s projects"
+msgstr[0] "%s件の実績"
+
+msgid "(%s project)"
+msgid_plural "(%s projects)"
+msgstr[0] "（%s件）"
+
+msgid "Projects pagination"
+msgstr "実績のページ送り"
+
+msgid "Projects will be published soon."
+msgstr "実績は近日公開予定です。"
+
+msgid "Add a project in Portfolio → Add Project; it will appear here once published."
+msgstr "「実績 → プロジェクトを追加」から登録すると、公開後にここへ表示されます。"
+
+msgid "Add the first project"
+msgstr "最初のプロジェクトを追加"
+
+msgid "No projects in this category yet."
+msgstr "このカテゴリーの実績はまだありません。"
+
+msgid "Browse the full portfolio in the meantime."
+msgstr "ほかの実績もぜひご覧ください。"
+
+msgid "View all projects"
+msgstr "すべての実績を見る"
+
+msgid "Featured"
+msgstr "注目"
+
+msgid "Demo project"
+msgstr "デモ案件"
+
+msgid "Demo testimonial"
+msgstr "デモ用の声"
+
+msgid "Technologies"
+msgstr "使用技術"
+
+msgid "+%d more"
+msgstr "ほか%d件"
+
+msgid "All projects"
+msgstr "実績一覧へ"
+
+msgid "View live demo"
+msgstr "デモサイトを見る"
+
+msgid "Source on GitHub"
+msgstr "GitHubでソースを見る"
+
+msgid "Project details"
+msgstr "プロジェクト概要"
+
+msgid "Client"
+msgstr "クライアント"
+
+msgid "Role"
+msgstr "担当"
+
+msgid "Status"
+msgstr "ステータス"
+
+msgctxt "completion date label"
+msgid "Completed"
+msgstr "完了時期"
+
+msgid "F Y"
+msgstr "Y年n月"
+
+msgid "Screenshots"
+msgstr "スクリーンショット"
+
+msgid "View full-size image"
+msgstr "原寸大の画像を表示"
+
+msgid "More projects"
+msgstr "そのほかの実績"
+
+# ---------------------------------------------------------------------
+# Blog, search, 404, contact
+# ---------------------------------------------------------------------
+
+msgid "Insights & articles"
+msgstr "記事一覧"
+
+msgid "Notes on web development, design and AI."
+msgstr "Web開発、デザイン、AIに関する技術ノート。"
+
+msgid "Blog categories"
+msgstr "ブログのカテゴリー"
+
+msgid "No articles published yet."
+msgstr "まだ記事は公開されていません。"
+
+msgid "Related articles"
+msgstr "関連記事"
+
+msgid "%d min read"
+msgid_plural "%d min read"
+msgstr[0] "%d分で読めます"
+
+msgid "Nothing published here yet."
+msgstr "まだ公開されているコンテンツはありません。"
+
+msgid "Latest content"
+msgstr "最新のコンテンツ"
+
+msgid "Search results for “%s”"
+msgstr "「%s」の検索結果"
+
+msgid "Nothing found."
+msgstr "該当するコンテンツが見つかりませんでした。"
+
+msgid "This page could not be found."
+msgstr "お探しのページが見つかりませんでした。"
+
+msgid "The link may be broken or the page may have been moved. Try searching or go back to the homepage."
+msgstr "リンクが切れているか、ページが移動した可能性があります。検索するか、トップページからお探しください。"
+
+msgid "Back to home"
+msgstr "トップページへ戻る"
+
+msgid "Tell us about your project. We usually reply within two business days."
+msgstr "プロジェクトについてお聞かせください。通常2営業日以内にご返信します。"
+
+msgid "The contact form will be available soon."
+msgstr "お問い合わせフォームは準備中です。"
+
+# ---------------------------------------------------------------------
+# Admin: post types, taxonomies, fields
+# ---------------------------------------------------------------------
+
+msgid "Portfolio Projects"
+msgstr "実績プロジェクト"
+
+msgid "Portfolio Project"
+msgstr "実績プロジェクト"
+
+msgid "Add Project"
+msgstr "プロジェクトを追加"
+
+msgid "Add New Project"
+msgstr "新規プロジェクトを追加"
+
+msgid "Edit Project"
+msgstr "プロジェクトを編集"
+
+msgid "New Project"
+msgstr "新規プロジェクト"
+
+msgid "View Project"
+msgstr "プロジェクトを表示"
+
+msgid "View Projects"
+msgstr "プロジェクトを表示"
+
+msgid "Search Projects"
+msgstr "プロジェクトを検索"
+
+msgid "No projects found."
+msgstr "プロジェクトが見つかりません。"
+
+msgid "No projects found in Trash."
+msgstr "ゴミ箱にプロジェクトはありません。"
+
+msgid "All Projects"
+msgstr "プロジェクト一覧"
+
+msgid "Project Archives"
+msgstr "プロジェクトアーカイブ"
+
+msgid "Cover image"
+msgstr "カバー画像"
+
+msgid "Set cover image"
+msgstr "カバー画像を設定"
+
+msgid "Remove cover image"
+msgstr "カバー画像を削除"
+
+msgid "Use as cover image"
+msgstr "カバー画像として使用"
+
+msgid "Project Categories"
+msgstr "プロジェクトカテゴリー"
+
+msgid "Project Category"
+msgstr "プロジェクトカテゴリー"
+
+msgid "All Categories"
+msgstr "すべてのカテゴリー"
+
+msgid "Edit Category"
+msgstr "カテゴリーを編集"
+
+msgid "Add New Category"
+msgstr "新規カテゴリーを追加"
+
+msgid "Categories"
+msgstr "カテゴリー"
+
+msgid "Technology"
+msgstr "技術"
+
+msgid "All Technologies"
+msgstr "技術一覧"
+
+msgid "Edit Technology"
+msgstr "技術を編集"
+
+msgid "Add New Technology"
+msgstr "新規技術を追加"
+
+msgid "Separate technologies with commas"
+msgstr "複数の技術はカンマで区切ってください"
+
+msgid "Choose from the most used technologies"
+msgstr "よく使われている技術から選択"
+
+msgid "The short description is the Excerpt; technologies and the category are set in the sidebar."
+msgstr "概要文は「抜粋」欄、使用技術とカテゴリーはサイドバーで設定します。"
+
+msgid "Project role"
+msgstr "担当範囲"
+
+msgid "Your responsibility, e.g. \"Full-stack development, UI design\"."
+msgstr "担当した範囲。例：「フルスタック開発、UIデザイン」"
+
+msgid "Project status"
+msgstr "ステータス"
+
+msgid "Completed"
+msgstr "完了"
+
+msgid "In progress"
+msgstr "進行中"
+
+msgid "Live & maintained"
+msgstr "公開・運用中"
+
+msgid "Concept"
+msgstr "コンセプト"
+
+msgid "Completion date"
+msgstr "完了日"
+
+msgid "Used for ordering. Leave empty for ongoing projects."
+msgstr "並び順に使用します。進行中の場合は空欄のままにしてください。"
+
+msgid "GitHub repository URL"
+msgstr "GitHubリポジトリURL"
+
+msgid "Live demo URL"
+msgstr "デモサイトURL"
+
+msgid "Additional images shown in the project gallery. Set the alt text of each image in the Media Library."
+msgstr "プロジェクトのギャラリーに表示する追加画像です。各画像の代替テキストはメディアライブラリで設定してください。"
+
+msgid "Featured project"
+msgstr "注目プロジェクト"
+
+msgid "Featured projects are listed first and appear on the home page."
+msgstr "注目プロジェクトは一覧の先頭とトップページに表示されます。"
+
+msgid "Not featured"
+msgstr "注目ではない"
+
+msgid "Demo content"
+msgstr "デモコンテンツ"
+
+msgid "Fictional project — shows a \"Demo project\" badge on the site."
+msgstr "架空のプロジェクトです。サイト上に「デモ案件」バッジが表示されます。"
+
+msgid "Year"
+msgstr "年"
+
+msgid "Select screenshots"
+msgstr "スクリーンショットを選択"
+
+msgid "Remove all"
+msgstr "すべて削除"
+
+msgid "Project screenshots"
+msgstr "プロジェクトのスクリーンショット"
+
+msgid "Use these images"
+msgstr "この画像を使用"
+
+msgid "Some fields were not saved:"
+msgstr "次の項目は保存されませんでした："
+
+msgid "Enter a year between 1990 and 2100."
+msgstr "1990〜2100の範囲で年を入力してください。"
+
+msgid "Enter a valid date (YYYY-MM-DD)."
+msgstr "正しい日付（YYYY-MM-DD）を入力してください。"
+
+msgid "Choose one of the listed options."
+msgstr "一覧から選択してください。"
+
+msgid "Enter a full URL starting with https://."
+msgstr "https:// から始まるURLを入力してください。"
+
+msgid "The URL must point to %s."
+msgstr "%s のURLを入力してください。"
+
+msgid "Testimonial"
+msgstr "お客様の声"
+
+msgid "Add New Testimonial"
+msgstr "新規お客様の声を追加"
+
+msgid "Edit Testimonial"
+msgstr "お客様の声を編集"
+
+msgid "New Testimonial"
+msgstr "新規お客様の声"
+
+msgid "Search Testimonials"
+msgstr "お客様の声を検索"
+
+msgid "No testimonials found."
+msgstr "お客様の声が見つかりません。"
+
+msgid "No testimonials found in Trash."
+msgstr "ゴミ箱にお客様の声はありません。"
+
+msgid "All Testimonials"
+msgstr "お客様の声一覧"
+
+msgid "Testimonial details"
+msgstr "お客様の声の詳細"
+
+msgid "Role and company"
+msgstr "役職・会社名"
+
+msgid "Fictional testimonial — shows a \"Demo testimonial\" badge on the site."
+msgstr "架空のお客様の声です。サイト上に「デモ用の声」バッジが表示されます。"

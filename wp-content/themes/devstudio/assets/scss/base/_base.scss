@@ -1,0 +1,104 @@
+// Global element styles, typography and accessibility helpers.
+
+@use "../abstracts" as *;
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + var(--space-md));
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  // Japanese text needs more leading than Latin text, and strict line
+  // breaking keeps small kana and closing punctuation off line starts.
+  line-height: 1.8;
+  line-break: strict;
+  overflow-wrap: anywhere;
+  font-kerning: normal;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bg-base);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--color-text-primary);
+  // Proportional Japanese punctuation, phrase-aware wrapping (falls back
+  // to normal wrapping in browsers without auto-phrase) and balanced lines.
+  font-feature-settings: "palt";
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+// Japanese headings read heavier than Latin ones at the same size, so the
+// scale is smaller than the Latin Figma scale (72/48 → 56/40 at desktop).
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.5rem);
+}
+
+h2 {
+  font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.5rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--color-text-primary);
+  text-underline-offset: 3px;
+  transition: color $transition;
+
+  &:hover {
+    color: var(--color-accent-secondary);
+  }
+}
+
+:focus-visible {
+  @include focus-ring;
+}
+
+.text-gradient {
+  color: transparent;
+  background: var(--gradient-brand);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+.screen-reader-text {
+  @include visually-hidden;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-xs);
+  left: var(--space-xs);
+  z-index: 1000;
+  padding: var(--space-xs) var(--space-md);
+  color: var(--color-text-on-accent);
+  background: var(--color-accent-primary);
+  border-radius: var(--radius-sm);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+.entry-content {
+  > * + * {
+    margin-top: var(--space-md);
+  }
+}

@@ -1,0 +1,82 @@
+// Container, sections and grid.
+
+@use "../abstracts" as *;
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container) + 2 * var(--space-md));
+  padding-inline: var(--space-md);
+  margin-inline: auto;
+
+  @include mq("md") {
+    max-width: calc(var(--container) + 2 * 40px);
+    padding-inline: 40px;
+  }
+
+  @include mq("xl") {
+    max-width: calc(var(--container) + 2 * 80px);
+    padding-inline: 80px;
+  }
+
+  &--narrow {
+    max-width: calc(760px + 2 * var(--space-md));
+  }
+}
+
+.section {
+  padding-block: var(--space-3xl);
+
+  @include mq("md") {
+    padding-block: var(--space-4xl);
+  }
+
+  @include mq("xl") {
+    padding-block: var(--space-5xl);
+  }
+
+  &__more {
+    margin-top: var(--space-xl);
+  }
+}
+
+.section-heading {
+  max-width: 720px;
+  margin-bottom: var(--space-2xl);
+
+  &__eyebrow {
+    margin-bottom: var(--space-sm);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent-secondary);
+  }
+
+  &__lead {
+    margin-top: var(--space-md);
+    font-size: 1.125rem;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-lg);
+  grid-template-columns: 1fr;
+
+  @include mq("md") {
+    &--3,
+    &--4 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @include mq("lg") {
+    &--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    &--4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}

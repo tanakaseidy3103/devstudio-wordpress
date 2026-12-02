@@ -1,0 +1,45 @@
+// Badges (Figma: Badge component). Demo = fictional content marker.
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-2xs) var(--space-sm);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+
+  &--accent {
+    color: var(--color-accent-secondary);
+    background: rgb(124 92 255 / 14%);
+    border-color: rgb(124 92 255 / 45%);
+  }
+
+  &--neutral {
+    color: var(--color-text-secondary);
+    background: var(--color-bg-surface);
+    border-color: var(--color-border-default);
+  }
+
+  &--demo {
+    color: var(--color-status-warning);
+    background: rgb(251 191 36 / 12%);
+    border-color: rgb(251 191 36 / 45%);
+  }
+
+  &[aria-pressed="true"] {
+    color: var(--color-text-primary);
+    border-color: var(--color-accent-primary);
+  }
+}
+
+.category-filter__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-xl);
+}
