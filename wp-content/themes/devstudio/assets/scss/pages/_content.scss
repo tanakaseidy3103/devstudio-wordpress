@@ -178,3 +178,131 @@
     margin-top: 0;
   }
 }
+
+// ---------------------------------------------------------------------
+// Services page
+// ---------------------------------------------------------------------
+
+.service-details {
+  padding-top: var(--space-xl);
+
+  &__list {
+    display: grid;
+    gap: var(--space-lg);
+  }
+}
+
+.service-detail {
+  display: grid;
+  gap: var(--space-xl);
+  padding: var(--space-xl) var(--space-lg);
+  scroll-margin-top: calc(var(--header-height) + var(--space-lg));
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+
+  @include mq("md") {
+    padding: var(--space-2xl);
+  }
+
+  @include mq("lg") {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-3xl);
+  }
+
+  // Linked from the Home page / footer: highlight the target.
+  &:target {
+    border-color: var(--color-accent-primary);
+  }
+
+  &__intro {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-md);
+    align-content: start;
+    align-items: center;
+  }
+
+  &__number {
+    grid-column: 1 / -1;
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+  }
+
+  &__title {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  }
+
+  &__text {
+    grid-column: 1 / -1;
+    font-size: 1.0625rem;
+  }
+
+  &__label {
+    margin-bottom: var(--space-sm);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--color-text-muted);
+
+    &:not(:first-child) {
+      margin-top: var(--space-xl);
+    }
+  }
+
+  &__includes {
+    display: grid;
+    gap: var(--space-sm);
+    padding: 0;
+    list-style: none;
+
+    li {
+      display: flex;
+      gap: var(--space-xs);
+      color: var(--color-text-primary);
+    }
+
+    .icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      margin-top: 0.35em;
+      color: var(--color-status-success);
+    }
+  }
+
+  .tech-list {
+    margin-top: 0;
+  }
+}
+
+.service-faq {
+  &__list {
+    display: grid;
+    gap: var(--space-sm);
+  }
+
+  &__item {
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+
+    summary {
+      padding: var(--space-md) var(--space-lg);
+      font-weight: 700;
+      color: var(--color-text-primary);
+      cursor: pointer;
+    }
+
+    p {
+      padding: 0 var(--space-lg) var(--space-lg);
+    }
+
+    &[open] {
+      border-color: var(--color-border-strong);
+    }
+  }
+}

@@ -182,6 +182,10 @@ msgstr ""
 msgid "Browse the full portfolio in the meantime."
 msgstr ""
 
+#: page-templates/page-services.php:57
+msgid "Can I update the content myself?"
+msgstr ""
+
 #: inc/post-types/project.php:192
 msgid "Categories"
 msgstr ""
@@ -212,6 +216,10 @@ msgstr ""
 msgid "Client"
 msgstr ""
 
+#: page-templates/page-services.php:49
+msgid "Cloud architecture design and infrastructure as code"
+msgstr ""
+
 #: inc/post-types/project.php:27
 msgid "Completed"
 msgstr ""
@@ -238,12 +246,24 @@ msgstr ""
 msgid "Content is edited in the CMS, code follows WordPress standards, and decisions are documented."
 msgstr ""
 
+#: page-templates/page-services.php:48
+msgid "Content management that staff can update themselves"
+msgstr ""
+
+#: page-templates/page-services.php:21
+msgid "Corporate and service websites"
+msgstr ""
+
 #: inc/post-types/project.php:163
 msgid "Cover image"
 msgstr ""
 
 #: template-parts/sections/home-introduction.php:15
 msgid "Custom WordPress theme"
+msgstr ""
+
+#: page-templates/page-services.php:22
+msgid "Custom WordPress themes without page builders"
 msgstr ""
 
 #: page-templates/page-about.php:32
@@ -271,6 +291,10 @@ msgstr ""
 
 #: template-parts/components/testimonial-card.php:35
 msgid "Demo testimonial"
+msgstr ""
+
+#: page-templates/page-services.php:31
+msgid "Design systems in Figma"
 msgstr ""
 
 #: template-parts/sections/home-introduction.php:32
@@ -343,6 +367,10 @@ msgstr ""
 msgid "F Y"
 msgstr ""
 
+#: page-templates/page-services.php:125
+msgid "FAQ"
+msgstr ""
+
 #: inc/helpers.php:26
 msgid "Fast, accessible and scalable websites and web apps built with modern technologies."
 msgstr ""
@@ -382,6 +410,10 @@ msgstr ""
 msgid "Footer Menu"
 msgstr ""
 
+#: page-templates/page-services.php:126
+msgid "Frequently asked questions"
+msgstr ""
+
 #: template-parts/sections/service-overview.php:18
 msgid "From the first idea to launch and beyond."
 msgstr ""
@@ -414,6 +446,10 @@ msgstr ""
 msgid "Honest communication"
 msgstr ""
 
+#: page-templates/page-services.php:58
+msgid "How is quality checked?"
+msgstr ""
+
 #: page-templates/page-about.php:86
 #: template-parts/sections/workflow-steps.php:15
 msgid "How we work"
@@ -423,12 +459,20 @@ msgstr ""
 msgid "In progress"
 msgstr ""
 
+#: page-templates/page-services.php:30
+msgid "Information architecture and wireframes"
+msgstr ""
+
 #: home.php:19
 msgid "Insights & articles"
 msgstr ""
 
 #: inc/helpers.php:32
 msgid "Interfaces designed around real users, with clear hierarchy and consistent design systems."
+msgstr ""
+
+#: page-templates/page-services.php:56
+msgid "Is DevStudio a real company?"
 msgstr ""
 
 #: index.php:24
@@ -462,6 +506,10 @@ msgstr ""
 
 #: inc/post-types/project.php:94
 msgid "Live demo URL"
+msgstr ""
+
+#: page-templates/page-services.php:40
+msgid "Local language models (no data sent to external APIs)"
 msgstr ""
 
 #: header.php:33
@@ -529,6 +577,10 @@ msgstr ""
 msgid "No testimonials found."
 msgstr ""
 
+#: page-templates/page-services.php:56
+msgid "No. DevStudio is the fictional agency of this portfolio site. The personal projects are real and published on GitHub; the demo case studies are fictional."
+msgstr ""
+
 #: inc/post-types/project.php:368
 msgid "Not featured"
 msgstr ""
@@ -563,6 +615,10 @@ msgstr ""
 
 #: page.php:27
 msgid "Page"
+msgstr ""
+
+#: page-templates/page-services.php:24
+msgid "Performance and accessibility improvements"
 msgstr ""
 
 #: single-ds_project.php:30
@@ -666,8 +722,16 @@ msgstr ""
 msgid "Projects will be published soon."
 msgstr ""
 
+#: page-templates/page-services.php:39
+msgid "Prototypes of AI assistants and agents"
+msgstr ""
+
 #: page-templates/page-about.php:23
 msgid "Quality with evidence"
+msgstr ""
+
+#: page-templates/page-services.php:33
+msgid "Readable Japanese typography"
 msgstr ""
 
 #: page-templates/page-portfolio.php:30
@@ -692,6 +756,14 @@ msgstr ""
 
 #: inc/post-types/project.php:165
 msgid "Remove cover image"
+msgstr ""
+
+#: page-templates/page-services.php:47
+msgid "Replacing manual work with simple business tools"
+msgstr ""
+
+#: page-templates/page-services.php:32
+msgid "Responsive layouts for desktop, tablet and mobile"
 msgstr ""
 
 #: single-ds_project.php:27
@@ -736,8 +808,13 @@ msgstr ""
 msgid "Separate technologies with commas"
 msgstr ""
 
+#: page-templates/page-services.php:82
+msgid "Service details"
+msgstr ""
+
 #: footer.php:50
 #: inc/helpers.php:270
+#: page-templates/page-services.php:68
 #: template-parts/sections/service-overview.php:16
 msgid "Services"
 msgstr ""
@@ -863,6 +940,10 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
+#: page-templates/page-services.php:105
+msgid "Typical technologies"
+msgstr ""
+
 #: inc/helpers.php:31
 msgid "UI/UX Design"
 msgstr ""
@@ -877,6 +958,10 @@ msgstr ""
 
 #: inc/post-types/project.php:86
 msgid "Used for ordering. Leave empty for ongoing projects."
+msgstr ""
+
+#: page-templates/page-services.php:41
+msgid "Validation of model output before it is used"
 msgstr ""
 
 #: page-templates/page-about.php:19
@@ -928,6 +1013,10 @@ msgstr ""
 msgid "Web Development"
 msgstr ""
 
+#: page-templates/page-services.php:23
+msgid "Web applications and admin screens"
+msgstr ""
+
 #: template-parts/sections/studio-profile.php:11
 msgid "Web development"
 msgstr ""
@@ -938,6 +1027,10 @@ msgstr ""
 
 #: template-parts/sections/home-introduction.php:28
 msgid "Websites and systems that <em>move business forward</em>."
+msgstr ""
+
+#: page-templates/page-services.php:96
+msgid "What is included"
 msgstr ""
 
 #: page-templates/page-about.php:87
@@ -956,8 +1049,16 @@ msgstr ""
 msgid "Who we are"
 msgstr ""
 
+#: page-templates/page-services.php:58
+msgid "With automated PHP integration tests and Playwright end-to-end tests that cover the main pages, the portfolio, the navigation and the admin screens."
+msgstr ""
+
 #: inc/post-types/project.php:240
 msgid "Year"
+msgstr ""
+
+#: page-templates/page-services.php:57
+msgid "Yes. Pages, blog posts and portfolio projects — including their technologies, links and screenshots — are edited in the WordPress admin, without touching code."
 msgstr ""
 
 #: inc/post-types/project.php:66
