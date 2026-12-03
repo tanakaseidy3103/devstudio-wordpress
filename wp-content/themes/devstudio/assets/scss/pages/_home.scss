@@ -1,0 +1,358 @@
+// Home sections (design spec: docs/design-system.md §8.3).
+
+@use "../abstracts" as *;
+
+// First screen of the front page.
+.home-introduction {
+  position: relative;
+  padding-block: var(--space-2xl) var(--space-3xl);
+  overflow: hidden;
+
+  @include mq("lg") {
+    padding-block: var(--space-4xl);
+  }
+
+  // Two soft glows behind the content (layer opacity, as in Figma).
+  &__glow {
+    position: absolute;
+    inset: -20% -10% auto;
+    height: 120%;
+    pointer-events: none;
+    background:
+      radial-gradient(40% 45% at 80% 30%, rgb(124 92 255 / 28%), transparent 70%),
+      radial-gradient(35% 40% at 95% 70%, rgb(62 224 245 / 16%), transparent 70%);
+  }
+
+  &__inner {
+    position: relative;
+    display: grid;
+    gap: var(--space-3xl);
+    align-items: center;
+
+    @include mq("lg") {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-2xl);
+    }
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-lg);
+  }
+
+  &__title {
+    font-size: clamp(2.125rem, 1.3rem + 3.2vw, 3.75rem);
+    line-height: 1.3;
+
+    // The highlighted phrase never breaks in the middle.
+    em {
+      font-style: normal;
+      white-space: nowrap;
+      color: transparent;
+      background: var(--gradient-brand);
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+  }
+
+  &__lead {
+    max-width: 34em;
+    font-size: 1.0625rem;
+
+    @include mq("md") {
+      font-size: 1.125rem;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+    width: 100%;
+
+    @media (max-width: 479px) {
+      .button {
+        flex: 1 1 100%;
+      }
+    }
+  }
+
+  &__stack {
+    padding-top: var(--space-lg);
+    margin-top: var(--space-xs);
+    border-top: 1px solid var(--color-border-default);
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-lg);
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      color: var(--color-status-success);
+    }
+  }
+
+  &__stack-label {
+    margin-bottom: var(--space-xs);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+
+  &__visual {
+    position: relative;
+    padding: var(--space-lg) 0;
+
+    @include mq("md") {
+      padding: var(--space-xl) var(--space-xl) var(--space-xl) 0;
+    }
+  }
+}
+
+// Decorative dashboard mockup (Figma: Thumbnail / Dashboard).
+.ui-mockup {
+  overflow: hidden;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: $shadow-elevated;
+
+  i {
+    display: block;
+    background: var(--color-bg-elevated);
+    border-radius: 6px;
+  }
+
+  &__bar {
+    display: flex;
+    gap: 6px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--color-border-default);
+
+    span {
+      width: 10px;
+      height: 10px;
+      background: var(--color-border-strong);
+      border-radius: 50%;
+    }
+  }
+
+  &__body {
+    display: grid;
+    grid-template-columns: 22% 1fr;
+    gap: 16px;
+    padding: 16px;
+    aspect-ratio: 16 / 10;
+  }
+
+  &__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    i {
+      height: 10px;
+
+      &:first-child {
+        height: 26px;
+        margin-bottom: 8px;
+        background: var(--gradient-brand);
+        opacity: 0.8;
+      }
+    }
+  }
+
+  &__main {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  &__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+
+    i {
+      height: 44px;
+      background: var(--color-bg-subtle);
+      border: 1px solid var(--color-border-default);
+    }
+  }
+
+  &__chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 8%;
+    padding: 12px;
+    background: var(--color-bg-subtle);
+    border: 1px solid var(--color-border-default);
+    border-radius: 10px;
+
+    i {
+      flex: 1;
+      height: var(--h);
+      background: linear-gradient(180deg, #7c5cff, rgb(62 224 245 / 60%));
+      border-radius: 4px 4px 2px 2px;
+    }
+  }
+
+  &__rows {
+    display: grid;
+    gap: 8px;
+
+    i {
+      height: 8px;
+
+      &:nth-child(2) {
+        width: 80%;
+      }
+
+      &:nth-child(3) {
+        width: 60%;
+      }
+    }
+  }
+}
+
+.ui-chip {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  background: rgb(21 24 39 / 92%);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-full);
+  box-shadow: $shadow-card;
+  backdrop-filter: blur(12px);
+
+  .icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  &--assistant {
+    top: 0;
+    right: 4%;
+
+    .icon {
+      color: var(--color-accent-secondary);
+    }
+  }
+
+  &--status {
+    bottom: 0;
+    left: 0;
+
+    .icon {
+      color: var(--color-status-success);
+    }
+
+    @include mq("md") {
+      left: -24px;
+    }
+  }
+}
+
+// Who the studio is + focus areas.
+.studio-profile {
+  &__inner {
+    display: grid;
+    gap: var(--space-xl);
+
+    @include mq("lg") {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+
+  &__focus-list {
+    display: grid;
+    gap: var(--space-md);
+
+    @include mq("sm") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  &__focus-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: var(--space-md);
+    color: var(--color-text-primary);
+    background: var(--color-bg-surface);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-md);
+
+    .icon {
+      flex-shrink: 0;
+      color: var(--color-accent-secondary);
+    }
+  }
+}
+
+// Numbered work process.
+.workflow-steps {
+  &__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  &__number {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+}
+
+// Closing invitation to get in touch.
+.contact-invitation {
+  &__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-lg);
+    padding: var(--space-2xl) var(--space-lg);
+    text-align: center;
+    background:
+      radial-gradient(circle at 15% 20%, rgb(124 92 255 / 22%), transparent 50%),
+      radial-gradient(circle at 85% 80%, rgb(62 224 245 / 14%), transparent 50%),
+      var(--color-bg-subtle);
+    border: 1px solid rgb(124 92 255 / 30%);
+    border-radius: var(--radius-xl);
+
+    @include mq("md") {
+      padding: var(--space-4xl) var(--space-2xl);
+    }
+  }
+
+  &__text {
+    max-width: 520px;
+    font-size: 1.125rem;
+  }
+}

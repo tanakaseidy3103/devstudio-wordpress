@@ -1,0 +1,236 @@
+// Site header: sticky bar, desktop navigation, full-screen mobile menu.
+
+@use "../abstracts" as *;
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid transparent;
+  transition: border-color $transition;
+
+  // The glass background lives on a pseudo-element: backdrop-filter on the
+  // header itself would become the containing block of the fixed mobile
+  // menu and shrink it to the header's height.
+  &::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background: rgb(11 13 23 / 0%);
+    transition: background-color $transition;
+  }
+
+  &.is-scrolled,
+  .nav-open & {
+    border-bottom-color: var(--color-border-default);
+
+    &::before {
+      background: rgb(11 13 23 / 82%);
+      backdrop-filter: blur(24px);
+    }
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--header-height);
+    gap: var(--space-lg);
+  }
+}
+
+.site-branding {
+  position: relative;
+  z-index: 2; // Above the open mobile panel.
+
+  &__name {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+  }
+
+  &__mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    color: var(--color-text-on-accent);
+    background: var(--gradient-brand);
+    border-radius: 10px;
+
+    .icon {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}
+
+// Mobile toggle (44×44 touch target).
+.site-nav-toggle {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  background: var(--color-bg-surface);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-md);
+
+  &__close {
+    display: none;
+  }
+
+  &[aria-expanded="true"] {
+    .site-nav-toggle__open {
+      display: none;
+    }
+
+    .site-nav-toggle__close {
+      display: block;
+    }
+  }
+
+  @include mq("lg") {
+    display: none;
+  }
+}
+
+.site-nav {
+  // Mobile: full-screen panel below the header bar.
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: none;
+  flex-direction: column;
+  gap: var(--space-xl);
+  padding: calc(var(--header-height) + var(--space-xl)) var(--space-md) var(--space-xl);
+  overflow-y: auto;
+  background: var(--color-bg-base);
+
+  &.is-open {
+    display: flex;
+    animation: site-nav-in 200ms ease-out;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link,
+  .menu-item > a {
+    display: block;
+    padding: var(--space-md) 0;
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    font-weight: 600;
+    color: var(--color-text-secondary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-border-default);
+
+    &:hover {
+      color: var(--color-text-primary);
+    }
+  }
+
+  .current-menu-item > a,
+  .current_page_parent > a,
+  [aria-current="page"] {
+    color: var(--color-text-primary);
+  }
+
+  &__cta {
+    align-self: stretch;
+  }
+
+  @include mq("md") {
+    padding-inline: 40px;
+  }
+
+  // Desktop: inline navigation.
+  @include mq("lg") {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-xl);
+    padding: 0;
+    overflow: visible;
+    background: none;
+    animation: none;
+
+    &__list {
+      flex-direction: row;
+      gap: var(--space-xs);
+    }
+
+    &__link,
+    .menu-item > a {
+      position: relative;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 500;
+      border-bottom: 0;
+
+      // Gradient underline for the current page (Figma: Nav Link / Active).
+      &::after {
+        position: absolute;
+        right: var(--space-sm);
+        bottom: -2px;
+        left: var(--space-sm);
+        height: 2px;
+        content: "";
+        background: var(--gradient-brand);
+        border-radius: 2px;
+        transform: scaleX(0);
+        transition: transform $transition;
+      }
+    }
+
+    .current-menu-item > a,
+    .current_page_parent > a,
+    [aria-current="page"] {
+      &::after {
+        transform: scaleX(1);
+      }
+    }
+
+    &__cta {
+      align-self: center;
+    }
+  }
+}
+
+// Page scroll is locked while the mobile menu is open.
+.nav-open {
+  overflow: hidden;
+}
+
+@keyframes site-nav-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav.is-open {
+    animation: none;
+  }
+}

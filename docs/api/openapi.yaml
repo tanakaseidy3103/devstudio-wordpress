@@ -1,0 +1,1570 @@
+openapi: 3.0.3
+info:
+  title: 'DevStudio REST API'
+  description: "Endpoints exposed by the **DevStudio** WordPress site.\n\nThe DevStudio theme does **not** register custom REST routes (`register_rest_route`).\nThe routes below exist because the theme registers its content types with `show_in_rest: true`,\nso WordPress core serves them through its standard controllers, plus the Contact Form 7\nsubmission endpoint used by the Contact page.\n\n**Documented**\n- `ds_project` (Projects), `ds_project_category` (Project categories), `ds_testimonial` (Testimonials)\n- `contact-form-7/v1/contact-forms/{id}/feedback` (contact form submission)\n\n**Intentionally not documented** (they exist but are internal/editor features): revisions and autosaves routes,\nContact Form 7 admin routes (`/contact-forms`, `/contact-forms/{id}`, `/refill`, `/feedback/schema`), and the rest of WordPress core.\n\n**Custom fields** (`_ds_client`, `_ds_year`, `_ds_project_url`, `_ds_role`, `_ds_is_demo`) are registered with\n`show_in_rest: false`, so they are **not** part of these responses.\n\n**Authentication**\n\n| Operation | Authentication |\n|---|---|\n| `GET` (published content) | Not required |\n| `GET` with `context=edit` or a non-public `status` | Required |\n| `POST`, `PUT`, `PATCH`, `DELETE` on Projects, Project Categories and Testimonials | **Required** |\n| `POST` contact form feedback | Not required (public form) |\n\n- **Cookie + `X-WP-Nonce`** (`cookieNonce`) — the method that works on the local site:\n  1. Log in at `http://localhost/devstudio/wp-login.php` with a user that has the needed capability\n     (e.g. `edit_posts` for projects and testimonials, `manage_categories` for categories).\n  2. From the same browser session, get a REST nonce: `GET /devstudio/wp-admin/admin-ajax.php?action=rest-nonce`\n     returns `wp_create_nonce( 'wp_rest' )` as plain text (inside wp-admin it is also available as `wpApiSettings.nonce`).\n  3. Send the request with the WordPress login cookies **and** the header `X-WP-Nonce: <nonce>`\n     (or the `_wpnonce` query parameter). Without a nonce WordPress ignores the cookies and treats the request\n     as unauthenticated (401 on protected operations); an invalid or expired nonce returns\n     **403 `rest_cookie_invalid_nonce`**. Successful responses include a refreshed nonce in the `X-WP-Nonce` header.\n  4. Cookies are only sent by the browser to the same origin, so run these requests from a page on\n     `http://localhost` (e.g. the browser console while logged in) or from an HTTP client that keeps the cookies.\n     The hosted Swagger Editor cannot authenticate against `localhost`.\n- **Application Passwords** (`applicationPassword`) — WordPress only enables them when the site is served over\n  **HTTPS** or when `WP_ENVIRONMENT_TYPE` is `local`. The local XAMPP site currently runs over **HTTP** with the\n  environment type `production`, so Application Passwords are **unavailable** under its current configuration\n  (`wp_is_application_passwords_available()` returns false). This documentation does not change that configuration.\n- Without authentication protected operations return **401**; authenticated users without the required\n  capability get **403**.\n\n**Verification:** public (unauthenticated) responses and error codes were tested against the local site.\nAuthenticated success responses (201/200 on create, update, delete) and the 403 responses follow WordPress core\ncontroller behavior and were **not executed**, to avoid creating or changing content.\n\n**Environment-specific values:** the server URL (`http://localhost/devstudio/wp-json`) and the contact form ID (`25`)\nbelong to the local development site and will differ in other environments."
+  version: 0.1.0
+servers:
+  -
+    url: 'http://localhost/devstudio/wp-json'
+    description: 'Local development (XAMPP)'
+paths:
+  '/contact-form-7/v1/contact-forms/{id}/feedback':
+    post:
+      tags:
+        - 'Contact Form'
+      summary: 'Submit the contact form'
+      description: 'Public endpoint used by the Contact page (Contact Form 7 JavaScript). No authentication required. Valid messages are stored by the Flamingo plugin and passed to `wp_mail()` for the configured recipient. HTTP 200 is returned for every processed submission, so the `status` field is the only indicator of the result. Note: each call is a real submission — avoid sending test data to a production site.'
+      operationId: submitContactForm
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'Contact form ID ("DevStudio Contact" = 25 on the local site).'
+          required: true
+          schema:
+            type: integer
+            example: 25
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ContactSubmission'
+        required: true
+      responses:
+        '200':
+          description: 'Submission processed. **HTTP 200 does not mean the e-mail was sent or delivered** — check `status` (`mail_sent`, `mail_failed`, `validation_failed`, `acceptance_missing`, `spam`, `aborted`).'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContactFeedback'
+              examples:
+                validation_failed:
+                  summary: 'Invalid fields'
+                  value: { contact_form_id: 25, status: validation_failed, message: 'Some fields need your attention. Please check them and try again.', invalid_fields: [{ field: your-email, message: 'Please enter a valid email address.', idref: cf-email, error_id: wpcf7-f25-p11-o1-ve-your-email }], posted_data_hash: '', into: '#wpcf7-f25-p11-o1' }
+                acceptance_missing:
+                  summary: 'No privacy consent'
+                  value: { contact_form_id: 25, status: acceptance_missing, message: 'Please accept the privacy terms to send your message.', invalid_fields: [], posted_data_hash: '', into: '#wpcf7-f25-p11-o1' }
+                mail_failed:
+                  summary: 'Valid submission, e-mail not sent (current local state, no SMTP)'
+                  value: { contact_form_id: 25, status: mail_failed, message: 'Sorry, your message could not be sent right now. Please try again later.', invalid_fields: [], posted_data_hash: '<hash>', into: '#wpcf7-f25-p11-o1' }
+        '400':
+          description: 'Missing or invalid unit tag (`wpcf7_unit_tag_not_found`).'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WpError'
+        '404':
+          description: 'No contact form with this ID (`wpcf7_not_found`).'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WpError'
+  /wp/v2/ds_project_category:
+    get:
+      tags:
+        - 'Project Categories'
+      summary: 'List project categories'
+      description: Public.
+      operationId: listProjectCategories
+      parameters:
+        -
+          $ref: '#/components/parameters/Context'
+        -
+          $ref: '#/components/parameters/Page'
+        -
+          $ref: '#/components/parameters/PerPage'
+        -
+          $ref: '#/components/parameters/Search'
+        -
+          $ref: '#/components/parameters/Exclude'
+        -
+          $ref: '#/components/parameters/Include'
+        -
+          $ref: '#/components/parameters/Slug'
+        -
+          name: order
+          in: query
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
+            default: asc
+        -
+          name: orderby
+          in: query
+          schema:
+            type: string
+            enum:
+              - id
+              - include
+              - name
+              - slug
+              - include_slugs
+              - term_group
+              - description
+              - count
+            default: name
+        -
+          name: hide_empty
+          in: query
+          description: 'Hide terms not assigned to any project.'
+          schema:
+            type: boolean
+            default: false
+        -
+          name: parent
+          in: query
+          description: 'Limit to terms with this parent ID.'
+          schema:
+            type: integer
+        -
+          name: post
+          in: query
+          description: 'Limit to terms assigned to this project ID.'
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'List of categories.'
+          headers:
+            X-WP-Total:
+              schema:
+                type: integer
+            X-WP-TotalPages:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/ProjectCategory'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags:
+        - 'Project Categories'
+      summary: 'Create a project category'
+      description: 'Requires authentication with the `manage_categories` capability (taxonomy default).'
+      operationId: createProjectCategory
+      requestBody:
+        content:
+          application/json:
+            schema:
+              required:
+                - name
+              allOf:
+                -
+                  $ref: '#/components/schemas/ProjectCategoryInput'
+        required: true
+      responses:
+        '201':
+          description: 'Category created.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectCategory'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      security:
+        -
+          cookieNonce: []
+        -
+          applicationPassword: []
+  '/wp/v2/ds_project_category/{id}':
+    get:
+      tags:
+        - 'Project Categories'
+      summary: 'Get a project category'
+      operationId: getProjectCategory
+      parameters:
+        -
+          $ref: '#/components/parameters/Id'
+        -
+          $ref: '#/components/parameters/Context'
+      responses:
+        '200':
+          description: 'The category.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectCategory'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/TermNotFound'
+    put:
+      tags:
+        - 'Project Categories'
+      summary: 'Update a project category'
+      description: 'Requires authentication. WordPress registers `POST`, `PUT` and `PATCH` on this path with the same handler; `PATCH` is documented separately, `POST` behaves identically.'
+      operationId: updateProjectCategory
+      parameters:
+        -
+          $ref: '#/components/parameters/Id'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectCategoryInput'
+        required: true
+      responses:
+        '200':
+          description: 'Updated category.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectCategory'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/TermNotFound'
+      security:
+        -
+          cookieNonce: []
+        -
+          applicationPassword: []
+    patch:
+      tags:
+        - 'Project Categories'
+      summary: 'Partially update a project category'
+      description: 'Same handler as `PUT`: only the fields sent are changed. Requires authentication.'
+      operationId: patchProjectCategory
+      parameters:
+        -
+          $ref: '#/components/parameters/Id'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectCategoryInput'
+        required: true
+      responses:
+        '200':
+          description: 'Updated category.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectCategory'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/TermNotFound'
+      security:
+        -
+          cookieNonce: []
+        -
+          applicationPassword: []
+    delete:
+      tags:
+        - 'Project Categories'
+      summary: 'Delete a project category'
+      description: 'Requires authentication. Terms do not support the trash: `force=true` is mandatory.'
+      operationId: deleteProjectCategory
+      parameters:
+        -
+          $ref: '#/components/parameters/Id'
+        -
+          name: force
+          in: query
+          description: 'Must be `true`.'
+          required: true
+          schema:
+            type: boolean
+      responses:
+        '200':
+          description: 'Category deleted.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeletedProjectCategory'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/TermNotFound'
+        '501':
+          description: '`force` missing or false (`rest_trash_not_supported`).'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WpError'
+      security:
+        -
+          cookieNonce: []
+        -
+          applicationPassword: []
+  /wp/v2/ds_project:
+    get:
+      tags:
+        - Projects
+      summary: 'List projects'
+      description: 'Public. Returns published projects. Pagination totals are sent in the `X-WP-Total` and `X-WP-TotalPages` headers.'
+      operationId: listProjects
+      parameters:
+        -
+          $ref: '#/components/parameters/Context'
+        -
+          $ref: '#/components/parameters/Page'
+        -
+          $ref: '#/components/parameters/PerPage'
+        -
+          $ref: '#/components/parameters/Search'
+        -
+          $ref: '#/components/parameters/SearchSemantics'
+        -
+          $ref: '#/components/parameters/SearchColumns'
+        -
+          $ref: '#/components/parameters/After'
+        -
+          $ref: '#/components/parameters/Before'
+        -
+          $ref: '#/components/parameters/ModifiedAfter'
+        -
+          $ref: '#/components/parameters/ModifiedBefore'
+        -
+          $ref: '#/components/parameters/Exclude'
+        -
+          $ref: '#/components/parameters/Include'
+        -
+          $ref: '#/components/parameters/Offset'
+        -
+          $ref: '#/components/parameters/PostOrder'
+        -
+          $ref: '#/components/parameters/PostOrderby'
+        -
+          $ref: '#/components/parameters/Slug'
+        -
+          $ref: '#/components/parameters/PostStatus'
+        -
+          name: ds_project_category
+          in: query
+          description: 'Limit to projects in these category term IDs.'
+          schema:
+            type: array
+            items:
+              type: integer
+        -
+          name: ds_project_category_exclude
+          in: query
+          description: 'Exclude projects in these category term IDs.'
+          schema:
+            type: array
+            items:
+              type: integer
+        -
+          name: ds_project_technology
+          in: query
+          description: 'Limit to projects using these technology term IDs.'
+          schema:
+            type: array
+            items:
+              type: integer
+        -
+          name: tax_relation
+          in: query
+          description: 'Relation between multiple taxonomy filters.'
+          schema:
+            type: string
+            enum:
+              - AND
+              - OR
+      responses:
+        '200':
+          description: 'List of projects (empty array when none are published).'
+          headers:
+            X-WP-Total:
+              description: 'Total number of items.'
+              schema:
+                type: integer
+            X-WP-TotalPages:
+              description: 'Total number of pages.'
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Project'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags:
+        - Projects
+      summary: 'Create a project'
+      description: 'Requires authentication with the `edit_posts` capability.'
+      operationId: createProject
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+        required: true
+      responses:
+        '201':
+          description: 'Project created (`context=edit` representation).'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      security:
+        -
+          cookieNonce: []
+        -
+          applicationPassword: []
+  '/wp/v2/ds_project/{id}':
+    get:
+      tags:
+        - Projects
+      summary: 'Get a project'
+      description: 'Public for published projects.'
+      operationId: getProject
+      parameters:
+        -
+          $ref: '#/components/parameters/Id'
+        -
+          $ref: '#/components/parameters/Context'
+        -
+          $ref: '#/components/parameters/PostPassword'
+        -
+          name: excerpt_length
+          in: query
+          description: 'Override the default excerpt length (words).'
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: 'The project.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+    put:
+      tags:
+        - Projects
+      summary: 'Update a project'
+      description: 'Requires authentication and permission to edit this project. WordPress registers `POST`, `PUT` and `PATCH` on this path with the same handler; `PATCH` is documented separately, `POST` behaves identically.'
+      operationId: updateProject
+      parameters:
+        -
+          $ref: '#/components/parameters/Id'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+        required: true
+      responses:
+        '200':
+          description: 'Updated project.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+      security:
+        -
+          cookieNonce: []
+        -
+          applicationPassword: []
+    patch:
+      tags:
+        - Projects
+      summary: 'Partially update a project'
+      description: 'Same handler as `PUT`: only the fields sent are changed. Requires authentication and permission to edit this project.'
+      operationId: patchProject
+      parameters:
+        -
+          $ref: '#/components/parameters/Id'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInput'
+        required: true
+      responses:
+        '200':
+          description: 'Updated project.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Project'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+      security:
+        -
+          cookieNonce: []
+        -
+          applicationPassword: []
+    delete:
+      tags:
+        - Projects
+      summary: 'Delete a project'
+      description: 'Requires authentication and permission to delete this project. Without `force` the project is moved to the trash and returned; with `force=true` it is deleted permanently.'
+      operationId: deleteProject
+      parameters:
+        -
+          $ref: '#/components/parameters/Id'
+        -
+          $ref: '#/components/parameters/PostForce'
+      responses:
+        '200':
+          description: 'Trashed project (default) or `{ deleted, previous }` when `force=true`.'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - { $ref: '#/components/schemas/Project' }
+                  - { $ref: '#/components/schemas/DeletedProject' }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+        '410':
+          description: 'Already in the trash and `force` not set (`rest_already_trashed`).'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WpError'
+      security:
+        -
+          cookieNonce: []
+        -
+          applicationPassword: []
+  /wp/v2/ds_testimonial:
+    get:
+      tags:
+        - Testimonials
+      summary: 'List testimonials'
+      description: 'Public: published testimonials are readable without authentication.'
+      operationId: listTestimonials
+      parameters:
+        -
+          $ref: '#/components/parameters/Context'
+        -
+          $ref: '#/components/parameters/Page'
+        -
+          $ref: '#/components/parameters/PerPage'
+        -
+          $ref: '#/components/parameters/Search'
+        -
+          $ref: '#/components/parameters/SearchSemantics'
+        -
+          $ref: '#/components/parameters/SearchColumns'
+        -
+          $ref: '#/components/parameters/After'
+        -
+          $ref: '#/components/parameters/Before'
+        -
+          $ref: '#/components/parameters/ModifiedAfter'
+        -
+          $ref: '#/components/parameters/ModifiedBefore'
+        -
+          $ref: '#/components/parameters/Exclude'
+        -
+          $ref: '#/components/parameters/Include'
+        -
+          $ref: '#/components/parameters/Offset'
+        -
+          $ref: '#/components/parameters/PostOrder'
+        -
+          $ref: '#/components/parameters/PostOrderby'
+        -
+          $ref: '#/components/parameters/Slug'
+        -
+          $ref: '#/components/parameters/PostStatus'
+      responses:
+        '200':
+          description: 'List of testimonials.'
+          headers:
+            X-WP-Total:
+              schema:
+                type: integer
+            X-WP-TotalPages:
+              schema:
+                type: integer
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Testimonial'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags:
+        - Testimonials
+      summary: 'Create a testimonial'
+      description: 'Requires authentication with the `edit_posts` capability.'
+      operationId: createTestimonial
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestimonialInput'
+        required: true
+      responses:
+        '201':
+          description: 'Testimonial created.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Testimonial'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+      security:
+        -
+          cookieNonce: []
+        -
+          applicationPassword: []
+  '/wp/v2/ds_testimonial/{id}':
+    get:
+      tags:
+        - Testimonials
+      summary: 'Get a testimonial'
+      operationId: getTestimonial
+      parameters:
+        -
+          $ref: '#/components/parameters/Id'
+        -
+          $ref: '#/components/parameters/Context'
+        -
+          $ref: '#/components/parameters/PostPassword'
+      responses:
+        '200':
+          description: 'The testimonial.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Testimonial'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+    put:
+      tags:
+        - Testimonials
+      summary: 'Update a testimonial'
+      description: 'Requires authentication. WordPress registers `POST`, `PUT` and `PATCH` on this path with the same handler; `PATCH` is documented separately, `POST` behaves identically.'
+      operationId: updateTestimonial
+      parameters:
+        -
+          $ref: '#/components/parameters/Id'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestimonialInput'
+        required: true
+      responses:
+        '200':
+          description: 'Updated testimonial.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Testimonial'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+      security:
+        -
+          cookieNonce: []
+        -
+          applicationPassword: []
+    patch:
+      tags:
+        - Testimonials
+      summary: 'Partially update a testimonial'
+      description: 'Same handler as `PUT`: only the fields sent are changed. Requires authentication.'
+      operationId: patchTestimonial
+      parameters:
+        -
+          $ref: '#/components/parameters/Id'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TestimonialInput'
+        required: true
+      responses:
+        '200':
+          description: 'Updated testimonial.'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Testimonial'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+      security:
+        -
+          cookieNonce: []
+        -
+          applicationPassword: []
+    delete:
+      tags:
+        - Testimonials
+      summary: 'Delete a testimonial'
+      description: 'Requires authentication. Without `force` the item is trashed; with `force=true` it is deleted permanently.'
+      operationId: deleteTestimonial
+      parameters:
+        -
+          $ref: '#/components/parameters/Id'
+        -
+          $ref: '#/components/parameters/PostForce'
+      responses:
+        '200':
+          description: 'Trashed testimonial or `{ deleted, previous }` when `force=true`.'
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - { $ref: '#/components/schemas/Testimonial' }
+                  - { $ref: '#/components/schemas/DeletedTestimonial' }
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/PostNotFound'
+        '410':
+          description: 'Already trashed and `force` not set (`rest_already_trashed`).'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WpError'
+      security:
+        -
+          cookieNonce: []
+        -
+          applicationPassword: []
+components:
+  schemas:
+    ContactSubmission:
+      type: object
+      description: 'Multipart form fields of the "DevStudio Contact" form. Validation happens server-side.'
+      properties:
+        _wpcf7:
+          type: integer
+          description: 'Contact form ID (same as the `{id}` path parameter).'
+          example: 25
+        _wpcf7_unit_tag:
+          type: string
+          description: 'Unit tag rendered in the form markup. Missing → 400 `wpcf7_unit_tag_not_found`.'
+          example: wpcf7-f25-p11-o1
+        _wpcf7_version:
+          type: string
+          example: 6.1.7
+        _wpcf7_locale:
+          type: string
+          example: pt_BR
+        your-name:
+          type: string
+          maxLength: 100
+        your-email:
+          type: string
+          format: email
+          maxLength: 150
+        your-company:
+          type: string
+          description: Optional.
+          maxLength: 120
+        your-service:
+          type: string
+          enum:
+            - 'Web Development'
+            - 'UI/UX Design'
+            - 'AI Solutions'
+            - 'Digital Transformation'
+            - Other
+        your-budget:
+          type: string
+          enum:
+            - 'Under $5,000'
+            - '$5,000 – $15,000'
+            - '$15,000 – $50,000'
+            - 'Over $50,000'
+            - 'Not sure yet'
+        your-message:
+          type: string
+          minLength: 20
+          maxLength: 3000
+        privacy-consent:
+          type: string
+          description: 'Privacy policy acceptance. Missing → status `acceptance_missing`.'
+          enum:
+            - '1'
+      required:
+        - _wpcf7
+        - _wpcf7_unit_tag
+        - your-name
+        - your-email
+        - your-service
+        - your-budget
+        - your-message
+        - privacy-consent
+    ContactInvalidField:
+      type: object
+      properties:
+        field:
+          type: string
+          example: your-email
+        message:
+          type: string
+          example: 'Please enter a valid email address.'
+        idref:
+          type: string
+          nullable: true
+          example: cf-email
+        error_id:
+          type: string
+          example: wpcf7-f25-p11-o1-ve-your-email
+    ContactFeedback:
+      type: object
+      description: 'Submission result. The HTTP status is **200 for every processed submission — including failed ones**. Always read `status` to know the outcome; HTTP 200 does not mean the e-mail was delivered.'
+      properties:
+        contact_form_id:
+          type: integer
+          example: 25
+        status:
+          type: string
+          description: "- `mail_sent` — `wp_mail()` returned true: the message was **handed to the mail transport**. This does not guarantee delivery to the inbox (spam filters, SMTP rejection, etc.).\n- `mail_failed` — `wp_mail()` returned false. **Current local state:** XAMPP has no SMTP configured, so valid submissions end with `mail_failed`; the message is still stored by the Flamingo plugin.\n- `validation_failed` — one or more fields are invalid; see `invalid_fields`.\n- `acceptance_missing` — the privacy consent checkbox was not accepted.\n- `spam` — rejected by spam checks.\n- `aborted` — submission stopped by a plugin hook.\n\nObserved on the local site: `validation_failed`, `acceptance_missing`, `mail_failed`. The other statuses come from the Contact Form 7 6.1.7 source code."
+          enum:
+            - mail_sent
+            - mail_failed
+            - validation_failed
+            - acceptance_missing
+            - spam
+            - aborted
+        message:
+          type: string
+          example: 'Thank you! Your message has been sent. We will reply within two business days.'
+        invalid_fields:
+          type: array
+          items:
+            $ref: '#/components/schemas/ContactInvalidField'
+        posted_data_hash:
+          type: string
+        into:
+          type: string
+          description: 'CSS selector of the form instance.'
+          example: '#wpcf7-f25-p11-o1'
+      required:
+        - contact_form_id
+        - status
+        - message
+    ProjectCategory:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        count:
+          type: integer
+          description: 'Number of published projects in the category.'
+          readOnly: true
+        description:
+          type: string
+        link:
+          type: string
+          format: uri
+          readOnly: true
+          example: 'http://localhost/devstudio/project-category/web-development/'
+        name:
+          type: string
+          example: 'Web Development'
+        slug:
+          type: string
+          example: web-development
+        taxonomy:
+          type: string
+          readOnly: true
+          example: ds_project_category
+        parent:
+          type: integer
+          description: 'Parent term ID (0 = top level).'
+        meta:
+          type: object
+          description: 'Registered term meta (none registered by the theme).'
+        _links:
+          $ref: '#/components/schemas/Links'
+    ProjectCategoryInput:
+      type: object
+      description: 'Writable fields. Send only what you want to set; `name` is required when creating.'
+      properties:
+        name:
+          type: string
+          description: 'Required when creating.'
+          example: 'Web Development'
+        description:
+          type: string
+          example: 'Websites and web applications.'
+        slug:
+          type: string
+          description: 'Generated from the name when omitted.'
+        parent:
+          type: integer
+          description: 'ID of an existing parent category (0 = top level).'
+        meta:
+          type: object
+          description: 'Registered term meta. The theme registers none, so omit it.'
+      example:
+        name: 'Web Development'
+        description: 'Websites and web applications.'
+    DeletedProjectCategory:
+      type: object
+      properties:
+        deleted:
+          type: boolean
+          example: true
+        previous:
+          $ref: '#/components/schemas/ProjectCategory'
+    Project:
+      type: object
+      description: 'A portfolio project. Custom fields (client, year, URL, demo flag) are not exposed by the API.'
+      properties:
+        id:
+          type: integer
+          readOnly: true
+          example: 42
+        date:
+          type: string
+          format: date-time
+          nullable: true
+        date_gmt:
+          type: string
+          format: date-time
+          nullable: true
+        guid:
+          $ref: '#/components/schemas/RenderedGuid'
+        modified:
+          type: string
+          format: date-time
+          readOnly: true
+        modified_gmt:
+          type: string
+          format: date-time
+          readOnly: true
+        slug:
+          type: string
+          example: nimbus-saas-analytics
+        status:
+          type: string
+          example: publish
+        type:
+          type: string
+          readOnly: true
+          example: ds_project
+        link:
+          type: string
+          format: uri
+          readOnly: true
+          example: 'http://localhost/devstudio/projects/nimbus-saas-analytics/'
+        title:
+          $ref: '#/components/schemas/RenderedTitle'
+        content:
+          $ref: '#/components/schemas/RenderedContent'
+        excerpt:
+          $ref: '#/components/schemas/RenderedExcerpt'
+        featured_media:
+          type: integer
+          description: 'Attachment ID of the featured image (0 = none).'
+        template:
+          type: string
+          description: 'Always an empty string: no page templates are registered for this post type.'
+          readOnly: true
+          example: ''
+        class_list:
+          type: array
+          items:
+            type: string
+          readOnly: true
+        ds_project_category:
+          type: array
+          description: 'Assigned project category term IDs.'
+          items:
+            type: integer
+        ds_project_technology:
+          type: array
+          description: 'Assigned technology term IDs (admin-only taxonomy without public archive pages).'
+          items:
+            type: integer
+        password:
+          type: string
+          description: '`context=edit` only.'
+        permalink_template:
+          type: string
+          description: '`context=edit` only.'
+          readOnly: true
+        generated_slug:
+          type: string
+          description: '`context=edit` only.'
+          readOnly: true
+        _links:
+          $ref: '#/components/schemas/Links'
+    ProjectInput:
+      type: object
+      description: "Writable fields for creating/updating a project. All fields are optional; send only what you want to set.\n`title`, `content` and `excerpt` accept a plain string or `{ \"raw\": \"...\" }`.\n\n`template` is intentionally **not** listed: no page templates are registered for `ds_project`, so WordPress\nonly accepts an empty value and rejects anything else with **400 `rest_invalid_param`** (\"template is not one of .\")."
+      properties:
+        title:
+          type: string
+          example: 'Nimbus — SaaS Analytics Platform (demo)'
+        content:
+          type: string
+          example: 'Fictional case study used as demonstration content.'
+        excerpt:
+          type: string
+          example: 'Product website and dashboard UI for a fictional analytics startup.'
+        status:
+          type: string
+          description: 'Defaults to `draft` when creating.'
+          enum:
+            - publish
+            - future
+            - draft
+            - pending
+            - private
+          example: draft
+        slug:
+          type: string
+          description: 'Generated from the title when omitted.'
+        date:
+          type: string
+          format: date-time
+          description: 'Publish date (site timezone). Omit to use the current date.'
+          nullable: true
+        date_gmt:
+          type: string
+          format: date-time
+          description: 'Publish date (GMT). Omit to use the current date.'
+          nullable: true
+        password:
+          type: string
+          description: 'Only to password-protect the project. Omit otherwise.'
+        featured_media:
+          type: integer
+          description: 'ID of an existing media attachment (0 = none).'
+        ds_project_category:
+          type: array
+          description: 'IDs of existing project categories.'
+          items:
+            type: integer
+        ds_project_technology:
+          type: array
+          description: 'IDs of existing technologies.'
+          items:
+            type: integer
+      example:
+        title: 'Nimbus — SaaS Analytics Platform (demo)'
+        content: 'Fictional case study used as demonstration content.'
+        excerpt: 'Product website and dashboard UI for a fictional analytics startup.'
+        status: draft
+    DeletedProject:
+      type: object
+      description: 'Response of a permanent delete (`force=true`).'
+      properties:
+        deleted:
+          type: boolean
+          example: true
+        previous:
+          $ref: '#/components/schemas/Project'
+    WpError:
+      type: object
+      description: 'Standard WordPress REST error.'
+      properties:
+        code:
+          type: string
+          example: rest_post_invalid_id
+        message:
+          type: string
+          example: 'ID de post inválido.'
+        data:
+          type: object
+          properties:
+            status:
+              type: integer
+              example: 404
+      required:
+        - code
+        - message
+        - data
+    RenderedTitle:
+      type: object
+      properties:
+        rendered:
+          type: string
+          description: 'HTML title for display.'
+          readOnly: true
+        raw:
+          type: string
+          description: 'Title as stored in the database (`context=edit` only).'
+    RenderedContent:
+      type: object
+      properties:
+        rendered:
+          type: string
+          description: 'HTML content for display.'
+          readOnly: true
+        protected:
+          type: boolean
+          description: 'Whether the content is password protected.'
+          readOnly: true
+        raw:
+          type: string
+          description: 'Content as stored (`context=edit` only).'
+        block_version:
+          type: integer
+          description: 'Block format version (`context=edit` only).'
+          readOnly: true
+    RenderedExcerpt:
+      type: object
+      properties:
+        rendered:
+          type: string
+          readOnly: true
+        protected:
+          type: boolean
+          readOnly: true
+        raw:
+          type: string
+          description: '`context=edit` only.'
+    RenderedGuid:
+      type: object
+      properties:
+        rendered:
+          type: string
+          readOnly: true
+        raw:
+          type: string
+          description: '`context=edit` only.'
+          readOnly: true
+      readOnly: true
+    Links:
+      type: object
+      description: 'HAL-style links added by WordPress (`self`, `collection`, `about`, `wp:term`, `wp:featuredmedia`, …).'
+      additionalProperties: true
+    Testimonial:
+      type: object
+      description: 'A testimonial. `title` is the author name and `content` the quote. Role and demo flag are custom fields not exposed by the API. All testimonials on this portfolio site are fictional demo content.'
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        date:
+          type: string
+          format: date-time
+          nullable: true
+        date_gmt:
+          type: string
+          format: date-time
+          nullable: true
+        guid:
+          $ref: '#/components/schemas/RenderedGuid'
+        modified:
+          type: string
+          format: date-time
+          readOnly: true
+        modified_gmt:
+          type: string
+          format: date-time
+          readOnly: true
+        slug:
+          type: string
+        status:
+          type: string
+          example: publish
+        type:
+          type: string
+          readOnly: true
+          example: ds_testimonial
+        link:
+          type: string
+          format: uri
+          description: 'Not a navigable page: the post type is not publicly queryable.'
+          readOnly: true
+        title:
+          $ref: '#/components/schemas/RenderedTitle'
+        content:
+          $ref: '#/components/schemas/RenderedContent'
+        featured_media:
+          type: integer
+          description: 'Avatar attachment ID (0 = none).'
+        template:
+          type: string
+          description: 'Always an empty string: no page templates are registered for this post type.'
+          readOnly: true
+          example: ''
+        password:
+          type: string
+          description: '`context=edit` only.'
+        _links:
+          $ref: '#/components/schemas/Links'
+    TestimonialInput:
+      type: object
+      description: "Writable fields. All fields are optional; send only what you want to set.\n`title` (author name) and `content` (quote) accept a plain string or `{ \"raw\": \"...\" }`.\n\n`template` is intentionally **not** listed: no page templates are registered for `ds_testimonial`, so WordPress\nonly accepts an empty value and rejects anything else with **400 `rest_invalid_param`**."
+      properties:
+        title:
+          type: string
+          description: 'Author name.'
+          example: 'Alex Morgan (fictional)'
+        content:
+          type: string
+          description: Quote.
+          example: 'Demo testimonial used as placeholder content.'
+        status:
+          type: string
+          description: 'Defaults to `draft` when creating.'
+          enum:
+            - publish
+            - future
+            - draft
+            - pending
+            - private
+          example: draft
+        slug:
+          type: string
+          description: 'Generated from the title when omitted.'
+        date:
+          type: string
+          format: date-time
+          description: 'Omit to use the current date.'
+          nullable: true
+        date_gmt:
+          type: string
+          format: date-time
+          description: 'Omit to use the current date.'
+          nullable: true
+        password:
+          type: string
+          description: 'Only to password-protect the item. Omit otherwise.'
+        featured_media:
+          type: integer
+          description: 'ID of an existing media attachment used as avatar (0 = none).'
+      example:
+        title: 'Alex Morgan (fictional)'
+        content: 'Demo testimonial used as placeholder content.'
+        status: draft
+    DeletedTestimonial:
+      type: object
+      properties:
+        deleted:
+          type: boolean
+          example: true
+        previous:
+          $ref: '#/components/schemas/Testimonial'
+  responses:
+    BadRequest:
+      description: 'Invalid parameter, e.g. `per_page` > 100 or a non-public `status` without authentication (`rest_invalid_param`), or a missing required field (`rest_missing_callback_param`).'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/WpError'
+    Unauthorized:
+      description: 'Not authenticated (`rest_forbidden_context`, `rest_cannot_create`, `rest_cannot_edit`, `rest_cannot_delete`). WordPress returns 401 when no user is logged in.'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/WpError'
+    Forbidden:
+      description: 'Authenticated but without the required capability — same error codes as 401; WordPress returns 403 instead of 401 when a user is logged in (`rest_authorization_required_code()`). Also returned for cookie authentication with an invalid or expired nonce (`rest_cookie_invalid_nonce`). Documented from WordPress core source; not executed against the local site.'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/WpError'
+    PostNotFound:
+      description: 'No item with this ID (`rest_post_invalid_id`). Returned before the permission check, also for PUT/PATCH/DELETE.'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/WpError'
+    TermNotFound:
+      description: 'No term with this ID (`rest_term_invalid`).'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/WpError'
+  parameters:
+    Id:
+      name: id
+      in: path
+      description: 'Unique identifier of the item.'
+      required: true
+      schema:
+        type: integer
+        minimum: 1
+    Context:
+      name: context
+      in: query
+      description: 'Scope of the response. `edit` requires authentication with edit permission (otherwise 401 `rest_forbidden_context`).'
+      schema:
+        type: string
+        enum:
+          - view
+          - embed
+          - edit
+        default: view
+    Page:
+      name: page
+      in: query
+      description: 'Current page of the collection.'
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    PerPage:
+      name: per_page
+      in: query
+      description: 'Maximum number of items per page. Values above 100 return 400 `rest_invalid_param`.'
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 10
+    Search:
+      name: search
+      in: query
+      description: 'Limit results to those matching a string.'
+      schema:
+        type: string
+    Exclude:
+      name: exclude
+      in: query
+      description: 'Ensure the result set excludes specific IDs.'
+      schema:
+        type: array
+        items:
+          type: integer
+        default: []
+    Include:
+      name: include
+      in: query
+      description: 'Limit the result set to specific IDs.'
+      schema:
+        type: array
+        items:
+          type: integer
+        default: []
+    Slug:
+      name: slug
+      in: query
+      description: 'Limit the result set to one or more slugs.'
+      schema:
+        type: array
+        items:
+          type: string
+    After:
+      name: after
+      in: query
+      description: 'Limit to items published after an ISO 8601 date.'
+      schema:
+        type: string
+        format: date-time
+    Before:
+      name: before
+      in: query
+      description: 'Limit to items published before an ISO 8601 date.'
+      schema:
+        type: string
+        format: date-time
+    ModifiedAfter:
+      name: modified_after
+      in: query
+      description: 'Limit to items modified after an ISO 8601 date.'
+      schema:
+        type: string
+        format: date-time
+    ModifiedBefore:
+      name: modified_before
+      in: query
+      description: 'Limit to items modified before an ISO 8601 date.'
+      schema:
+        type: string
+        format: date-time
+    Offset:
+      name: offset
+      in: query
+      description: 'Offset the result set by a number of items.'
+      schema:
+        type: integer
+    SearchSemantics:
+      name: search_semantics
+      in: query
+      description: 'How to interpret the search input.'
+      schema:
+        type: string
+        enum:
+          - exact
+    SearchColumns:
+      name: search_columns
+      in: query
+      description: 'Columns to search in.'
+      schema:
+        type: array
+        items:
+          type: string
+          enum:
+            - post_title
+            - post_content
+            - post_excerpt
+        default: []
+    PostOrder:
+      name: order
+      in: query
+      description: 'Sort direction.'
+      schema:
+        type: string
+        enum:
+          - asc
+          - desc
+        default: desc
+    PostOrderby:
+      name: orderby
+      in: query
+      description: 'Sort collection by attribute.'
+      schema:
+        type: string
+        enum:
+          - author
+          - date
+          - id
+          - include
+          - modified
+          - parent
+          - relevance
+          - slug
+          - include_slugs
+          - title
+        default: date
+    PostStatus:
+      name: status
+      in: query
+      description: 'Limit to one or more statuses. Anything other than `publish` requires authentication; unauthenticated requests get 400 `rest_invalid_param`. (`flamingo-spam` is added by the Flamingo plugin.)'
+      schema:
+        type: array
+        items:
+          type: string
+          enum:
+            - publish
+            - future
+            - draft
+            - pending
+            - private
+            - trash
+            - auto-draft
+            - inherit
+            - request-pending
+            - request-confirmed
+            - request-failed
+            - request-completed
+            - flamingo-spam
+            - any
+        default:
+          - publish
+    PostForce:
+      name: force
+      in: query
+      description: 'Bypass the trash and delete permanently. Without it the item is moved to the trash.'
+      schema:
+        type: boolean
+        default: false
+    PostPassword:
+      name: password
+      in: query
+      description: 'Password for a password-protected item.'
+      schema:
+        type: string
+  securitySchemes:
+    cookieNonce:
+      type: apiKey
+      description: 'Works on the local site. Log in to WordPress, get a nonce from `GET /wp-admin/admin-ajax.php?action=rest-nonce` (or `wpApiSettings.nonce` inside wp-admin), then send the login cookies plus the `X-WP-Nonce` header. No nonce → treated as unauthenticated (401); invalid/expired nonce → 403 `rest_cookie_invalid_nonce`. Cookies are same-origin only: send requests from `http://localhost` or a client that keeps the session cookies.'
+      name: X-WP-Nonce
+      in: header
+    applicationPassword:
+      type: http
+      description: 'WordPress Application Password (Users → Profile → Application Passwords), sent as HTTP Basic auth (username + application password). Only available when the site uses HTTPS or `WP_ENVIRONMENT_TYPE` is `local`; NOT available on the current local XAMPP site (HTTP, environment type `production`).'
+      scheme: basic
+tags:
+  -
+    name: Projects
+    description: 'Portfolio projects — custom post type `ds_project`.'
+  -
+    name: 'Project Categories'
+    description: 'Taxonomy `ds_project_category` attached to projects.'
+  -
+    name: Testimonials
+    description: 'Custom post type `ds_testimonial`. No public page URL, but published items are readable through the API.'
+  -
+    name: 'Contact Form'
+    description: 'Contact Form 7 submission endpoint used by the Contact page.'

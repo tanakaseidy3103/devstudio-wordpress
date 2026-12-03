@@ -16,7 +16,10 @@
 !/README.md
 !/LICENSE
 !/docs/
+!/tools/
 !/screenshots/
+!/composer.json
+!/composer.lock
 
 # 3. Re-include only our custom theme inside wp-content
 !/wp-content/
@@ -63,3 +66,7 @@ desktop.ini
 .idea/
 *.swp
 *.tmp
+
+# Test artifacts
+wp-content/themes/devstudio/tests/e2e/.auth/
+wp-content/themes/devstudio/tests/e2e/.results/
