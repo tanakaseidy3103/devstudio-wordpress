@@ -143,7 +143,7 @@ msgid "Technology & innovation"
 msgstr "テクノロジーとイノベーション"
 
 msgid "What we do"
-msgstr "サービス"
+msgstr "提供しているサービス"
 
 msgid "From the first idea to launch and beyond."
 msgstr "最初のアイデアから、公開後の運用まで。"
@@ -687,3 +687,206 @@ msgstr "デモサイト"
 
 msgid "of %s (opens in a new tab)"
 msgstr "（%s・新しいタブで開きます）"
+
+msgid "All services"
+msgstr "すべてのサービス"
+
+msgid "More about DevStudio"
+msgstr "DevStudioについて詳しく"
+
+# ---------------------------------------------------------------------
+# About page
+# ---------------------------------------------------------------------
+
+msgid "Studio introduction"
+msgstr "スタジオ紹介"
+
+msgid "Quality with evidence"
+msgstr "根拠のある品質"
+
+msgid "Features are covered by automated tests, and \"done\" means verified — not just written."
+msgstr "機能は自動テストで確認し、「完了」とは書き終えたことではなく、検証できたことを指します。"
+
+msgid "Accessible by default"
+msgstr "最初からアクセシブルに"
+
+msgid "Semantic HTML, keyboard navigation and readable Japanese typography from the first version."
+msgstr "セマンティックなHTML、キーボード操作、読みやすい日本語の組版を、最初のバージョンから取り入れます。"
+
+msgid "Easy to maintain"
+msgstr "保守しやすく"
+
+msgid "Content is edited in the CMS, code follows WordPress standards, and decisions are documented."
+msgstr "コンテンツは管理画面から更新でき、コードはWordPressの規約に沿い、設計の判断はドキュメントに残します。"
+
+msgid "Honest communication"
+msgstr "誠実なコミュニケーション"
+
+msgid "Clear about what is finished, what is not, and what is fictional on this site."
+msgstr "完成していること、まだのこと、そしてこのサイトの中で架空のものを明確にします。"
+
+msgid "What we care about"
+msgstr "大切にしていること"
+
+msgid "Technology"
+msgstr "技術"
+
+msgid "Technologies used in the projects"
+msgstr "プロジェクトで使用している技術"
+
+msgid "Every technology listed here is used in at least one of the projects on this site."
+msgstr "ここに挙げた技術は、このサイトに掲載しているいずれかのプロジェクトで使用しています。"
+
+msgid "Front end"
+msgstr "フロントエンド"
+
+msgid "Back end"
+msgstr "バックエンド"
+
+msgid "Data & infrastructure"
+msgstr "データ・インフラ"
+
+msgid "Testing & tools"
+msgstr "テスト・ツール"
+
+# ---------------------------------------------------------------------
+# Services page
+# ---------------------------------------------------------------------
+
+msgid "Service details"
+msgstr "サービスの詳細"
+
+msgid "What is included"
+msgstr "対応内容"
+
+msgid "Typical technologies"
+msgstr "主な技術"
+
+msgid "Corporate and service websites"
+msgstr "コーポレートサイト・サービスサイト"
+
+msgid "Custom WordPress themes without page builders"
+msgstr "ページビルダーを使わないWordPressカスタムテーマ"
+
+msgid "Web applications and admin screens"
+msgstr "Webアプリケーション・管理画面"
+
+msgid "Performance and accessibility improvements"
+msgstr "表示速度とアクセシビリティの改善"
+
+msgid "Information architecture and wireframes"
+msgstr "情報設計・ワイヤーフレーム"
+
+msgid "Design systems in Figma"
+msgstr "Figmaでのデザインシステム構築"
+
+msgid "Responsive layouts for desktop, tablet and mobile"
+msgstr "PC・タブレット・スマートフォン対応のレイアウト"
+
+msgid "Readable Japanese typography"
+msgstr "読みやすい日本語の組版"
+
+msgid "Prototypes of AI assistants and agents"
+msgstr "AIアシスタント・エージェントのプロトタイプ開発"
+
+msgid "Local language models (no data sent to external APIs)"
+msgstr "ローカルで動く言語モデルの活用（外部APIにデータを送らない構成）"
+
+msgid "Validation of model output before it is used"
+msgstr "モデルの出力を利用前に検証する仕組みづくり"
+
+msgid "Replacing manual work with simple business tools"
+msgstr "手作業をシンプルな業務ツールに置き換え"
+
+msgid "Content management that staff can update themselves"
+msgstr "担当者が自分で更新できるコンテンツ管理"
+
+msgid "Cloud architecture design and infrastructure as code"
+msgstr "クラウド構成の設計とIaC（Infrastructure as Code）"
+
+msgid "FAQ"
+msgstr "よくある質問"
+
+msgid "Frequently asked questions"
+msgstr "よくある質問"
+
+msgid "Is DevStudio a real company?"
+msgstr "DevStudioは実在する会社ですか？"
+
+msgid "No. DevStudio is the fictional agency of this portfolio site. The personal projects are real and published on GitHub; the demo case studies are fictional."
+msgstr "いいえ。DevStudioはこのポートフォリオサイトのために設定した架空の制作会社です。「個人開発・実績」のプロジェクトはGitHubで公開している実在のもので、「制作デモ」の案件は架空です。"
+
+msgid "Can I update the content myself?"
+msgstr "コンテンツは自分で更新できますか？"
+
+msgid "Yes. Pages, blog posts and portfolio projects — including their technologies, links and screenshots — are edited in the WordPress admin, without touching code."
+msgstr "はい。固定ページ、ブログ記事、実績（使用技術・リンク・スクリーンショットを含む）は、コードを触らずにWordPressの管理画面から編集できます。"
+
+msgid "How is quality checked?"
+msgstr "品質はどのように確認していますか？"
+
+msgid "With automated PHP integration tests and Playwright end-to-end tests that cover the main pages, the portfolio, the navigation and the admin screens."
+msgstr "PHPの結合テストと、主要ページ・実績・ナビゲーション・管理画面を対象にしたPlaywrightのE2Eテストを自動で実行しています。"
+
+# ---------------------------------------------------------------------
+# Blog
+# ---------------------------------------------------------------------
+
+msgid "Articles"
+msgstr "記事"
+
+msgid "Articles pagination"
+msgstr "記事のページ送り"
+
+msgid "All articles"
+msgstr "すべての記事"
+
+msgid "Previous article"
+msgstr "前の記事"
+
+msgid "Next article"
+msgstr "次の記事"
+
+msgid "Article navigation"
+msgstr "記事のナビゲーション"
+
+# ---------------------------------------------------------------------
+# Contact page
+# ---------------------------------------------------------------------
+
+msgid "Contact form"
+msgstr "お問い合わせフォーム"
+
+msgid "Helpful details to include"
+msgstr "ご記入いただくとスムーズな内容"
+
+msgid "The goal of the project and what you want to improve"
+msgstr "プロジェクトの目的と、改善したいこと"
+
+msgid "Your preferred schedule or launch date"
+msgstr "ご希望のスケジュールや公開時期"
+
+msgid "Existing website or system, if any"
+msgstr "既存のWebサイトやシステム（ある場合）"
+
+msgid "We usually reply within two business days."
+msgstr "通常2営業日以内にご返信します。"
+
+msgid "This website is a portfolio. Messages sent with this form are delivered to its developer, who will reply in person."
+msgstr "このWebサイトはポートフォリオです。フォームから送信された内容は開発者本人に届き、本人がご返信します。"
+
+# ---------------------------------------------------------------------
+# 404
+# ---------------------------------------------------------------------
+
+msgid "Search this site"
+msgstr "サイト内を検索"
+
+msgid "Search articles and projects"
+msgstr "記事や実績を検索"
+
+msgid "Search"
+msgstr "検索"
+
+msgid "Main pages"
+msgstr "主なページ"

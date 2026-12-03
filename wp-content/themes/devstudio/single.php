@@ -18,7 +18,11 @@ while ( have_posts() ) :
 
 			<header class="single__header">
 				<div class="single__meta">
-					<?php the_category( ' ' ); ?>
+					<?php
+					foreach ( get_the_category() as $devstudio_category ) {
+						printf( '<a class="badge badge--accent" href="%1$s">%2$s</a>', esc_url( get_category_link( $devstudio_category ) ), esc_html( $devstudio_category->name ) );
+					}
+					?>
 					<span class="single__date"><?php devstudio_post_meta(); ?></span>
 				</div>
 
@@ -31,13 +35,32 @@ while ( have_posts() ) :
 
 			<?php if ( has_post_thumbnail() ) : ?>
 				<figure class="single__media">
-					<?php the_post_thumbnail( 'devstudio-wide', array( 'loading' => 'eager' ) ); ?>
+					<?php
+					the_post_thumbnail(
+						'devstudio-wide',
+						array(
+							'loading'       => 'eager',
+							'fetchpriority' => 'high',
+							'sizes'         => '(min-width: 800px) 760px, 100vw',
+						)
+					);
+					?>
 				</figure>
 			<?php endif; ?>
 
 			<div class="entry-content">
 				<?php the_content(); ?>
 			</div>
+
+			<?php
+			the_post_navigation(
+				array(
+					'prev_text'          => '<span class="post-navigation__label">' . esc_html__( 'Previous article', 'devstudio' ) . '</span><span class="post-navigation__title">%title</span>',
+					'next_text'          => '<span class="post-navigation__label">' . esc_html__( 'Next article', 'devstudio' ) . '</span><span class="post-navigation__title">%title</span>',
+					'screen_reader_text' => __( 'Article navigation', 'devstudio' ),
+				)
+			);
+			?>
 
 			<?php if ( comments_open() || get_comments_number() ) : ?>
 				<?php comments_template(); ?>

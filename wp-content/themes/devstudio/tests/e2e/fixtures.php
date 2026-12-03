@@ -23,9 +23,53 @@ require_once ABSPATH . 'wp-admin/includes/image.php';
 require_once ABSPATH . 'wp-admin/includes/user.php';
 
 /**
- * Remove all tagged fixtures.
+ * Temporarily unpublish every non-fixture project, so the portfolio tests
+ * run against the fixtures only. The original status is kept in
+ * _ds_e2e_hidden and restored by ds_e2e_restore_projects().
+ */
+function ds_e2e_hide_projects() {
+	$ids = get_posts(
+		array(
+			'post_type'      => 'ds_project',
+			'post_status'    => 'publish',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'meta_query'     => array( array( 'key' => '_ds_e2e', 'compare' => 'NOT EXISTS' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query
+		)
+	);
+
+	foreach ( $ids as $id ) {
+		update_post_meta( $id, '_ds_e2e_hidden', 'publish' );
+		wp_update_post( array( 'ID' => $id, 'post_status' => 'draft' ) );
+	}
+}
+
+/**
+ * Re-publish projects hidden by ds_e2e_hide_projects().
+ */
+function ds_e2e_restore_projects() {
+	$ids = get_posts(
+		array(
+			'post_type'      => 'ds_project',
+			'post_status'    => 'any',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'meta_key'       => '_ds_e2e_hidden', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
+		)
+	);
+
+	foreach ( $ids as $id ) {
+		wp_update_post( array( 'ID' => $id, 'post_status' => get_post_meta( $id, '_ds_e2e_hidden', true ) ) );
+		delete_post_meta( $id, '_ds_e2e_hidden' );
+	}
+}
+
+/**
+ * Remove all tagged fixtures and restore hidden content.
  */
 function ds_e2e_delete() {
+	ds_e2e_restore_projects();
+
 	$posts = get_posts(
 		array(
 			'post_type'      => array( 'ds_project', 'attachment' ),
@@ -140,6 +184,7 @@ if ( 'create' !== $command ) {
 }
 
 ds_e2e_delete();
+ds_e2e_hide_projects();
 
 $web    = ds_e2e_term( 'E2E Web', 'ds_project_category' );
 $mobile = ds_e2e_term( 'E2E Mobile', 'ds_project_category' );

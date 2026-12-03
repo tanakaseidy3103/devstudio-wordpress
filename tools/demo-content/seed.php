@@ -13,6 +13,8 @@
  *   illustrations rendered by render-images.js (images/).
  * - Blog posts: technical articles about how this theme is built.
  * - Japanese intro text of the existing pages (updated, never deleted).
+ * - Japanese template and messages of the "DevStudio Contact" form
+ *   (Contact Form 7; updated in place, recipient unchanged).
  *
  * Idempotent: items are matched by slug and updated in place. Everything
  * it creates is tagged with the _ds_seed meta key, so --remove never
@@ -35,6 +37,7 @@ require_once ABSPATH . 'wp-admin/includes/media.php';
 require __DIR__ . '/content/projects.php';
 require __DIR__ . '/content/posts.php';
 require __DIR__ . '/content/pages.php';
+require __DIR__ . '/content/contact-form.php';
 
 const DEVSTUDIO_SEED_IMAGES = __DIR__ . '/images';
 
@@ -217,6 +220,48 @@ function ds_seed_pages() {
 }
 
 /**
+ * Apply the Japanese template to the existing Contact Form 7 form.
+ * The recipient and sender settings are left untouched.
+ */
+function ds_seed_contact_form() {
+	if ( ! function_exists( 'wpcf7_contact_form' ) || ! function_exists( 'devstudio_get_contact_form_shortcode' ) ) {
+		echo "contact form: Contact Form 7 inactive, skipped
+";
+		return;
+	}
+
+	$forms = get_posts( array( 'post_type' => 'wpcf7_contact_form', 'title' => DEVSTUDIO_CONTACT_FORM_TITLE, 'fields' => 'ids', 'posts_per_page' => 1 ) );
+	$form  = $forms ? wpcf7_contact_form( $forms[0] ) : null;
+
+	if ( ! $form ) {
+		echo "contact form: \"" . DEVSTUDIO_CONTACT_FORM_TITLE . "\" not found, skipped
+";
+		return;
+	}
+
+	$data = ds_seed_contact_form_data();
+	$mail = $form->prop( 'mail' );
+
+	$mail['subject'] = $data['mail_subject'];
+	$mail['body']    = $data['mail_body'];
+
+	// Default messages in the site language (Japanese CF7 language pack).
+	$messages = array_map( static fn( $message ) => $message['default'], wpcf7_messages() );
+
+	$form->set_properties(
+		array(
+			'form'     => $data['form'],
+			'mail'     => $mail,
+			'messages' => $messages,
+		)
+	);
+	$form->save();
+
+	echo 'contact form: ' . DEVSTUDIO_CONTACT_FORM_TITLE . " ({$messages['mail_sent_ok']})
+";
+}
+
+/**
  * Remove everything tagged with _ds_seed.
  */
 function ds_seed_remove() {
@@ -252,4 +297,5 @@ if ( in_array( '--remove', $argv, true ) ) {
 ds_seed_projects();
 ds_seed_posts();
 ds_seed_pages();
+ds_seed_contact_form();
 echo "done\n";

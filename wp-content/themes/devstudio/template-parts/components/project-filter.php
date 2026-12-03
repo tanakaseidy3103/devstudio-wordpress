@@ -64,14 +64,14 @@ foreach ( $devstudio_terms as $devstudio_term ) {
 	);
 }
 ?>
-<nav class="project-filter" aria-label="<?php esc_attr_e( 'Filter projects by category', 'devstudio' ); ?>" data-portfolio-filter data-portfolio-region="filter">
-	<ul class="project-filter__list">
+<nav class="filter-nav" aria-label="<?php esc_attr_e( 'Filter projects by category', 'devstudio' ); ?>" data-portfolio-filter data-portfolio-region="filter">
+	<ul class="filter-nav__list">
 		<?php foreach ( $devstudio_links as $devstudio_link ) : ?>
 			<li>
-				<a class="project-filter__link" href="<?php echo esc_url( $devstudio_link['url'] ); ?>"<?php echo $devstudio_link['current'] ? ' aria-current="page"' : ''; ?>>
+				<a class="filter-nav__link" href="<?php echo esc_url( $devstudio_link['url'] ); ?>"<?php echo $devstudio_link['current'] ? ' aria-current="page"' : ''; ?>>
 					<?php echo esc_html( $devstudio_link['label'] ); ?>
 					<?php if ( isset( $devstudio_link['count'] ) ) : ?>
-						<span class="project-filter__count" aria-hidden="true"><?php echo esc_html( number_format_i18n( $devstudio_link['count'] ) ); ?></span>
+						<span class="filter-nav__count" aria-hidden="true"><?php echo esc_html( number_format_i18n( $devstudio_link['count'] ) ); ?></span>
 						<span class="screen-reader-text">
 							<?php
 							/* translators: %s: number of projects. */

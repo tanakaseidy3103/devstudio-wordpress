@@ -49,7 +49,7 @@ function ds_seed_post_data() {
 			'slug'     => 'japanese-typography-in-wordpress-theme',
 			'title'    => 'WordPressテーマで日本語の組版を整える',
 			'excerpt'  => '行間、禁則処理、文節単位の改行、フォントの代替指定。日本語サイトとして読みやすくするためにテーマで行った設定をまとめます。',
-			'date'     => '2026-12-03 10:00:00',
+			'date'     => '2026-12-02 18:00:00',
 			'category' => array( 'フロントエンド', 'frontend' ),
 			'image'    => array( 'article-typography.jpg', '日本語と英字のタイポグラフィのイメージ' ),
 			'content'  => implode(

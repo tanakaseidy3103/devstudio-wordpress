@@ -127,3 +127,33 @@
 .wpcf7-spinner {
   margin-left: var(--space-sm);
 }
+
+// Required / optional markers next to labels.
+.contact-form__required,
+.contact-form__optional {
+  margin-left: var(--space-2xs);
+  padding: 1px 6px;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  border-radius: 4px;
+}
+
+// violet/600: white text on it meets WCAG AA contrast (≈5.3:1) at this small size.
+.contact-form__required {
+  color: var(--color-text-on-accent);
+  background: #6544f0;
+}
+
+.contact-form__optional {
+  color: var(--color-text-muted);
+  background: var(--color-bg-elevated);
+}
+
+// Honeypot: removed from view and from the accessibility tree.
+.contact-form__honeypot {
+  position: absolute !important;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

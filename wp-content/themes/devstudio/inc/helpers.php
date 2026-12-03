@@ -227,8 +227,7 @@ function devstudio_demo_badge( $label = '' ) {
  * Post date + reading time meta line.
  */
 function devstudio_post_meta() {
-	$words   = str_word_count( wp_strip_all_tags( get_the_content() ) );
-	$minutes = max( 1, (int) ceil( $words / 220 ) );
+	$minutes = devstudio_reading_minutes( get_the_content() );
 
 	printf(
 		'<time datetime="%1$s">%2$s</time> <span aria-hidden="true">·</span> %3$s',
@@ -237,6 +236,24 @@ function devstudio_post_meta() {
 		/* translators: %d: minutes. */
 		esc_html( sprintf( _n( '%d min read', '%d min read', $minutes, 'devstudio' ), $minutes ) )
 	);
+}
+
+/**
+ * Estimated reading time in minutes, for Japanese and Latin text.
+ *
+ * str_word_count() cannot count Japanese (no spaces between words), so
+ * Japanese characters are counted separately (~500 per minute) and the
+ * remaining Latin words at ~220 words per minute.
+ *
+ * @param string $content Post content (HTML).
+ * @return int At least 1.
+ */
+function devstudio_reading_minutes( $content ) {
+	$text     = wp_strip_all_tags( strip_shortcodes( (string) $content ) );
+	$japanese = preg_match_all( '/[\p{Han}\p{Hiragana}\p{Katakana}ー]/u', $text );
+	$latin    = str_word_count( (string) preg_replace( '/[^\x00-\x7F]+/u', ' ', $text ) );
+
+	return max( 1, (int) ceil( $japanese / 500 + $latin / 220 ) );
 }
 
 /**
@@ -288,3 +305,37 @@ function devstudio_primary_menu_fallback() {
 function devstudio_get_service_url( $slug ) {
 	return home_url( '/services/#service-' . sanitize_title( $slug ) );
 }
+
+/*
+ * Archive titles are shown as page headings with their own eyebrow, so the
+ * "Category:" style prefix is redundant.
+ */
+add_filter( 'get_the_archive_title_prefix', '__return_empty_string' );
+
+/**
+ * Mark the right parent menu item as current.
+ *
+ * WordPress adds "current_page_parent" to the Posts page item on every
+ * non-page view, so "Blog" was highlighted on projects, search results
+ * and the 404 page. Project views mark the Portfolio page instead.
+ *
+ * @param string[] $classes Menu item classes.
+ * @param WP_Post  $item    Menu item.
+ * @return string[]
+ */
+function devstudio_blog_menu_item_classes( $classes, $item ) {
+	$is_blog_view = is_home() || is_singular( 'post' ) || is_category() || is_tag() || is_date() || is_author();
+
+	if ( ! $is_blog_view && (int) $item->object_id === (int) get_option( 'page_for_posts' ) ) {
+		$classes = array_diff( $classes, array( 'current_page_parent' ) );
+	}
+
+	$is_project_view = is_singular( 'ds_project' ) || is_tax( 'ds_project_category' );
+
+	if ( $is_project_view && (int) $item->object_id === devstudio_get_portfolio_page_id() ) {
+		$classes[] = 'current_page_parent';
+	}
+
+	return $classes;
+}
+add_filter( 'nav_menu_css_class', 'devstudio_blog_menu_item_classes', 10, 2 );
